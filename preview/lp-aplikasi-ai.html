@@ -60,7 +60,13 @@ nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.c16{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#0d0a1c;box-shadow:0 6px 0 rgba(0,0,0,.15);margin-bottom:8px}
+.c16 img,.c16 video{width:100%;height:100%;object-fit:contain;display:block;background:#0d0a1c}
+.c16e{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:12px;background:linear-gradient(150deg,var(--c1),var(--c2));color:#fff;text-align:left}
+.c16e b{font-size:15px;line-height:1.2}.c16e small{opacity:.8;font-size:12px}
+.c16 .tag{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;background:rgba(0,0,0,.6);color:#fff;padding:2px 8px;border-radius:6px}
+.dm{margin-bottom:12px}.dm img,.dm video{width:100%;border-radius:14px;display:block;background:#0d0a1c}
 .item .ph{margin-bottom:8px}
 .item h4{margin:0;font-size:15px;line-height:1.25}
 .item p{font-size:13px;color:var(--mut);margin:2px 0 0}
@@ -111,7 +117,7 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
 .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
 @media(max-width:1000px){.wall{grid-template-columns:repeat(6,minmax(0,1fr))}.wall .ph:nth-child(n+7){display:none}.bon{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero .top,.co,.prices{grid-template-columns:minmax(0,1fr)}.pains,.steps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wall .ph:nth-child(n+7){display:none}.nav-l{display:none}.bon{grid-template-columns:minmax(0,1fr)}.pk{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wall .ph:nth-child(n+7){display:none}.nav-l{display:none}.bon{grid-template-columns:minmax(0,1fr)}.pk{grid-template-columns:1fr}.grid{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <nav><a class="logo" href="#top"><i>M</i>maximalabs.id</a><div class="row"><a class="nav-l mut" href="#preview" style="color:inherit">Preview</a><a class="nav-l mut" href="#harga" style="color:inherit">Harga</a><a class="btn sm" href="#harga">Ambil paket</a></div></nav>
 <main id="top">
@@ -136,7 +142,7 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
 
 <section class="band" id="preview" style="background:var(--card)"><div class="wrap">
  <h2>Tonton dulu, baru putuskan.</h2>
- <p class="mut">Ketuk kartu untuk melihat tampilan aplikasinya.</p>
+ <p class="mut">Ketuk kartu untuk melihat aplikasinya dipakai.</p>
  <div class="filters" id="filters"></div>
  <div class="grid" id="grid"></div>
 </div></section>
@@ -202,9 +208,9 @@ const APPS=[
 ["ProductShot","b","S","Ubah foto produk biasa jadi foto katalog ala studio.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@aset-preview/preview/01-productshot.jpg"],
 ["Room Vibe","b","S","Desain ulang ruangan dari satu foto, pilih gaya interior.",""],
 ["NicheFinder","b","S","Temukan niche kecil yang laku dan ide produknya.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@aset-preview/preview/03-nichefinder.jpg"],
-["CarouselKit","b","S","Konsep carousel Instagram slide demi slide.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@aset-preview/preview/04-carouselkit.jpg"],
+["CarouselKit","b","S","Konsep carousel Instagram slide demi slide.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@aset-preview/preview/carouselkit.mp4"],
 ["FollowUp Pro","b","S","Rangkai pesan follow-up WhatsApp ke calon pembeli.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@aset-preview/preview/05-followup-pro.jpg"],
-["HookLab","b","S","Kalimat pembuka video yang bikin orang berhenti scroll.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@aset-preview/preview/06-hooklab.jpg"],
+["HookLab","b","S","Kalimat pembuka video yang bikin orang berhenti scroll.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@aset-preview/preview/hooklab.mp4"],
 ["LogoMind","b","S","Konsep logo dan arah visual brand dalam menit.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@aset-preview/preview/07-logomind.jpg"],
 ["ScriptFYP","b","S","Naskah video pendek siap rekam untuk TikTok dan Reels.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@aset-preview/preview/08-scriptfyp.jpg"],
 ["BioBoost","b","S","Rapikan bio dan profil medsos supaya lebih menjual.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@aset-preview/preview/09-bioboost.jpg"],
@@ -245,7 +251,10 @@ const APPS=[
 const PAL=[["#3b5bff","#7a2cff"],["#ff6a3d","#ff2e7e"],["#00a98f","#0a6bd6"],["#ffb800","#ff5a1f"],["#7b3cff","#1a3cff"],["#0094ff","#00c2a8"]];
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const phone=(a,tag)=>{const p=PAL[a.id%PAL.length];return `<button class="ph" data-id="${a.id}" aria-label="Preview ${esc(a.name)}" style="--c1:${p[0]};--c2:${p[1]}"><span class="scr"><span class="nm">${esc(a.name)}</span><span class="bar"></span><span class="bar"></span><span class="bar"></span>${a.img?`<img src="${a.img}" alt="" loading="lazy" style="flex:1;width:100%;min-height:0;object-fit:cover;object-position:left top;border-radius:9px;margin-top:4px">`:`<span class="box"><span class="play"></span></span>`}</span>${tag?`<span class="tag">${tag}</span>`:""}</button>`};
+const phone=(a,tag)=>{const p=PAL[a.id%PAL.length];return `<button class="ph" data-id="${a.id}" aria-label="Preview ${esc(a.name)}" style="--c1:${p[0]};--c2:${p[1]}"><span class="scr"><span class="nm">${esc(a.name)}</span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="box"><span class="play"></span></span></span>${tag?`<span class="tag">${tag}</span>`:""}</button>`};
+const isVid=u=>/\.mp4$/.test(u||"");
+const media=(a,ctl)=>isVid(a.img)?`<video src="${a.img}" ${ctl?"controls autoplay":"autoplay loop"} muted playsinline preload="metadata"></video>`:`<img src="${a.img}" alt="Tampilan ${esc(a.name)}" loading="lazy">`;
+const card16=(a)=>{const p=PAL[a.id%PAL.length];return `<button class="c16" data-id="${a.id}" aria-label="Preview ${esc(a.name)}" style="--c1:${p[0]};--c2:${p[1]}">${a.img?media(a,false):`<span class="c16e"><b>${esc(a.name)}</b><small>Preview segera</small></span>`}${a.img?`<span class="tag">${isVid(a.img)?"&#9654; Video":"Lihat"}</span>`:""}</button>`};
 const wallIds=[0,5,7,2,3,4,8,10,11];
 document.getElementById("wall").innerHTML=wallIds.map(i=>phone(APPS[i],APPS[i].img?"Lihat":"")).join("");
 const F=[["all","Semua 40"],["S","Starter (20)"],["P","+10 di Pro"],["A","Add-on (10)"],["b","Bisnis & konten"],["i","Islami"],["k","Anak & edukasi"],["h","Hidup sehari-hari"]];
@@ -253,14 +262,15 @@ let cur="all";
 const fl=document.getElementById("filters");
 const drawF=()=>{fl.innerHTML=F.map(f=>`<button class="chip" data-f="${f[0]}" aria-pressed="${cur==f[0]}">${f[1]}</button>`).join("")};
 const drawG=()=>{const list=APPS.filter(a=>cur=="all"||a.tier==cur||a.cat==cur);
- document.getElementById("grid").innerHTML=list.map(a=>`<div class="item">${phone(a,a.img?"Lihat":"Segera")}<h4>${esc(a.name)}</h4><p>${esc(a.desc)}</p><span class="pill ${a.tier}">${a.tier=="S"?"Starter & Pro":a.tier=="P"?"Pro":"Add-on"}</span></div>`).join("")};
+ document.getElementById("grid").innerHTML=list.map(a=>`<div class="item">${card16(a)}<h4>${esc(a.name)}</h4><p>${esc(a.desc)}</p><span class="pill ${a.tier}">${a.tier=="S"?"Starter & Pro":a.tier=="P"?"Pro":"Add-on"}</span></div>`).join("")};
 fl.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;cur=b.dataset.f;drawF();drawG()});
 drawF();drawG();
 const dlg=document.getElementById("dlg");
-document.addEventListener("click",e=>{const b=e.target.closest(".ph[data-id]");if(!b||b.closest("dialog"))return;const a=APPS[+b.dataset.id];
- document.getElementById("dbody").innerHTML=(a.img?`<img src="${a.img}" alt="Tampilan ${esc(a.name)}" style="width:100%;border-radius:14px;display:block;margin-bottom:12px">`:phone(a,"preview segera"))+`<h3>${esc(a.name)}</h3><p class="mut">${esc(a.desc)}</p>`;
+document.addEventListener("click",e=>{const b=e.target.closest(".ph[data-id],.c16[data-id]");if(!b||b.closest("dialog"))return;const a=APPS[+b.dataset.id];
+ document.getElementById("dbody").innerHTML=(a.img?`<div class="dm">${media(a,true)}</div>`:phone(a,"preview segera"))+`<h3>${esc(a.name)}</h3><p class="mut">${esc(a.desc)}</p>`;
  if(dlg.showModal)dlg.showModal()});
 document.getElementById("dx").onclick=()=>dlg.close();
+dlg.addEventListener("close",()=>{document.getElementById("dbody").innerHTML=""});
 dlg.addEventListener("click",e=>{if(e.target==dlg)dlg.close()});
 }
 </script>
