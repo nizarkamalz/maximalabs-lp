@@ -403,4 +403,44 @@ dlg.addEventListener("close",()=>{document.getElementById("dbody").innerHTML=""}
 dlg.addEventListener("click",e=>{if(e.target==dlg)dlg.close()});
 }
 </script>
+<script>
+/* Order bump: centang Add-on di form checkout paket Pro. Kalau dicentang, checkout memakai kursus gabungan Pro + Add-on (Rp114rb). */
+(function(){
+  var PRO='crs_3s6n6t1b5o4k200',COMBO='crs_722u2n213q6l2f4',cur=null;
+  var css=document.createElement('style');
+  css.textContent='.mx-bump{margin:16px 0 2px;border:2px dashed #EC4899;background:#FDF2F8;border-radius:12px;padding:12px 12px 12px 10px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}.mx-bump input{width:20px!important;height:20px;margin:2px 0 0;flex:none;accent-color:#7C3AED}.mx-bump b{display:block;color:#111827;font-size:14px}.mx-bump span{display:block;color:#6b7280;font-size:13px;line-height:1.4}.mx-bump .tag{display:inline-block;background:#EC4899;color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px}.mx-total{font-size:13px;color:#374151;margin-top:8px}';
+  document.head.appendChild(css);
+  function box(){
+    var f=document.getElementById('mxl-form');if(!f)return null;
+    var b=document.getElementById('mx-bump');
+    if(!b){
+      b=document.createElement('label');b.id='mx-bump';b.className='mx-bump';b.setAttribute('for','mx-bump-cb');
+      b.innerHTML='<input type="checkbox" id="mx-bump-cb"><div><b>Ya, tambah Add-on 10 aplikasi <span class="tag" style="display:inline">+Rp15rb</span></b><span>Aplikasi anak, keluarga &amp; sehari-hari (Anatomiku, AyoMain, PillowTalk, MyTeman, dll). Total jadi 40 aplikasi. Harga ini hanya di halaman checkout.</span></div>';
+      var t=document.createElement('div');t.id='mx-total';t.className='mx-total';
+      var err=document.getElementById('mxl-err');f.insertBefore(b,err);f.insertBefore(t,err);
+      b.querySelector('input').addEventListener('change',total);
+    }
+    return b;
+  }
+  function total(){var t=document.getElementById('mx-total'),c=document.getElementById('mx-bump-cb');if(t&&c)t.innerHTML='Total: <b>'+(c.checked?'Rp114.000':'Rp99.000')+'</b>'+(c.checked?' (Pro Rp99rb + Add-on Rp15rb)':'');}
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest&&e.target.closest('[data-mxl-course]');if(!btn)return;
+    cur=btn.getAttribute('data-mxl-course');
+    var b=box();if(!b)return;
+    var c=document.getElementById('mx-bump-cb');c.checked=false;
+    var show=cur===PRO;b.style.display=show?'flex':'none';document.getElementById('mx-total').style.display=show?'block':'none';total();
+  },true);
+  var of=window.fetch;
+  window.fetch=function(u,o){
+    try{
+      var url=typeof u==='string'?u:(u&&u.url)||'';
+      var c=document.getElementById('mx-bump-cb');
+      if(/\/api\/checkout$/.test(url)&&o&&o.body&&c&&c.checked&&cur===PRO){
+        var d=JSON.parse(o.body);if(d.courseId===PRO){d.courseId=COMBO;o=Object.assign({},o,{body:JSON.stringify(d)});}
+      }
+    }catch(e){}
+    return of.call(this,u,o);
+  };
+})();
+</script>
 </body></html>

@@ -164,9 +164,10 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:
 <script>
 (function(){
 var C={S:'crs_5q5k6x6i6y6t2a2',P:'crs_3s6n6t1b5o4k200',U:'crs_6j1033204q5h5x0',A:'crs_4g1q2t5p0x0f2h5'};
+var COMBO='crs_722u2n213q6l2f4'; /* Pro + Add-on (order bump di checkout) */
 var PRICE={S:79000,P:99000,U:20000,A:15000};
 var PKG={S:'Starter',P:'Pro',U:'Upgrade Pro',A:'Add-on'};
-var CATS={b:'Bisnis & konten',i:'Islami',k:'Anak & edukasi',h:'Hidup sehari-hari'};
+var CATS={b:'Bisnis & konten',i:'Menyambut Ramadhan',k:'Anak & edukasi',h:'Hidup sehari-hari'};
 var CATIC={b:'ph-storefront',i:'ph-moon-stars',k:'ph-baby',h:'ph-house-line'};
 var COLORS=['#7C3AED','#EC4899','#0EA5E9','#10B981','#F59E0B','#EF4444','#6366F1','#14B8A6'];
 var APPS=[
@@ -244,9 +245,12 @@ function ctaLabel(k,t){
 // ---------- boot ----------
 api('/me').then(function(j){me=j.user||j;if(!me||!me.id)throw {status:401};return api('/courses');})
 .then(function(j){
-  (j.courses||[]).forEach(function(c){for(var k in C)if(C[k]===c.id&&c.isEnrolled)own[k]=true;});
+  var combo=false;
+  (j.courses||[]).forEach(function(c){for(var k in C)if(C[k]===c.id&&c.isEnrolled)own[k]=true;if(c.id===COMBO&&c.isEnrolled)combo=true;});
+  var src={};Object.keys(own).forEach(function(k){src[k]=C[k];});
+  if(combo){if(!own.P){own.P=true;src.P=COMBO;}if(!own.A){own.A=true;src.A=COMBO;}}
   var ks=Object.keys(own);
-  return Promise.all(ks.map(function(k){return api('/courses/'+C[k]).then(function(d){detail[k]=d;}).catch(function(){});}));
+  return Promise.all(ks.map(function(k){return api('/courses/'+src[k]).then(function(d){detail[k]=d;}).catch(function(){});}));
 })
 .then(function(){buildLinks();render();})
 .catch(function(e){$('#loading').classList.add('hidden');$('#gate').classList.remove('hidden');$('#gate').style.display='flex';});
@@ -277,7 +281,7 @@ function render(){
 function renderUpsell(){
   var k=null,txt='';
   if(!own.S&&!own.P){k='P';txt='Ambil paket Pro: 30 aplikasi AI siap pakai dan siap jual.';}
-  else if(!hasPro()){k='U';txt='Tambah 10 aplikasi Islami dan anak. Total jadi 30 aplikasi, cukup tambah '+rp(PRICE.U)+'.';}
+  else if(!hasPro()){k='U';txt='Tambah 6 aplikasi Ramadhan, 4 aplikasi anak dan semua bonus jualan. Total jadi 30 aplikasi, cukup tambah '+rp(PRICE.U)+'.';}
   else if(!own.A){k='A';txt='Lengkapi jadi 40 aplikasi dengan 10 aplikasi keluarga dan anak.';}
   if(!k){$('#upsellBox').innerHTML='';return;}
   $('#upsellBox').innerHTML='<div class="mt-5 rounded-2xl border-2 border-dashed border-purple-200 bg-white p-5 flex flex-col md:flex-row md:items-center gap-4"><div class="w-12 h-12 rounded-xl grad text-white flex items-center justify-center shrink-0"><i class="ph-bold ph-rocket-launch text-2xl"></i></div><div class="flex-1"><div class="font-extrabold">'+(k==='U'?'Upgrade ke Pro':k==='A'?'Buka Add-on':'Buka semua aplikasi')+'</div><div class="text-sm text-gray-500">'+txt+'</div></div><button class="buy grad text-white font-bold px-5 py-3 rounded-xl shadow-md shadow-purple-200 whitespace-nowrap" data-k="'+k+'">'+ctaLabel(k,'')+'</button></div>';
@@ -416,7 +420,7 @@ $('#pvX').onclick=closePreview;$('#pv').addEventListener('click',function(e){if(
 
 // ---------- checkout ----------
 var coKey=null;
-var TITLES={S:'Maximalabs Starter: 20 aplikasi AI',P:'Maximalabs Pro: 30 aplikasi AI',U:'Upgrade ke Pro: +10 aplikasi Islami & anak',A:'Maximalabs Add-on: 10 aplikasi AI tambahan'};
+var TITLES={S:'Maximalabs Starter: 20 aplikasi AI',P:'Maximalabs Pro: 30 aplikasi AI',U:'Upgrade ke Pro: +10 aplikasi Ramadhan & anak',A:'Maximalabs Add-on: 10 aplikasi AI tambahan'};
 function openCheckout(k){
   coKey=k;$('#coTitle').textContent=TITLES[k];
   $('#coSub').textContent=rp(PRICE[k])+' · Akses langsung terbuka di akunmu setelah pembayaran berhasil.';
