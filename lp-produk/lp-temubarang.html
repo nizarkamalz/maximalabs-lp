@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!--
+  Landing page TemuBarang by Maximalabs.
+  Cara pakai: pasang link checkout produkmu di tombol beli (cari "#LINK-CHECKOUT" atau tombol di bagian harga),
+  ganti nama "TemuBarang" dengan nama produkmu kalau mau, lalu tempel di Scalev, Lynk.id, atau hosting HTML lain.
+-->
+
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TemuBarang - Temukan Apapun Dalam Sekejap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Container Utama (1 Kolom) -->
+    <div class="max-w-2xl mx-auto bg-white min-h-screen shadow-xl">
+        
+        <!-- HEADER / ATTENTION (AHA MOMENT) -->
+        <header class="pt-12 pb-8 px-6 text-center">
+            <span class="inline-block px-4 py-1.5 mb-4 text-xs font-bold tracking-widest text-blue-600 uppercase bg-blue-50 rounded-full">
+                Sering Lupa Naruh Barang? 🔑
+            </span>
+            <h1 class="text-3xl md:text-4xl font-extrabold leading-tight tracking-tight text-gray-900 mb-6">
+                Stop Bongkar Isi Rumah Cuma Buat Cari <span class="gradient-text">Satu Kunci Cadangan</span>
+            </h1>
+            <p class="text-lg text-gray-600 leading-relaxed">
+                Pernah merasa yakin naruh dokumen di laci meja, tapi pas dicari ternyata nggak ada? Akhirnya seisi kamar berantakan dan mood langsung hancur.
+            </p>
+        </header>
+
+        <!-- INTEREST -->
+        <section class="px-6 py-8 border-t border-gray-50 bg-gray-50/50">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="h-12 w-12 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">TB</div>
+                <div>
+                    <h2 class="text-xl font-bold">Kenalan sama TemuBarang</h2>
+                    <p class="text-sm text-gray-500">Asisten "Memori Cadangan" pribadi Anda.</p>
+                </div>
+            </div>
+            <p class="text-gray-700 mb-4 leading-relaxed">
+                TemuBarang adalah aplikasi sederhana yang bertugas mencatat di mana setiap benda di rumah Anda "bersembunyi". 
+            </p>
+            <p class="text-gray-700 leading-relaxed">
+                Bukan cuma buat barang mahal, tapi buat printilan kecil yang sering bikin kita panik kalau mendadak hilang saat dibutuhkan.
+            </p>
+        </section>
+
+        <!-- DESIRE (SaCu Framework: Fitur + Problem + Solusi + Benefit + Kebiasaan) -->
+        <section class="px-6 py-10 space-y-12">
+            
+            <!-- Benefit 1 -->
+            <div class="flex gap-4">
+                <div class="flex-shrink-0 w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-2">Pencarian Kilat (Search Bar)</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Saat butuh Paspor atau Kartu Garansi (Fitur), Anda nggak perlu lagi membongkar tumpukan kertas (Problem). Cukup ketik "Paspor", sistem langsung kasih tahu lokasinya (Solusi). Anda jadi lebih tenang dan hemat waktu (Benefit). Mulai sekarang, setiap dapat barang baru, langsung catat biar nggak jadi beban pikiran (Kebiasaan).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Benefit 2 -->
+            <div class="flex gap-4">
+                <div class="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-2">Input Sederhana: Sekali Klik</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Antarmuka "Tambah Catatan" dirancang sangat simpel (Fitur). Orang tua atau admin kantor yang nggak tech-savvy pun nggak bakal bingung (Problem). Masukkan nama barang & lokasi, lalu simpan (Solusi). Rumah jadi jauh lebih terorganisir (Benefit). Mencatat barang jadi semudah membalas chat WhatsApp (Kebiasaan).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Benefit 3 -->
+            <div class="flex gap-4">
+                <div class="flex-shrink-0 w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04 Pelupa? Tenang aja." />
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-2">Mencegah Kehilangan Barang</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Pendokumentasian sistematis (Fitur) membantu Anda melacak barang yang jarang dipakai (Problem). Lokasi tersimpan permanen di cloud (Solusi), sehingga risiko beli barang yang sama dua kali jadi hilang (Benefit). Anda jadi punya kebiasaan mengecek aplikasi sebelum memutuskan "barang ini hilang" (Kebiasaan).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONVICTION -->
+        <section class="px-6 py-8 bg-blue-900 text-white">
+            <div class="text-center">
+                <p class="italic text-blue-200 mb-4 font-medium">"Dulu tiap cari buku tabungan pasti ribut sama istri. Sejak pakai TemuBarang, tinggal search, langsung ketemu di Laci Lemari Atas. Hidup jadi lebih damai."</p>
+                <p class="font-bold text-sm text-blue-100">— Satria, Kepala Rumah Tangga & Pelupa</p>
+            </div>
+        </section>
+
+        <!-- ACTION (CTA) -->
+        <section class="px-6 py-12 text-center bg-white">
+            <h2 class="text-2xl font-bold mb-2">Siap Hidup Lebih Teratur?</h2>
+            <p class="text-gray-500 mb-8">Investasi kecil untuk pikiran yang jauh lebih tenang selamanya.</p>
+            
+            <div class="bg-gray-50 rounded-2xl p-6 border-2 border-dashed border-gray-200 mb-8 max-w-xs mx-auto">
+                <p class="text-gray-400 line-through text-sm">Rp 99.000</p>
+                <p class="text-4xl font-extrabold text-gray-900">Rp 49.000</p>
+                <p class="text-xs text-blue-600 font-bold mt-2 tracking-widest uppercase">Akses Seumur Hidup</p>
+            </div>
+
+            <!-- CTA BUTTON -->
+            <a href="#LINK-CHECKOUT" class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 px-8 rounded-2xl transition duration-300 shadow-lg hover:shadow-blue-200 transform hover:-translate-y-1">
+                Amankan Akses TemuBarang Sekarang 🚀
+            </a>
+            
+            <!-- HIDDEN CTA -->
+            <p class="mt-4 text-xs text-gray-400">
+                Akses instan dikirim otomatis setelah pembayaran sukses.
+            </p>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="px-6 py-10 text-center border-t border-gray-100">
+            <p class="text-gray-400 text-xs">
+                &copy; 2024 TemuBarang. Rapikan rumah, tenangkan pikiran.<br>
+                Gak perlu lagi nanya "Mah, kunci di mana?"
+            </p>
+        </footer>
+    </div>
+
+</body>
+</html>

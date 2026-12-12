@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!--
+  Landing page Kisah25Nabi by Maximalabs.
+  Cara pakai: pasang link checkout produkmu di tombol beli (cari "#LINK-CHECKOUT" atau tombol di bagian harga),
+  ganti nama "Kisah25Nabi" dengan nama produkmu kalau mau, lalu tempel di Scalev, Lynk.id, atau hosting HTML lain.
+-->
+
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alhamdulillah Rilis! Kisah25Nabi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d', // Dark Emerald
+                            gold: '#fbbf24',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-color: #f0fdf4;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2316a34a' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 antialiased bg-white selection:bg-brand-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md z-50 border-b border-brand-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-8 h-8 bg-brand-700 text-white rounded-lg flex items-center justify-center font-arabic text-xl">ن</div>
+                    <span class="font-bold text-xl text-brand-900">Sirah<span class="text-brand-600">Nabi</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#fitur" class="text-slate-600 hover:text-brand-700 transition">Fitur Utama</a>
+                    <a href="#tentang" class="text-slate-600 hover:text-brand-700 transition">Tentang Aplikasi</a>
+                    <a href="#faq" class="text-slate-600 hover:text-brand-700 transition">FAQ</a>
+                </div>
+                <div>
+                    <a href="#harga" class="bg-brand-700 hover:bg-brand-800 text-white px-5 py-2 rounded-full font-medium transition shadow-lg shadow-brand-500/30">
+                        Beli Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (POV: Baru Rilis) -->
+    <section class="hero-pattern pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-sm font-semibold mb-6 border border-brand-200">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-600"></span>
+                    </span>
+                    Alhamdulillah, Telah Rilis Hari Ini!
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-brand-900 tracking-tight leading-tight mb-6">
+                    Mengenalkan Kisah <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-brand-500">25 Nabi & Rasul</span> Kini Lebih Mudah
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 mb-10 leading-relaxed">
+                    Aplikasi edukasi interaktif tanpa iklan, tanpa langganan bulanan. Disusun berdasarkan sumber dalil yang shahih untuk menemani perjalanan belajar Anda dan keluarga.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#harga" class="w-full sm:w-auto bg-brand-700 hover:bg-brand-800 text-white text-lg font-semibold px-8 py-4 rounded-xl transition shadow-xl shadow-brand-700/20 flex items-center justify-center gap-2">
+                        <i class="fas fa-shopping-cart"></i> Dapatkan Akses (Rp 49.000)
+                    </a>
+                    <a href="#demo" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-brand-700 border-2 border-brand-200 text-lg font-semibold px-8 py-4 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fas fa-play-circle"></i> Lihat Tampilan
+                    </a>
+                </div>
+                <p class="mt-4 text-sm text-slate-500 font-medium">
+                    <i class="fas fa-check-circle text-brand-500 mr-1"></i> Pembayaran sekali, akses selamanya.
+                </p>
+            </div>
+            
+            <!-- Mockup Image Placeholder -->
+            <div class="mt-16 relative max-w-4xl mx-auto">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#f0fdf4] via-transparent to-transparent z-10 h-full w-full"></div>
+                <img src="https://placehold.co/1200x800/15803d/ffffff?text=Screenshot+Aplikasi+Interaktif" alt="Preview Aplikasi" class="rounded-2xl shadow-2xl border-4 border-white transform hover:-translate-y-2 transition duration-500">
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section (Honest Marketing) -->
+    <section id="tentang" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-900 mb-6">Mengapa Kami Membuat Aplikasi Ini?</h2>
+            <p class="text-lg text-slate-600 leading-relaxed mb-12">
+                Di era digital ini, sangat mudah menemukan informasi, namun tantangannya adalah menemukan sumber yang <strong>shahih</strong>, bersih dari iklan yang mengganggu (terutama untuk anak-anak), dan memiliki tampilan yang rapi. Kami menyadari bahwa banyak keluarga Muslim membutuhkan referensi ringkas namun valid mengenai sejarah para utusan Allah Subhanahu Wa Ta'ala.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-slate-800">Masalah Saat Ini</h3>
+                    <p class="text-slate-600 text-sm">Aplikasi Islami gratis sering dipenuhi iklan yang tidak pantas, atau menggunakan riwayat kisah (Israiliyyat) yang tidak dapat dipertanggungjawabkan keabsahannya.</p>
+                </div>
+                <div class="p-6 bg-brand-50 rounded-2xl border border-brand-100 transform scale-105 shadow-lg">
+                    <div class="w-12 h-12 bg-brand-600 text-white rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-brand-900">Solusi Kami</h3>
+                    <p class="text-slate-700 text-sm">Menghadirkan aplikasi premium, sekali bayar, 100% bebas iklan, dengan ringkasan sejarah dan mukjizat yang merujuk pada Al-Qur'an dan Hadits shahih.</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-slate-800">Teknologi Modern</h3>
+                    <p class="text-slate-600 text-sm">Dibangun dalam format HTML/JS ringan yang sangat responsif. Cukup buka di browser HP atau Laptop tanpa perlu install aplikasi berat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="fitur" class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-900 mb-4">Apa Saja Isi Aplikasinya?</h2>
+                <p class="text-slate-600 text-lg">Desain antarmuka yang elegan dipadukan dengan kemudahan penggunaan.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="order-2 md:order-1">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Kartu Interaktif 25 Nabi</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Setiap nabi dari Adam Alaihissalam hingga Muhammad Shallallahu Alaihi Wasallam ditampilkan dalam bentuk kartu interaktif yang modern. Dilengkapi dengan gelar kehormatan mereka (seperti Ulul Azmi, Khalilullah, dll).
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fas fa-check text-brand-500 mt-1"></i>
+                            <span>Pencarian instan (Live Search) untuk menemukan nama nabi dengan cepat.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fas fa-check text-brand-500 mt-1"></i>
+                            <span>Desain responsif yang nyaman dibaca berlama-lama di layar kecil maupun besar.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="order-1 md:order-2">
+                    <img src="https://placehold.co/600x400/f8fafc/15803d?text=Tampilan+Grid+Nabi" alt="Fitur 1" class="rounded-2xl shadow-lg border border-slate-200">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://placehold.co/600x400/f8fafc/15803d?text=Tampilan+Pop-Up+Detail" alt="Fitur 2" class="rounded-2xl shadow-lg border border-slate-200">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Sejarah Singkat & Daftar Mukjizat</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Ketika kartu diklik, aplikasi akan menampilkan pop-up rapi berisi rangkuman kisah perjuangan dakwah dan daftar mukjizat utama yang diberikan Allah Subhanahu Wa Ta'ala kepada utusan-Nya.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fas fa-check text-brand-500 mt-1"></i>
+                            <span>Penjelasan yang lugas dan mudah dipahami segala usia.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fas fa-check text-brand-500 mt-1"></i>
+                            <span>Penulisan lafadz doa dan penghormatan yang sesuai standar.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section (Honest Pricing) -->
+    <section id="harga" class="py-20 bg-brand-900 text-white relative overflow-hidden">
+        <!-- Abstract Pattern -->
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')]"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-gold mb-6 font-arabic">Investasi Ilmu yang Bermanfaat</h2>
+            <p class="text-brand-50 text-lg mb-12 max-w-2xl mx-auto">
+                Kami berkomitmen untuk tidak menggunakan trik marketing seperti diskon palsu atau hitung mundur jebakan. Harga di bawah ini adalah harga jujur untuk menghargai proses riset data dan pengembangan aplikasi kami.
+            </p>
+
+            <div class="bg-white text-slate-800 rounded-3xl p-8 md:p-12 max-w-md mx-auto shadow-2xl transform hover:scale-105 transition duration-300">
+                <div class="text-brand-600 font-bold tracking-widest uppercase text-sm mb-2">Akses Penuh</div>
+                <div class="flex items-baseline justify-center gap-1 mb-6">
+                    <span class="text-2xl font-bold text-slate-500">Rp</span>
+                    <span class="text-6xl font-extrabold text-brand-900 tracking-tighter">49.000</span>
+                </div>
+                <p class="text-slate-500 text-sm mb-8 border-b border-slate-100 pb-8">
+                    Sekali bayar. Bukan langganan bulanan. Tidak ada biaya tersembunyi.
+                </p>
+
+                <ul class="space-y-4 text-left mb-8">
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-brand-500"></i>
+                        <span class="font-medium text-slate-700">File Source Code (HTML Tunggal)</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-brand-500"></i>
+                        <span class="font-medium text-slate-700">100% Bebas dari Iklan</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-brand-500"></i>
+                        <span class="font-medium text-slate-700">Bisa diakses Offline/Tanpa Kuota</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-brand-500"></i>
+                        <span class="font-medium text-slate-700">Akses pembaruan data gratis</span>
+                    </li>
+                </ul>
+
+                <button class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-xl transition duration-300 shadow-lg shadow-brand-500/30 text-lg flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-xl"></i> Pesan Sekarang
+                </button>
+                <p class="text-xs text-slate-400 mt-4 text-center">Pembelian dilayani secara manual & personal melalui WhatsApp.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+                <p class="text-slate-600">Transparansi adalah kunci. Berikut jawaban jujur atas pertanyaan Anda.</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- FAQ Item 1 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <h4 class="font-bold text-lg text-brand-900 mb-2">Apakah aplikasi ini perlu di-install (APK/AppStore)?</h4>
+                    <p class="text-slate-600">Tidak. Aplikasi ini berbentuk Web App (Satu File HTML). Anda cukup membukanya menggunakan browser web bawaan HP atau Laptop (seperti Chrome, Safari). Anda bisa menyimpannya secara offline atau menjadikannya bookmark.</p>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <h4 class="font-bold text-lg text-brand-900 mb-2">Darimana sumber kisah dan mukjizat yang ditulis?</h4>
+                    <p class="text-slate-600">Tim kami merangkum dari kajian kitab-kitab Sirah Nabawiyah dan tafsir Al-Qur'an (seperti Qashashul Anbiya karya Ibnu Katsir) dan memfilter agar hanya menyertakan riwayat yang valid dan tidak berlebihan, untuk menjaga aqidah pengguna.</p>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <h4 class="font-bold text-lg text-brand-900 mb-2">Apakah harganya akan naik besok?</h4>
+                    <p class="text-slate-600">Tidak. Rp 49.000 adalah harga standar dan jujur yang kami tetapkan. Kami tidak menggunakan sistem "diskon palsu" atau ancaman harga naik secara tiba-tiba untuk memaksa Anda membeli.</p>
+                </div>
+                <!-- FAQ Item 4 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <h4 class="font-bold text-lg text-brand-900 mb-2">Bagaimana cara pembeliannya?</h4>
+                    <p class="text-slate-600">Setelah klik tombol "Pesan Sekarang", Anda akan diarahkan ke WhatsApp admin kami. Setelah Anda mentransfer dana Rp 49.000, kami akan langsung mengirimkan file aplikasi tersebut beserta panduan singkat cara menggunakannya secara offline.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0 flex items-center gap-2">
+                <div class="w-8 h-8 bg-slate-800 text-slate-300 rounded-lg flex items-center justify-center font-arabic text-xl">ن</div>
+                <span class="font-bold text-xl text-white">Sirah<span class="text-brand-500">Nabi</span></span>
+            </div>
+            <p class="text-sm text-center md:text-left">
+                &copy; 2023 SirahNabi App. Dibuat dengan niat edukasi. <br class="md:hidden">Semoga menjadi amal jariyah kita bersama.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

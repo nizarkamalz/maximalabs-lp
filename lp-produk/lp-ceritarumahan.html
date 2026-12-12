@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<!--
+  Landing page CeritaRumahan by Maximalabs.
+  Cara pakai: pasang link checkout produkmu di tombol beli (cari "#LINK-CHECKOUT" atau tombol di bagian harga),
+  ganti nama "CeritaRumahan" dengan nama produkmu kalau mau, lalu tempel di Scalev, Lynk.id, atau hosting HTML lain.
+-->
+
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CeritaRumahan - 50 Kisah Keseharian Anak</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'primary': ['"Fredoka One"', 'cursive'],
+                        'secondary': ['"Nunito"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#1a0533',
+                            blue: '#0d1b4b',
+                            accent: '#ffcc00',
+                            light: '#f8fafc'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="font-secondary bg-slate-50 text-slate-800 antialiased selection:bg-brand-accent selection:text-brand-dark">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass-card border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <span class="text-3xl">🏡</span>
+                    <span class="font-primary text-xl md:text-2xl text-brand-dark">CeritaRumahan</span>
+                </div>
+                <div>
+                    <a href="#pricing" class="inline-flex items-center justify-center px-6 py-2.5 border border-transparent text-sm md:text-base font-bold rounded-full text-brand-dark bg-brand-accent hover:bg-yellow-300 hover:scale-105 transition-all shadow-md">
+                        Dapatkan Akses
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-blue-50">
+        <div class="absolute top-20 left-10 text-4xl opacity-20 animate-float delay-75">☁️</div>
+        <div class="absolute top-40 right-20 text-5xl opacity-20 animate-float delay-150">🪁</div>
+        <div class="absolute bottom-20 left-1/4 text-3xl opacity-20 animate-pulse-slow">✨</div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Text -->
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-800 font-bold text-sm mb-6 border border-blue-200">
+                        <span class="relative flex h-3 w-3">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+                        </span>
+                        Baru Rilis Hari Ini!
+                    </div>
+                    <h1 class="font-primary text-4xl md:text-5xl lg:text-6xl text-brand-dark leading-tight mb-6">
+                        Hadirkan Petualangan di <span class="text-indigo-600">Setiap Sudut Rumah</span> 
+                    </h1>
+                    <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Koleksi 50 kisah keseharian anak yang seru, mendidik, dan relevan. Ciptakan momen bonding berkualitas sebelum tidur tanpa layar yang menyilaukan.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#pricing" class="px-8 py-4 text-lg font-bold rounded-full text-brand-dark bg-brand-accent hover:bg-yellow-300 hover:-translate-y-1 transition-transform shadow-xl flex items-center justify-center gap-2">
+                            <span>Mulai Membaca Sekarang</span>
+                            <span>👉</span>
+                        </a>
+                        <a href="#features" class="px-8 py-4 text-lg font-bold rounded-full text-slate-700 bg-white border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-colors flex items-center justify-center">
+                            Pelajari Lebih Lanjut
+                        </a>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-500 font-medium">Bukan langganan bulanan. Bayar sekali, akses selamanya.</p>
+                </div>
+
+                <!-- Hero Visual (App Mockup Representation) -->
+                <div class="relative mx-auto w-full max-w-md lg:max-w-full">
+                    <div class="relative bg-brand-dark rounded-[2.5rem] shadow-2xl p-6 overflow-hidden animate-float">
+                        <!-- App Header Mockup -->
+                        <div class="text-center mb-6">
+                            <span class="text-4xl">🏡</span>
+                            <h3 class="font-primary text-white text-2xl mt-2">CeritaRumahan</h3>
+                            <p class="text-slate-300 text-xs mt-1">50 Kisah Keseharian Anak</p>
+                        </div>
+                        <!-- Story Card Mockups -->
+                        <div class="space-y-4">
+                            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 flex items-center gap-4">
+                                <div class="text-3xl">🚲</div>
+                                <div>
+                                    <h4 class="font-bold text-white">Sepeda Baru Budi</h4>
+                                    <p class="text-xs text-brand-accent uppercase tracking-wider mt-1">Bermain</p>
+                                </div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 flex items-center gap-4">
+                                <div class="text-3xl">🧁</div>
+                                <div>
+                                    <h4 class="font-bold text-white">Membantu Ibu Membuat Kue</h4>
+                                    <p class="text-xs text-brand-accent uppercase tracking-wider mt-1">Keluarga</p>
+                                </div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 flex items-center gap-4 opacity-70">
+                                <div class="text-3xl">🎒</div>
+                                <div>
+                                    <h4 class="font-bold text-white">Hari Pertama Masuk SD</h4>
+                                    <p class="text-xs text-brand-accent uppercase tracking-wider mt-1">Sekolah</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- UI Elements Mockup -->
+                        <div class="mt-6 flex justify-center gap-2">
+                            <div class="h-2 w-2 rounded-full bg-brand-accent"></div>
+                            <div class="h-2 w-2 rounded-full bg-white/30"></div>
+                            <div class="h-2 w-2 rounded-full bg-white/30"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative background elements behind mockup -->
+                    <div class="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-blue-400/20 blur-3xl rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-primary text-3xl md:text-4xl text-brand-dark mb-4">Kenapa Anak-Anak Menyukainya?</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">Didesain khusus untuk menjadi teman membaca yang nyaman dan aman bagi si kecil.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:shadow-xl transition-shadow">
+                    <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">📚</div>
+                    <h3 class="font-bold text-xl mb-3 text-brand-dark">50 Cerita Dekat Keseharian</h3>
+                    <p class="text-slate-600 leading-relaxed">Dari bermain di taman hingga rutinitas sekolah. Kisah yang mudah dipahami dan dirasakan langsung oleh anak.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:shadow-xl transition-shadow">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">💡</div>
+                    <h3 class="font-bold text-xl mb-3 text-brand-dark">Intisari Kebaikan</h3>
+                    <p class="text-slate-600 leading-relaxed">Terdapat pesan moral di akhir setiap cerita yang dirangkum dengan bahasa sederhana untuk memupuk karakter baik.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:shadow-xl transition-shadow">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">😴</div>
+                    <h3 class="font-bold text-xl mb-3 text-brand-dark">Fitur Timer Tidur</h3>
+                    <p class="text-slate-600 leading-relaxed">Atur waktu membaca (15, 30, atau 60 menit). Aplikasi akan meredup otomatis untuk membantu anak bersiap tidur.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:shadow-xl transition-shadow">
+                    <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">🎨</div>
+                    <h3 class="font-bold text-xl mb-3 text-brand-dark">Tema Ramah Mata</h3>
+                    <p class="text-slate-600 leading-relaxed">Pilih tema latar (Malam Biru, Senja Merah, dll) yang nyaman dipandang dalam kondisi ruangan gelap maupun terang.</p>
+                </div>
+                <!-- Feature 5 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:shadow-xl transition-shadow">
+                    <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">🏆</div>
+                    <h3 class="font-bold text-xl mb-3 text-brand-dark">Sistem Pencapaian</h3>
+                    <p class="text-slate-600 leading-relaxed">Anak akan mendapatkan lencana apresiasi (badge) seiring bertambahnya jumlah cerita yang selesai dibaca.</p>
+                </div>
+                <!-- Feature 6 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:shadow-xl transition-shadow">
+                    <div class="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">🛡️</div>
+                    <h3 class="font-bold text-xl mb-3 text-brand-dark">100% Aman & Tanpa Iklan</h3>
+                    <p class="text-slate-600 leading-relaxed">Fokus pada membaca. Tidak ada pop-up iklan, tidak ada link keluar, tidak memerlukan instalasi aplikasi yang rumit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sneak Peek Section -->
+    <section class="py-20 bg-brand-dark text-white relative overflow-hidden">
+        <!-- Decorative Stars -->
+        <div class="absolute top-10 left-10 text-white/20 text-2xl">✨</div>
+        <div class="absolute bottom-10 right-20 text-white/20 text-xl">⭐</div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="font-primary text-3xl md:text-4xl mb-4">Apa Saja Isi Ceritanya?</h2>
+                <p class="text-slate-300 text-lg">Terbagi dalam 4 kategori utama yang membangun pondasi tumbuh kembang anak.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Category 1 -->
+                <div class="bg-white/10 backdrop-blur border border-white/20 p-6 rounded-2xl text-center">
+                    <div class="text-4xl mb-4">👨‍👩‍👧‍👦</div>
+                    <h4 class="font-primary text-xl mb-2 text-brand-accent">Keluarga</h4>
+                    <p class="text-sm text-slate-300">Kisah hangat tentang kebersamaan, membantu orang tua, dan kasih sayang adik kakak.</p>
+                </div>
+                <!-- Category 2 -->
+                <div class="bg-white/10 backdrop-blur border border-white/20 p-6 rounded-2xl text-center">
+                    <div class="text-4xl mb-4">🪁</div>
+                    <h4 class="font-primary text-xl mb-2 text-brand-accent">Bermain</h4>
+                    <p class="text-sm text-slate-300">Petualangan imajinatif, berbagi mainan, dan pentingnya merawat barang milik sendiri.</p>
+                </div>
+                <!-- Category 3 -->
+                <div class="bg-white/10 backdrop-blur border border-white/20 p-6 rounded-2xl text-center">
+                    <div class="text-4xl mb-4">🎒</div>
+                    <h4 class="font-primary text-xl mb-2 text-brand-accent">Sekolah</h4>
+                    <p class="text-sm text-slate-300">Mengatasi rasa gugup hari pertama, piket kelas, dan berteman dengan baik.</p>
+                </div>
+                <!-- Category 4 -->
+                <div class="bg-white/10 backdrop-blur border border-white/20 p-6 rounded-2xl text-center">
+                    <div class="text-4xl mb-4">🛌</div>
+                    <h4 class="font-primary text-xl mb-2 text-brand-accent">Kemandirian</h4>
+                    <p class="text-sm text-slate-300">Keberanian tidur sendiri, memakai baju sendiri, dan merapikan tempat tidur.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section (HONEST & DIRECT) -->
+    <section id="pricing" class="py-24 bg-slate-50 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[3rem] shadow-2xl p-8 md:p-12 border border-slate-100 text-center relative overflow-hidden">
+                <!-- Ribbon -->
+                <div class="absolute top-6 right-[-40px] bg-red-500 text-white font-bold py-1 px-12 transform rotate-45 text-sm shadow-md">
+                    RILIS PERDANA
+                </div>
+
+                <div class="inline-block p-4 bg-brand-accent/20 rounded-full text-4xl mb-6">🎁</div>
+                <h2 class="font-primary text-3xl md:text-4xl text-brand-dark mb-4">Miliki Aplikasinya Sekarang</h2>
+                <p class="text-slate-600 mb-8 max-w-lg mx-auto">
+                    Karya perdana kami yang dibuat dengan penuh kasih sayang. Tidak ada biaya tersembunyi, tidak ada langganan bulanan.
+                </p>
+                
+                <div class="flex items-center justify-center mb-8">
+                    <span class="text-5xl font-primary text-brand-dark">Rp 49.000</span>
+                </div>
+
+                <ul class="text-left max-w-sm mx-auto space-y-4 mb-10 text-slate-700 font-medium">
+                    <li class="flex items-center gap-3">
+                        <svg class="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Akses penuh ke 50 cerita eksklusif
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg class="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Akses selamanya (Lifetime Access)
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg class="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Tanpa Iklan (Bebas gangguan)
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg class="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Dapat dibuka di HP, Tablet, & Laptop
+                    </li>
+                </ul>
+
+                <button onclick="window.location.href='#beli'" class="w-full md:w-auto px-12 py-5 text-xl font-bold rounded-full text-brand-dark bg-brand-accent hover:bg-yellow-300 hover:scale-105 transition-all shadow-xl">
+                    Beli Sekarang
+                </button>
+                <p class="mt-4 text-sm text-slate-500">Tautan akan mengarahkan Anda ke halaman pembayaran yang aman.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-primary text-3xl text-brand-dark">Pertanyaan yang Sering Diajukan</h2>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- FAQ 1 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <h4 class="font-bold text-lg text-brand-dark mb-2">Apakah aplikasi ini perlu di-download di Playstore/App Store?</h4>
+                    <p class="text-slate-600">Tidak perlu. CeritaRumahan berbasis Web App. Anda akan mendapatkan tautan khusus (link) setelah pembelian, dan bisa langsung dibuka dari browser di perangkat apapun tanpa menghabiskan memori HP.</p>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <h4 class="font-bold text-lg text-brand-dark mb-2">Apakah butuh internet untuk membacanya?</h4>
+                    <p class="text-slate-600">Ya, Anda membutuhkan koneksi internet dasar untuk membuka halamannya. Namun karena berbasis teks dan minim gambar berat, aplikasi ini sangat hemat kuota.</p>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <h4 class="font-bold text-lg text-brand-dark mb-2">Untuk anak usia berapa cerita ini cocok?</h4>
+                    <p class="text-slate-600">Sangat cocok dibacakan oleh orang tua untuk anak balita (2-5 tahun), atau dibaca sendiri oleh anak usia Sekolah Dasar (6-9 tahun) yang sedang melancarkan membaca.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🏡</span>
+                <span class="font-primary text-xl text-white">CeritaRumahan</span>
+            </div>
+            <p class="text-sm text-center md:text-left">
+                &copy; 2026 CeritaRumahan. Dibuat untuk keluarga Indonesia.
+            </p>
+            <div class="flex gap-6">
+                <a href="#LINK-CHECKOUT" class="hover:text-white transition-colors">Bantuan</a>
+                <a href="#LINK-CHECKOUT" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

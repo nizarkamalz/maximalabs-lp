@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<!--
+  Landing page T-Voice by Maximalabs.
+  Cara pakai: pasang link checkout produkmu di tombol beli (cari "#LINK-CHECKOUT" atau tombol di bagian harga),
+  ganti nama "T-Voice" dengan nama produkmu kalau mau, lalu tempel di Scalev, Lynk.id, atau hosting HTML lain.
+-->
+
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T-Voice - Bikin Voiceover Natural Tanpa Ribet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(99,102,241,0.2), 0 0 60px rgba(99,102,241,0.05); }
+            50% { box-shadow: 0 0 30px rgba(99,102,241,0.35), 0 0 80px rgba(99,102,241,0.1); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 2.5s ease-in-out infinite; }
+
+        .reveal {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        .glass-card {
+            background: rgba(24,24,27,0.5);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(63,63,70,0.4);
+        }
+    </style>
+</head>
+
+<body class="bg-[#09090b] text-zinc-100 antialiased overflow-x-hidden">
+
+    <!-- ===== HERO ===== -->
+    <header class="relative overflow-hidden pt-20 pb-24 lg:pt-28 lg:pb-32">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_-10%,rgba(99,102,241,0.15),transparent_70%)]"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(39,39,42,0.3)_1px,transparent_1px),linear-gradient(to_bottom,rgba(39,39,42,0.3)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_40%_at_50%_0%,#000_60%,transparent_100%)]"></div>
+        <div class="absolute top-20 left-[10%] w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute top-32 right-[10%] w-56 h-56 bg-violet-500/5 rounded-full blur-3xl animate-float" style="animation-delay:1.5s"></div>
+
+        <div class="relative max-w-4xl mx-auto px-5 sm:px-6 text-center">
+            <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold tracking-[0.15em] uppercase mb-8">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+                T-Voice AI Engine
+            </div>
+
+            <h1 class="reveal reveal-delay-1 text-4xl sm:text-5xl md:text-[3.5rem] lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]">
+                T-Voice
+                <span class="block bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-violet-400 to-fuchsia-500 mt-2">
+                    Bikin Voiceover Natural, Tanpa Harus Rekaman Sampai Keseleo Lidah Berkali-kali!
+                </span>
+            </h1>
+
+            <p class="reveal reveal-delay-2 text-lg text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                AI Voice Technology yang baca skrip persis kayak manusia lagi ngobrol — bukan robot kaku yang bikin penonton ilfil.
+            </p>
+
+            <div class="reveal reveal-delay-3 flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#LINK-CHECKOUT" target="_blank" rel="noopener noreferrer"
+                   class="group w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 !text-white hover:!text-white font-bold text-lg rounded-2xl shadow-[0_0_30px_rgba(79,70,229,0.25)] hover:shadow-[0_0_40px_rgba(79,70,229,0.45)] transition-all duration-300 transform hover:-translate-y-0.5 text-center flex items-center justify-center gap-3 animate-pulse-glow">
+                    <i class="fa-solid fa-bolt text-yellow-300"></i>
+                    AKSES T-VOICE SEKARANG
+                    <i class="fa-solid fa-arrow-right text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
+                </a>
+            </div>
+
+            <p class="reveal reveal-delay-4 mt-5 text-xs text-zinc-600 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-shield-halved text-zinc-700"></i>
+                Sekali Bayar · Tanpa Langganan · Aktivasi Instan
+            </p>
+        </div>
+    </header>
+
+    <!-- ===== PAIN POINTS ===== -->
+    <section class="py-20 border-y border-zinc-800/60">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6 text-left">
+            <div class="reveal">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-red-400 mb-8 flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-circle-question text-lg"></i>
+                    </span>
+                    Pernah ngalamin yang begini?
+                </h2>
+            </div>
+
+            <div class="reveal reveal-delay-1 space-y-4 mb-8">
+                <div class="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800/60 hover:border-zinc-700/60 transition-colors duration-200">
+                    <p class="flex items-start gap-3 text-zinc-300 text-lg">
+                        <span class="text-zinc-600 mt-1"><i class="fa-solid fa-minus"></i></span>
+                        Video udah di-edit rapi.
+                    </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800/60 hover:border-zinc-700/60 transition-colors duration-200">
+                    <p class="flex items-start gap-3 text-zinc-300 text-lg">
+                        <span class="text-zinc-600 mt-1"><i class="fa-solid fa-minus"></i></span>
+                        Footage udah sinematik dan keren abis.
+                    </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-zinc-900/60 border border-red-500/20 hover:border-red-500/30 transition-colors duration-200">
+                    <p class="flex items-start gap-3 text-zinc-200 text-lg">
+                        <span class="text-red-500 mt-1"><i class="fa-solid fa-circle-exclamation"></i></span>
+                        Pas giliran mau isi suara… <strong class="text-white">langsung mentok!</strong>
+                    </p>
+                </div>
+            </div>
+
+            <p class="reveal reveal-delay-2 text-zinc-400 text-lg leading-relaxed mb-12">
+                Udah niat bikin konten biar cepat tayang, eh jadwal upload malah molor seharian cuma gara-gara urusan voiceover.
+            </p>
+
+            <div class="reveal reveal-delay-2">
+                <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                    <span class="w-1 h-6 bg-red-500/60 rounded-full"></span>
+                    Kadang realitanya se-menyebalkan ini:
+                </h3>
+            </div>
+
+            <div class="reveal reveal-delay-3 space-y-4 mb-4">
+                <div class="flex gap-4 p-5 rounded-2xl bg-red-950/15 border border-red-900/20 hover:border-red-900/30 transition-colors duration-200">
+                    <span class="text-2xl mt-0.5">🎤</span>
+                    <div>
+                        <strong class="text-white block mb-1">Rekaman sampai 15 kali, tapi masih aja salah ngomong.</strong>
+                        <p class="text-sm text-zinc-500">Udah ngomongnya bener, eh ada suara motor lewat.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 p-5 rounded-2xl bg-red-950/15 border border-red-900/20 hover:border-red-900/30 transition-colors duration-200">
+                    <span class="text-2xl mt-0.5">🏍️</span>
+                    <div>
+                        <strong class="text-white block mb-1">Motornya lewat, ganti suara ayam tetangga berkokok.</strong>
+                        <p class="text-sm text-zinc-500">Ayamnya diam, gantian anak tetangga nangis.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 p-5 rounded-2xl bg-red-950/15 border border-red-900/20 hover:border-red-900/30 transition-colors duration-200">
+                    <span class="text-2xl mt-0.5">🤫</span>
+                    <div>
+                        <strong class="text-white block mb-1">Minder sama suara sendiri.</strong>
+                        <p class="text-sm text-zinc-500">Begitu dengar rekaman suara sendiri, langsung batin: <em>"Duh, kok cempreng banget ya? Ah, nanti aja deh."</em> Besoknya? Gitu lagi. Akhirnya kontennya lumukan di harddisk.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ROBOTIC AI vs T-VOICE ===== -->
+    <section class="py-20">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6 text-left">
+            <div class="reveal">
+                <blockquote class="border-l-4 border-indigo-500/60 pl-5 py-1 italic text-zinc-500 text-lg mb-8">
+                    "Tapi kan ada AI Voice gratisan, Gan?"
+                </blockquote>
+            </div>
+
+            <p class="reveal reveal-delay-1 text-lg text-zinc-400 mb-8">
+                Ya silakan dicoba, dan siap-siap hasilnya sekaku ini:
+            </p>
+
+            <!-- Robot Voice Box -->
+            <div class="reveal reveal-delay-2 p-6 sm:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800/60 mb-8 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 bg-red-500/10 text-red-400 text-[10px] px-3 py-1.5 rounded-bl-xl font-mono uppercase tracking-[0.2em] font-bold">
+                    Robot Kaku
+                </div>
+                <p class="font-mono text-amber-500/80 tracking-wider mb-6 text-lg leading-relaxed pr-24">
+                    "Ha-lo... sa-ya... a-kan... men-je-las-kan... pro-duk... i-ni..."
+                </p>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                    <button onclick="playVoice('robot')" id="btn-robot"
+                        class="w-full sm:w-auto px-5 py-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 text-sm font-semibold rounded-xl flex items-center justify-center gap-2 transition-all duration-200 border border-red-500/10 hover:border-red-500/20">
+                        <i class="fa-solid fa-play text-xs" id="btn-icon-robot"></i>
+                        <span id="btn-text-robot">Dengar Suara Robot</span>
+                    </button>
+                    <span class="text-xs text-zinc-600">Baru 3 detik diputar, penonton udah keburu scroll.</span>
+                </div>
+            </div>
+
+            <p class="reveal text-lg text-zinc-400 leading-relaxed mb-8">
+                Padahal sekarang penonton itu nggak cuma melihat, mereka juga <strong class="text-zinc-200">mendengar</strong>. Kalau suara voiceover-nya kayak mesin ketik, video se-aesthetic apa pun bakal terasa murahan. Bukan karena editanmu jelek, tapi karena suaramu nggak punya emosi.
+            </p>
+
+            <!-- Akibat -->
+            <div class="reveal p-6 rounded-2xl bg-red-950/10 border border-red-900/15 mb-14">
+                <h4 class="text-red-400 font-bold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation text-sm"></i> Akibatnya?
+                </h4>
+                <ul class="space-y-3 text-zinc-400">
+                    <li class="flex items-center gap-3"><span class="text-red-500/70 text-sm"><i class="fa-solid fa-xmark"></i></span> Hook video jadi lemah</li>
+                    <li class="flex items-center gap-3"><span class="text-red-500/70 text-sm"><i class="fa-solid fa-xmark"></i></span> Retention rate drop parah</li>
+                    <li class="flex items-center gap-3"><span class="text-red-500/70 text-sm"><i class="fa-solid fa-xmark"></i></span> Konten jadi kerasa asal-asalan</li>
+                </ul>
+            </div>
+
+            <!-- ===== SOLUSI: T-Voice ===== -->
+            <div class="reveal">
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white mb-6 tracking-tight">
+                    Makanya, kami bikin <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-violet-400">T-Voice!</span>
+                </h3>
+            </div>
+
+            <p class="reveal reveal-delay-1 text-lg text-zinc-400 leading-relaxed mb-10">
+                T-Voice ini bukan sekadar Text-to-Speech biasa. Ini adalah AI Voice Technology yang bisa membaca skrip persis kayak manusia lagi ngobrol.
+            </p>
+
+            <!-- USP Grid -->
+            <div class="reveal reveal-delay-2 grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+                <div class="p-5 rounded-2xl glass-card hover:border-indigo-500/20 transition-all duration-300 group">
+                    <span class="text-indigo-400 text-lg"><i class="fa-solid fa-circle-check"></i></span>
+                    <span class="font-bold text-white block mt-2 mb-1">Ada Jedanya</span>
+                    <span class="text-sm text-zinc-500">Napas yang terdengar natural.</span>
+                </div>
+                <div class="p-5 rounded-2xl glass-card hover:border-indigo-500/20 transition-all duration-300 group">
+                    <span class="text-indigo-400 text-lg"><i class="fa-solid fa-circle-check"></i></span>
+                    <span class="font-bold text-white block mt-2 mb-1">Ada Penekanannya</span>
+                    <span class="text-sm text-zinc-500">Menyorot kata-kata penting secara pas.</span>
+                </div>
+                <div class="p-5 rounded-2xl glass-card hover:border-indigo-500/20 transition-all duration-300 group">
+                    <span class="text-indigo-400 text-lg"><i class="fa-solid fa-circle-check"></i></span>
+                    <span class="font-bold text-white block mt-2 mb-1">Ada Emosinya</span>
+                    <span class="text-sm text-zinc-500">Bukan sekadar membaca teks datar.</span>
+                </div>
+                <div class="p-5 rounded-2xl glass-card hover:border-indigo-500/20 transition-all duration-300 group">
+                    <span class="text-indigo-400 text-lg"><i class="fa-solid fa-circle-check"></i></span>
+                    <span class="font-bold text-white block mt-2 mb-1">Ada Intonasinya</span>
+                    <span class="text-sm text-zinc-500">Sesuai konteks kalimat.</span>
+                </div>
+            </div>
+
+            <p class="reveal text-lg text-zinc-400 leading-relaxed">
+                Dengan T-Voice, penonton bakal merasa lagi didongengin sama orang beneran — bukan robot kelaparan.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== WHY CREATORS LOVE US ===== -->
+    <section class="py-20 border-y border-zinc-800/60">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6 text-left">
+            <div class="reveal">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-10 tracking-tight">
+                    Kenapa Kreator Konten<br>Suka Banget Sama T-Voice?
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
+                <div class="reveal reveal-delay-1 p-6 rounded-2xl glass-card hover:border-zinc-700/60 transition-all duration-300 group">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Tinggal Paste Script</h3>
+                    <p class="text-sm text-zinc-500 leading-relaxed">Nggak usah pinjam mic mahal, nggak perlu kamar kedap suara.</p>
+                </div>
+
+                <div class="reveal reveal-delay-2 p-6 rounded-2xl glass-card hover:border-zinc-700/60 transition-all duration-300 group">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Generate dalam Hitungan Detik</h3>
+                    <p class="text-sm text-zinc-500 leading-relaxed">Ada revisi skrip dari klien jam 2 pagi? Tinggal generate ulang. Beres.</p>
+                </div>
+
+                <div class="reveal reveal-delay-3 p-6 rounded-2xl glass-card hover:border-zinc-700/60 transition-all duration-300 group">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Hemat Biaya Gila-gilaan</h3>
+                    <p class="text-sm text-zinc-500 leading-relaxed">Nggak perlu bayar VO Talent ratusan ribu per satu video.</p>
+                </div>
+
+                <div class="reveal reveal-delay-4 p-6 rounded-2xl glass-card hover:border-zinc-700/60 transition-all duration-300 group">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Bisa Dipakai Kapan Saja</h3>
+                    <p class="text-sm text-zinc-500 leading-relaxed">Fleksibilitas tanpa batas, 24/7.</p>
+                </div>
+            </div>
+
+            <!-- Target Audience -->
+            <div class="reveal p-8 rounded-2xl bg-indigo-950/15 border border-indigo-500/15">
+                <h3 class="text-lg font-bold text-indigo-300 mb-6 flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/15 flex items-center justify-center">
+                        <i class="fa-solid fa-bullseye text-sm"></i>
+                    </span>
+                    Cocok buat kamu yang main di ranah:
+                </h3>
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="px-4 py-2 bg-indigo-500/5 hover:bg-indigo-500/10 border border-indigo-500/15 hover:border-indigo-500/25 rounded-xl text-zinc-300 text-sm font-medium transition-all duration-200 cursor-default">Affiliate TikTok</span>
+                    <span class="px-4 py-2 bg-indigo-500/5 hover:bg-indigo-500/10 border border-indigo-500/15 hover:border-indigo-500/25 rounded-xl text-zinc-300 text-sm font-medium transition-all duration-200 cursor-default">TikTok Shop</span>
+                    <span class="px-4 py-2 bg-indigo-500/5 hover:bg-indigo-500/10 border border-indigo-500/15 hover:border-indigo-500/25 rounded-xl text-zinc-300 text-sm font-medium transition-all duration-200 cursor-default">Instagram Reels</span>
+                    <span class="px-4 py-2 bg-indigo-500/5 hover:bg-indigo-500/10 border border-indigo-500/15 hover:border-indigo-500/25 rounded-xl text-zinc-300 text-sm font-medium transition-all duration-200 cursor-default">YouTube Shorts / Panjang</span>
+                    <span class="px-4 py-2 bg-indigo-500/5 hover:bg-indigo-500/10 border border-indigo-500/15 hover:border-indigo-500/25 rounded-xl text-zinc-300 text-sm font-medium transition-all duration-200 cursor-default">Konten Jualan</span>
+                    <span class="px-4 py-2 bg-indigo-500/5 hover:bg-indigo-500/10 border border-indigo-500/15 hover:border-indigo-500/25 rounded-xl text-zinc-300 text-sm font-medium transition-all duration-200 cursor-default">Konten Edukasi</span>
+                    <span class="px-4 py-2 bg-indigo-500/5 hover:bg-indigo-500/10 border border-indigo-500/15 hover:border-indigo-500/25 rounded-xl text-zinc-300 text-sm font-medium transition-all duration-200 cursor-default">Storytelling</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW TO USE ===== -->
+    <section class="py-20">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6 text-left">
+            <div class="reveal">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3 tracking-tight">
+                    Cara Pakainya?<br>Anak SD pun Bisa!
+                </h2>
+                <p class="text-zinc-500 mb-10 text-lg">
+                    Nggak perlu paham koding atau prompt AI yang ribet. Cukup 5 langkah instan:
+                </p>
+            </div>
+
+            <div class="space-y-5 mb-10">
+                <div class="reveal reveal-delay-1 flex items-center gap-5 p-5 rounded-2xl glass-card hover:border-zinc-700/60 transition-all duration-300">
+                    <span class="flex-shrink-0 w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-white text-sm shadow-[0_0_15px_rgba(99,102,241,0.3)]">1</span>
+                    <p class="text-lg text-zinc-300">Copy skrip kontenmu.</p>
+                </div>
+                <div class="reveal reveal-delay-1 flex items-center gap-5 p-5 rounded-2xl glass-card hover:border-zinc-700/60 transition-all duration-300">
+                    <span class="flex-shrink-0 w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-white text-sm shadow-[0_0_15px_rgba(99,102,241,0.3)]">2</span>
+                    <p class="text-lg text-zinc-300">Paste ke kolom T-Voice.</p>
+                </div>
+                <div class="reveal reveal-delay-2 flex items-center gap-5 p-5 rounded-2xl glass-card hover:border-zinc-700/60 transition-all duration-300">
+                    <span class="flex-shrink-0 w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-white text-sm shadow-[0_0_15px_rgba(99,102,241,0.3)]">3</span>
+                    <p class="text-lg text-zinc-300">Klik Generate — tunggu hitungan detik.</p>
+                </div>
+                <div class="reveal reveal-delay-3 flex items-center gap-5 p-5 rounded-2xl glass-card hover:border-zinc-700/60 transition-all duration-300">
+                    <span class="flex-shrink-0 w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-white text-sm shadow-[0_0_15px_rgba(99,102,241,0.3)]">4</span>
+                    <p class="text-lg text-zinc-300">Download file audionya.</p>
+                </div>
+                <div class="reveal reveal-delay-4 flex items-center gap-5 p-5 rounded-2xl glass-card hover:border-zinc-700/60 transition-all duration-300">
+                    <span class="flex-shrink-0 w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-white text-sm shadow-[0_0_15px_rgba(99,102,241,0.3)]">5</span>
+                    <p class="text-lg text-zinc-300">Masukkan ke video di aplikasi editingmu.</p>
+                </div>
+            </div>
+
+            <div class="reveal p-5 rounded-2xl bg-emerald-500/8 border border-emerald-500/15 text-emerald-400 font-bold flex items-center gap-3">
+                <i class="fa-solid fa-stopwatch text-lg"></i>
+                Kelar kurang dari 5 menit!
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FUTURE VISUALIZATION ===== -->
+    <section class="py-20 border-y border-zinc-800/60">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6 text-left">
+            <div class="reveal">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6 tracking-tight">
+                    Bayangkan Besok Pagi...
+                </h2>
+            </div>
+
+            <p class="reveal reveal-delay-1 text-lg text-zinc-400 leading-relaxed mb-8">
+                Kamu bangun tidur, dapat ide konten segar.
+            </p>
+
+            <div class="reveal reveal-delay-2 p-6 sm:p-8 rounded-2xl bg-indigo-950/20 border border-indigo-900/30 mb-10 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-indigo-500 to-violet-500 rounded-full"></div>
+                <p class="text-lg font-bold text-white mb-3 pl-4">Dalam waktu 15 menit:</p>
+                <p class="text-lg text-zinc-300 leading-relaxed pl-4">
+                    Skrip kelar, voiceover matang, video selesai di-edit, dan langsung upload!
+                </p>
+            </div>
+
+            <p class="reveal mb-6 text-lg text-zinc-300">
+                Semua itu bisa kamu lakukan <strong class="text-white">TANPA HARUS:</strong>
+            </p>
+
+            <div class="reveal space-y-4 text-zinc-400 mb-12">
+                <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-zinc-900/40 transition-colors duration-200">
+                    <span class="text-red-500/60 flex-shrink-0"><i class="fa-solid fa-xmark"></i></span>
+                    <span>Cari ruangan sepi bin senyap.</span>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-zinc-900/40 transition-colors duration-200">
+                    <span class="text-red-500/60 flex-shrink-0"><i class="fa-solid fa-xmark"></i></span>
+                    <span>Rekaman ulang berkali-kali sampai tenggorokan kering.</span>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-zinc-900/40 transition-colors duration-200">
+                    <span class="text-red-500/60 flex-shrink-0"><i class="fa-solid fa-xmark"></i></span>
+                    <span>Malu atau minder sama suara sendiri.</span>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-zinc-900/40 transition-colors duration-200">
+                    <span class="text-red-500/60 flex-shrink-0"><i class="fa-solid fa-xmark"></i></span>
+                    <span>Pusing nge-edit noise atau suara angin.</span>
+                </div>
+            </div>
+
+            <div class="reveal p-6 rounded-2xl bg-gradient-to-br from-emerald-950/30 to-teal-950/20 border border-emerald-500/15">
+                <p class="text-lg leading-relaxed text-emerald-300/90">
+                    🌟 <strong class="text-emerald-200">Fokusmu kembali ke yang paling penting:</strong> Bikin konten lebih banyak, ngumpulin cuan lebih cepat!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section id="pricing" class="py-24 relative">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(99,102,241,0.08),transparent_70%)]"></div>
+
+        <div class="relative max-w-3xl mx-auto px-5 sm:px-6 text-left">
+            <div class="reveal">
+                <span class="text-indigo-400 font-extrabold tracking-[0.2em] text-xs uppercase block mb-4">
+                    Terbatas Hari Ini
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight">
+                    HARI INI, CUKUP INVESTASI<br>SEKALI SEUMUR HIDUP
+                </h2>
+                <p class="text-lg text-zinc-500 leading-relaxed mb-10">
+                    Nggak ada biaya langganan bulanan yang bikin pusing kepala setiap bulan.
+                </p>
+            </div>
+
+            <div class="reveal reveal-delay-1 p-8 sm:p-10 rounded-3xl glass-card border-2 border-indigo-500/30 relative overflow-hidden shadow-[0_0_60px_rgba(99,102,241,0.08)] hover:border-indigo-500/40 transition-colors duration-500 mb-10">
+                <div class="absolute top-0 right-0 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-[10px] px-4 py-2 rounded-bl-2xl uppercase tracking-[0.2em]">
+                    Promo Terbaik
+                </div>
+
+                <div class="flex flex-col gap-1.5 mb-8 pt-2">
+                    <span class="text-zinc-600 line-through text-lg">Harga Normal: Rp97.000</span>
+                    <div class="flex items-baseline gap-3 flex-wrap">
+                        <span class="text-zinc-400 text-lg font-medium">Spesial Hari Ini:</span>
+                        <span class="text-5xl sm:text-6xl font-black text-white">Rp37.000</span>
+                    </div>
+                    <span class="text-indigo-400 font-semibold text-sm mt-1 flex items-center gap-2">
+                        <i class="fa-solid fa-infinity text-xs"></i>
+                        Sekali Bayar — Tanpa Biaya Bulanan!
+                    </span>
+                </div>
+
+                <div class="border-t border-zinc-800/60 pt-8 mb-8">
+                    <h4 class="text-white font-bold mb-5">Apa yang kamu dapatkan?</h4>
+                    <ul class="space-y-4 text-zinc-400">
+                        <li class="flex items-start gap-3.5">
+                            <span class="text-indigo-400 mt-0.5 flex-shrink-0"><i class="fa-solid fa-circle-check"></i></span>
+                            <div><strong class="text-zinc-200">Akses Permanen</strong> — Bayar sekali, pakai selamanya.</div>
+                        </li>
+                        <li class="flex items-start gap-3.5">
+                            <span class="text-indigo-400 mt-0.5 flex-shrink-0"><i class="fa-solid fa-circle-check"></i></span>
+                            <div><strong class="text-zinc-200">Tanpa Batas Kuota</strong> — Bebas generate berkali-kali tanpa takut habis.</div>
+                        </li>
+                        <li class="flex items-start gap-3.5">
+                            <span class="text-indigo-400 mt-0.5 flex-shrink-0"><i class="fa-solid fa-circle-check"></i></span>
+                            <div><strong class="text-zinc-200">Instant Activation</strong> — Habis bayar langsung aktif, nggak pakai nunggu admin bangun tidur.</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <a href="#LINK-CHECKOUT" target="_blank" rel="noopener noreferrer"
+                   class="group w-full py-5 bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-600 hover:from-emerald-400 hover:via-teal-400 hover:to-indigo-500 !text-white hover:!text-white font-black text-xl rounded-2xl shadow-[0_4px_30px_rgba(16,185,129,0.2)] hover:shadow-[0_4px_40px_rgba(16,185,129,0.35)] transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-3 text-center">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    AKSES T-VOICE SEKARANG — RP25.000
+                    <i class="fa-solid fa-arrow-right text-base transition-transform duration-300 group-hover:translate-x-1"></i>
+                </a>
+
+                <span class="block text-center text-xs text-zinc-600 mt-5 font-medium tracking-wide flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Garansi Aktivasi Instan · Sistem Pembayaran Aman
+                </span>
+            </div>
+
+            <p class="reveal text-zinc-600 text-xs leading-relaxed">
+                *Penawaran ini dapat berubah sewaktu-waktu tergantung pada kapasitas server pemrosesan AI kami. Amankan harga promosi sekali bayar Anda sekarang juga.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="py-8 border-t border-zinc-800/40">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6 text-left">
+            <p class="text-zinc-700 text-xs">
+                © 2026 T-Voice by Maximalabs
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===== TOAST ===== -->
+    <div id="custom-toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-zinc-900/95 backdrop-blur-sm border border-zinc-700/50 text-zinc-200 px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm pointer-events-none">
+        <span id="toast-icon" class="text-indigo-400 text-lg"></span>
+        <span id="toast-message" class="text-sm font-medium"></span>
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Speech Synthesis — Robot only
+        const speechSynth = window.speechSynthesis;
+
+        function playVoice() {
+            if (speechSynth.speaking) {
+                speechSynth.cancel();
+                resetPlayButton();
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance("Halo. Saya akan menjelaskan produk ini. Robot banget kan?");
+            utterance.rate = 0.65;
+            utterance.pitch = 0.7;
+
+            const voices = speechSynth.getVoices();
+            const idVoice = voices.find(v => v.lang.includes('id') || v.lang.includes('ID'));
+            if (idVoice) utterance.voice = idVoice;
+
+            document.getElementById('btn-icon-robot').className = 'fa-solid fa-stop text-xs';
+            document.getElementById('btn-text-robot').innerText = 'Hentikan';
+
+            utterance.onend = () => resetPlayButton();
+            utterance.onerror = () => resetPlayButton();
+
+            speechSynth.speak(utterance);
+        }
+
+        function resetPlayButton() {
+            document.getElementById('btn-icon-robot').className = 'fa-solid fa-play text-xs';
+            document.getElementById('btn-text-robot').innerText = 'Dengar Suara Robot';
+        }
+
+        // Toast
+        function showToast(message, iconClass) {
+            const toast = document.getElementById('custom-toast');
+            document.getElementById('toast-icon').className = iconClass;
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+
+        // Pre-load Voices
+        window.onload = function() {
+            if (typeof speechSynth !== 'undefined' && speechSynth.onvoiceschanged !== undefined) {
+                speechSynth.onvoiceschanged = () => speechSynth.getVoices();
+            }
+        };
+    </script>
+</body>
+</html>

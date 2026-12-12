@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!--
+  Landing page NexSearch by Maximalabs.
+  Cara pakai: pasang link checkout produkmu di tombol beli (cari "#LINK-CHECKOUT" atau tombol di bagian harga),
+  ganti nama "NexSearch" dengan nama produkmu kalau mau, lalu tempel di Scalev, Lynk.id, atau hosting HTML lain.
+-->
+
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexSearch - Engine Riset & Search Cerdas Berbasis AI</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#060919',
+                            900: '#0B0F29',
+                            800: '#12183B',
+                            700: '#1E2555',
+                        },
+                        purple: {
+                            500: '#A855F7',
+                            600: '#9333EA',
+                            700: '#7E22CE',
+                            900: '#3B0764',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .bg-grid {
+            background-image: radial-gradient(rgba(168, 85, 247, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-slate-100 antialiased selection:bg-purple-500 selection:text-white">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-navy-950/80 backdrop-blur-md border-b border-purple-900/40">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-gradient-to-tr from-purple-600 to-indigo-600 p-2 rounded-xl text-white shadow-lg shadow-purple-500/20">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <span class="font-extrabold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-purple-400">NexSearch</span>
+            </div>
+            <a href="#buy-now" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-lg shadow-purple-600/30 transition-all hover:scale-105">
+                Dapatkan Sekarang
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 relative overflow-hidden bg-grid">
+        <div class="absolute inset-0 bg-gradient-to-b from-purple-900/10 via-navy-950/80 to-navy-950 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-950/80 border border-purple-500/30 text-purple-300 text-xs font-semibold mb-6">
+                <i data-lucide="sparkles" class="w-4 h-4 text-purple-400"></i>
+                <span>Generasi Terbaru Engine Riset AI Grounding</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight text-white mb-6">
+                Ubah Cara Anda Mencari Informasi di Internet. <br class="hidden sm:inline"/>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-indigo-300 to-white">
+                    Akurat, Valid & Bebas Hoax.
+                </span>
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+                Tinggalkan pencarian manual yang menyita waktu. <strong>NexSearch</strong> menggabungkan pemrosesan AI mutakhir dengan web grounding realtime untuk menyajikan data valid lengkap dengan rujukan sumber terpercaya secara instant.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                <a href="#buy-now" class="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white px-8 py-4 rounded-xl text-base font-bold shadow-xl shadow-purple-600/30 transition-all hover:scale-105 flex items-center justify-center gap-2">
+                    <span>Akses NexSearch Sekarang</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+            <!-- Pricing Tag Badge -->
+            <div class="inline-flex items-center gap-3 bg-navy-900/90 border border-purple-500/30 px-6 py-3 rounded-2xl shadow-xl">
+                <span class="text-xs text-slate-400">Harga Spesial Promo:</span>
+                <span class="text-xs text-slate-500 line-through">Rp 299.000</span>
+                <span class="text-xl font-extrabold text-purple-400">Rp 49.000</span>
+                <span class="text-[10px] bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded font-bold uppercase">Sekali Bayar</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- App Preview Mockup Section -->
+    <section class="pb-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-navy-900 border border-purple-500/30 rounded-2xl shadow-2xl shadow-purple-950/50 p-4 sm:p-6 backdrop-blur-xl">
+                <div class="flex items-center gap-2 border-b border-purple-900/50 pb-4 mb-6">
+                    <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                    <span class="text-xs text-slate-400 ml-2 font-mono">app.nexsearch.ai</span>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="bg-navy-800/60 p-4 rounded-xl border border-purple-900/40 text-left">
+                        <div class="flex items-center gap-2 text-xs font-semibold text-purple-300 mb-2">
+                            <i data-lucide="globe" class="w-4 h-4 text-purple-400"></i>
+                            <span>Sumber Web Terintegrasi</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-2">Analisis Komparatif Pasar & Industri Terkini</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            NexSearch secara otomatis menyaring ribuan artikel web, mengekstraksi data mentah, dan menyusun riset ke dalam tabel terstruktur serta rujukan kutipan (*inline citations*) yang siap dipakai.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section class="py-20 bg-navy-900/50 border-y border-purple-900/40">
+        <div class="max-w-6xl mx-auto px-4">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-4">
+                    Fitur Unggulan NexSearch
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Dirancang khusus untuk mendukung produktivitas tinggi bagi profesional, akademisi, dan pebisnis digital.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Feature 1 -->
+                <div class="bg-navy-900 border border-purple-900/40 p-6 rounded-2xl hover:border-purple-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Deep Research Mode</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Investigasi mendalam dengan smart filter hoax, menyajikan data komparatif, dan format tabel komprehensif.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-navy-900 border border-purple-900/40 p-6 rounded-2xl hover:border-purple-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="languages" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Multi-Language Synthesis</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Cari informasi dari berbagai sumber global dalam berbagai bahasa dan dapatkan hasil terjemahan matang dalam Bahasa Indonesia.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-navy-900 border border-purple-900/40 p-6 rounded-2xl hover:border-purple-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="volume-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Audio Voice Reader</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Dengarkan hasil analisis dan ringkasan riset secara langsung dengan fitur Text-to-Speech bawaan Bahasa Indonesia.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-navy-900 border border-purple-900/40 p-6 rounded-2xl hover:border-purple-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="file-down" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Export Laporan Instant</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Ekspor hasil pencarian dan riset ke dalam format Markdown (.md), Word (.doc), atau Cetak PDF sekali klik.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Pricing / Checkout Section -->
+    <section id="buy-now" class="py-20 relative px-4">
+        <div class="max-w-3xl mx-auto bg-gradient-to-b from-navy-900 to-navy-950 border border-purple-500/40 rounded-3xl p-8 sm:p-12 shadow-2xl text-center relative overflow-hidden">
+            
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-purple-600/20 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-indigo-600/20 rounded-full blur-3xl"></div>
+
+            <div class="relative z-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-purple-400 mb-2 block">Lisensi Akses Penuh</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Dapatkan NexSearch Sekarang</h2>
+                <p class="text-slate-400 text-sm max-w-lg mx-auto mb-8">
+                    Investasi sekali untuk meningkatkan efisiensi riset dan pencarian informasi Anda tanpa batas waktu.
+                </p>
+
+                <!-- Pricing Card Box -->
+                <div class="bg-navy-950/80 border border-purple-900/80 rounded-2xl p-6 max-w-md mx-auto mb-8 text-left">
+                    <div class="flex justify-between items-baseline mb-4 pb-4 border-b border-purple-900/50">
+                        <div>
+                            <span class="text-lg font-bold text-white">NexSearch Pro</span>
+                            <p class="text-xs text-slate-400">Akses Tools & Source Code</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-500 line-through">Rp 299.000</span>
+                            <div class="text-3xl font-extrabold text-purple-400">Rp 49.000</div>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-3 text-xs text-slate-300 mb-6">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400"></i>
+                            <span>Akses Web App NexSearch</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400"></i>
+                            <span>Deep Research & Multi-Language Grounding</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400"></i>
+                            <span>Fitur Dengarkan (TTS Voice Reader)</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400"></i>
+                            <span>Ekspor Dokumen (Markdown, Word & PDF)</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400"></i>
+                            <span>Tanpa Langganan Bulanan (Sekali Bayar)</span>
+                        </li>
+                    </ul>
+
+                    <a href="https://wa.me/?text=Halo,%20saya%20ingin%20membeli%20NexSearch%20seharga%20Rp49.000" target="_blank" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2 text-sm">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        <span>Beli Sekarang - Rp 49.000</span>
+                    </a>
+                </div>
+
+                <div class="flex items-center justify-center gap-6 text-slate-400 text-xs">
+                    <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-purple-400"></i> Pembayaran Aman</span>
+                    <span class="flex items-center gap-1.5"><i data-lucide="zap" class="w-4 h-4 text-purple-400"></i> Akses Instant</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-purple-900/40 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>&copy; 2026 NexSearch. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

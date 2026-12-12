@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<!--
+  Landing page SaCu Pro by Maximalabs.
+  Cara pakai: pasang link checkout produkmu di tombol beli (cari "#LINK-CHECKOUT" atau tombol di bagian harga),
+  ganti nama "SaCu Pro" dengan nama produkmu kalau mau, lalu tempel di Scalev, Lynk.id, atau hosting HTML lain.
+-->
+
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaCu Pro - Framework Sales Page Cuan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1', // Indigo
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b', // Dipergelap agar kontras di BG terang
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- Landing Page Utilities --- */
+        body {
+            background-color: #F2F5FA; /* Sesuai Request */
+            background-attachment: fixed;
+            background-size: cover;
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #4338ca 0%, #0891b2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        /* --- Countdown Timer Styles --- */
+        .countdown-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            color: #dc2626; 
+            padding: 20px;
+            border-radius: 12px; 
+            text-align: center;
+            max-width: 100%;
+            margin: 0 auto; 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #fee2e2; 
+        }
+
+        .large-text {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #991b1b; 
+        }
+
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px; 
+        }
+
+        .timer-box {
+            background-color: #dc2626; 
+            color: white;
+            border-radius: 8px;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 900;
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            box-shadow: 0 4px 6px rgba(220, 38, 38, 0.3);
+        }
+
+        .label {
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 8px;
+            color: #4b5563; 
+            text-transform: uppercase;
+        }
+
+        .timer-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @media (max-width: 600px) {
+            .countdown-container { padding: 15px; }
+            .timer-container { gap: 8px; }
+            .timer-box { width: 60px; height: 60px; font-size: 22px; }
+            .label { font-size: 10px; }
+            .large-text { font-size: 14px; }
+        }
+
+        /* --- Pop Up Sales Notification Styles --- */
+        .hidden{display:none!important}
+        #box-notification{
+            display:flex;
+            align-items:center;
+            position:fixed;
+            bottom:5px;
+            left:50%;
+            transform:translateX(-50%);
+            background-color:#ffffff;
+            padding:6px 10px;
+            border-radius:8px;
+            box-shadow:0 3px 6px rgb(0 0 0 / .1);
+            width:320px;
+            max-width:90%;
+            text-align:left;
+            font-size:14px;
+            font-family:'Inter', sans-serif;
+            z-index: 9999;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        #image{
+            width:80px;
+            height:auto;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin-right:6px;
+            flex-shrink: 0;
+        }
+        #image img{
+            width:100%;
+            height:auto;
+            border-radius:5px;
+        }
+        #box-notification .content{
+            flex-grow:1;
+            color:#333;
+            text-align:left;
+            line-height:1.1;
+        }
+    </style>
+</head>
+<body class="text-slate-900 antialiased relative overflow-x-hidden selection:bg-brand-200">
+
+    <div class="blob bg-indigo-300 w-96 h-96 rounded-full top-0 -left-48 animate-float"></div>
+    <div class="blob bg-cyan-300 w-80 h-80 rounded-full bottom-0 -right-40 animate-float" style="animation-delay: 2s;"></div>
+
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-16 lg:py-24 relative z-10 pb-32">
+        
+        <header class="text-center mb-16 reveal">
+            <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 text-sm font-bold tracking-wider text-brand-700 uppercase bg-brand-100 rounded-full border border-brand-200 shadow-sm">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-600"></span>
+                </span>
+                Khusus Creator & Digital Marketer
+            </div>
+            
+            <h1 class="font-display text-4xl sm:text-6xl font-extrabold leading-tight tracking-tight text-slate-900 mb-8">
+                Bikin Landing Page yang Menghantui Pikiran Pembeli Sampai Mereka <br>
+                <span class="text-gradient">Kebelet Transfer</span>
+            </h1>
+            
+            <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-2xl mx-auto font-medium">
+                Nggak perlu jadi pujangga buat bikin sales copy yang "ngeno". Cukup gunakan bahasa sehari-hari yang ngalir, membius, dan <span class="text-brand-700 font-bold">konversi tinggi.</span>
+            </p>
+        </header>
+
+        <div class="mb-20 reveal delay-100 flex justify-center">
+            <div class="relative w-full max-w-lg sm:max-w-xl lg:max-w-2xl rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white backdrop-blur-sm hover:shadow-brand-500/20 transition-all duration-500 group transform hover:-translate-y-1">
+                <img src="https://z-cdn-media.chatglm.cn/files/823ee4f6-8299-4b95-a18b-333d6b734c46.png?auth_key=1875105094-74158d5c469342e0afc156d523c48ac7-0-808516bfce339cddb2c407b290a7e459" 
+                     alt="Perbandingan Tulisan Nyambung vs Tulisan Bagus" 
+                     class="w-full h-auto object-cover transform group-hover:scale-[1.02] transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent pointer-events-none"></div>
+            </div>
+        </div>
+
+        <section class="mb-24 reveal delay-200">
+            <div class="glass-card rounded-[2.5rem] p-8 sm:p-10 relative overflow-hidden group">
+                <div class="absolute top-4 left-6 text-8xl font-serif text-slate-200 opacity-50 -z-10">"</div>
+                
+                <div class="relative z-10">
+                    <p class="text-xl sm:text-2xl font-display font-bold text-slate-800 italic mb-6 text-center">
+                        "Gue udah bikin landing page bagus, desain keren, tapi kok yang beli dikit banget ya?"
+                    </p>
+                    
+                    <div class="space-y-4 text-slate-700 leading-relaxed border-t border-slate-100 pt-6">
+                        <p>
+                            Pernah ngerasa gitu? Kamu udah buang waktu berjam-jam nulis, pasang desain mahal, tapi pas dibaca ulang rasanya <span class="text-slate-900 font-semibold">kaku banget.</span> Kayak dengerin robot lagi jualan panci.
+                        </p>
+                        <p>
+                            Masalahnya bukan di produkmu, tapi di cara kamu "ngomong". Pembaca sekarang alergi sama bahasa marketing yang lebay, klise, dan terlalu teknis.
+                        </p>
+                        <p>
+                            Mereka butuh teman ngobrol yang ngerti masalah mereka, bukan sekadar brosur berjalan yang cuma mau nguras dompet mereka.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-24 reveal delay-300">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-3xl font-bold mb-4 text-slate-900">Memperkenalkan: SaCu Pro 🚀</h2>
+                <p class="text-slate-700 max-w-lg mx-auto">
+                    Sebuah tools dengan framework sales page yang dirancang khusus untuk mengubah pengunjung "iseng" menjadi pembeli "loyal".
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-dashed border-slate-300 mb-10 shadow-sm">
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 text-center">
+                    <div class="flex-1">
+                        <span class="inline-block p-3 bg-indigo-100 rounded-2xl mb-3 text-2xl">📝</span>
+                        <h4 class="font-bold text-slate-900 text-lg">1. Input Data</h4>
+                        <p class="text-sm text-slate-600 mt-1">Nama, Harga, & Benefit</p>
+                    </div>
+                    <div class="text-indigo-300 text-2xl hidden md:block">➜</div>
+                    <div class="flex-1">
+                        <span class="inline-block p-3 bg-purple-100 rounded-2xl mb-3 text-2xl">⚡</span>
+                        <h4 class="font-bold text-slate-900 text-lg">2. Proses AI</h4>
+                        <p class="text-sm text-slate-600 mt-1">Tools menyusun otomatis</p>
+                    </div>
+                    <div class="text-indigo-300 text-2xl hidden md:block">➜</div>
+                    <div class="flex-1">
+                        <span class="inline-block p-3 bg-pink-100 rounded-2xl mb-3 text-2xl">🚀</span>
+                        <h4 class="font-bold text-slate-900 text-lg">3. Siap Jualan</h4>
+                        <p class="text-sm text-slate-600 mt-1">Landing page membius</p>
+                    </div>
+                </div>
+                <div class="mt-8 pt-6 border-t border-slate-100 text-center">
+                    <p class="text-slate-800 font-medium text-lg">
+                        💎 <span class="text-brand-700 font-bold">Bayar Sekali, Pakai Selamanya.</span> Tidak ada biaya langganan bulanan, investasi cerdas untuk jangka panjang.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid gap-6">
+                <div class="group bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-brand-200 transition-all duration-300">
+                    <div class="flex items-start gap-5">
+                        <div class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-200 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl mb-2 text-slate-900 group-hover:text-brand-600 transition-colors">Copy yang "Nghantui"</h3>
+                            <p class="text-slate-700 leading-relaxed">Framework ini bikin penawaranmu tetap nempel di benak mereka bahkan setelah mereka tutup tab browser. Mereka akan memikirkan offer kamu saat tidur.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-brand-200 transition-all duration-300">
+                    <div class="flex items-start gap-5">
+                        <div class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-cyan-500 to-blue-600 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-200 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl mb-2 text-slate-900 group-hover:text-brand-600 transition-colors">Bikin Penasaran & Klik-able</h3>
+                            <p class="text-slate-700 leading-relaxed">Ngajakin kamu cara nyusun kalimat "Clickbait positif" yang bikin orang nggak tahan buat nggak klik tombol beli atau CTA kamu.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-brand-200 transition-all duration-300">
+                    <div class="flex items-start gap-5">
+                        <div class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-200 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl mb-2 text-slate-900 group-hover:text-brand-600 transition-colors">Anti Stuck Nulis</h3>
+                            <p class="text-slate-700 leading-relaxed">Kita bedah otak kamu supaya ide ngalir terus saat nulis deskripsi produk. Kerangka kerja ini bekerja seperti autopilot untuk kreativitasmu.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-brand-200 transition-all duration-300">
+                    <div class="flex items-start gap-5">
+                        <div class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-orange-400 to-pink-500 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-orange-200 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl mb-2 text-slate-900 group-hover:text-brand-600 transition-colors">Laku Tanpa Gimmick Murahan</h3>
+                            <p class="text-slate-700 leading-relaxed">Tetap konversi tinggi walaupun tanpa testimoni palsu, countdown timer palsu, atau harga coret yang nggak masuk akal. Jualan dengan elegan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-24 reveal delay-300">
+            <div class="bg-slate-900 text-white p-8 sm:p-12 rounded-[2.5rem] relative overflow-hidden shadow-2xl">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse-slow"></div>
+                <div class="relative z-10">
+                    <h2 class="text-2xl font-display font-bold mb-8 text-center text-white">Kenapa SaCu Pro Berbeda?</h2>
+                    <div class="space-y-5 max-w-lg mx-auto">
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-8 h-8 rounded-full bg-brand-600 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <p class="text-slate-300 font-medium"><span class="text-brand-300 font-bold">Alur Ngalir:</span> Pembaca bakal ngerasa kayak lagi dengerin saran dari teman baik, bukan guru ngaji.</p>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-8 h-8 rounded-full bg-brand-600 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <p class="text-slate-300 font-medium"><span class="text-brand-300 font-bold">Persuasi Halus:</span> Menggerakkan orang buat ambil tindakan tanpa mereka merasa dipaksa.</p>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-8 h-8 rounded-full bg-brand-600 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <p class="text-slate-300 font-medium"><span class="text-brand-300 font-bold">To the Point:</span> Nggak pakai basa-basi busuk yang bikin pembaca bosen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="text-center mb-16 reveal delay-400">
+            <div class="glass-card p-8 sm:p-12 rounded-[2.5rem] border-2 border-brand-100 relative">
+                <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-brand-600 to-cyan-500 text-white px-6 py-2 rounded-full text-sm font-bold shadow-lg uppercase tracking-wide">
+                    Offer Terbatas
+                </div>
+
+                <div class="mb-8">
+                    <h2 class="text-3xl sm:text-5xl font-display font-black text-slate-900 mb-2 tracking-tight">
+                        Dapatkan Akses Sekarang
+                    </h2>
+                    <p class="text-brand-700 font-bold text-lg sm:text-xl mb-6">Mulai ciptakan sales page yang menghasilkan cuan.</p>
+                    
+                    <p class="text-slate-400 line-through text-lg mb-1">Investasi Normal Rp199.000</p>
+                    <p class="text-4xl font-extrabold text-slate-900">Harga Spesial Hari Ini</p>
+                    <p class="text-5xl font-black text-brand-700 mt-2">Rp97.000</p>
+                </div>
+
+                <div class="mb-8">
+                    <div class="countdown-container">
+                        <div class="large-text">Segera Checkout Sebelum:</div>
+                        <div class="timer-container">
+                            <div class="timer-item">
+                                <div class="timer-box" id="hours">00</div>
+                                <div class="label">Jam</div>
+                            </div>
+                            <div class="timer-item">
+                                <div class="timer-box" id="minutes">30</div>
+                                <div class="label">Menit</div>
+                            </div>
+                            <div class="timer-item">
+                                <div class="timer-box" id="seconds">00</div>
+                                <div class="label">Detik</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#LINK-CHECKOUT" class="group relative inline-flex items-center justify-center w-full sm:w-auto px-10 py-5 text-lg font-bold text-white transition-all duration-200 bg-slate-900 font-display rounded-2xl hover:bg-slate-800 hover:scale-[1.02] hover:shadow-2xl">
+                    Amankan Framework SaCu Pro ⚡
+                </a>
+            </div>
+        </section>
+
+        <section class="mb-16 reveal">
+            <div class="bg-slate-900 rounded-[1.7rem] p-8 text-center border border-slate-700 relative overflow-hidden">
+                <h3 class="text-2xl md:text-3xl font-display font-bold text-white mt-4 mb-2">Mau Cuan Lebih Maksimal? 🔥</h3>
+                <p class="text-slate-300 mb-6">Ambil <span class="text-yellow-400 font-bold">Lisensi Jual Kembali (Resell Rights)</span> SaCu Pro.</p>
+                <a href="#LINK-CHECKOUT" class="inline-block bg-yellow-500 text-slate-900 font-bold py-3 px-8 rounded-xl">Ambil Lisensi Jual Kembali</a>
+            </div>
+        </section>
+
+        <footer class="text-center text-slate-500 text-sm pb-12">
+            <p>&copy; 2026 SaCu Pro. Crafted for High Conversion.</p>
+        </footer>
+    </main>
+
+    <div id="box-notification" class="hidden">
+        <div id="image"><img src="https://scalev.cepat.digital/media/1728770748124-Green.webp" alt=""></div>
+        <div class="content"><span id="data-container"></span></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(reveal => revealOnScroll.observe(reveal));
+        });
+
+        const countdownEnd = new Date().getTime() + 30 * 60 * 1000;
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = countdownEnd - now;
+            const hours = Math.floor((distance / (1000 * 60 * 60)));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+        }, 1000);
+    </script>
+</body>
+</html>

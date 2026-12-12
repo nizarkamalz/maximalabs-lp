@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<!--
+  Landing page MyTeman by Maximalabs.
+  Cara pakai: pasang link checkout produkmu di tombol beli (cari "#LINK-CHECKOUT" atau tombol di bagian harga),
+  ganti nama "MyTeman" dengan nama produkmu kalau mau, lalu tempel di Scalev, Lynk.id, atau hosting HTML lain.
+-->
+
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyTeman - Solusi Kesehatan Mental CBT & AI Companion</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              pink: {
+                50: '#fdf2f8',
+                100: '#fce7f3',
+                200: '#fbcfe8',
+                300: '#f9a8d4',
+                400: '#f472b6',
+                500: '#ec4899',
+                600: '#db2777',
+                700: '#be185d',
+                800: '#9d174d',
+                900: '#831843',
+              },
+              rose: {
+                50: '#fff1f2',
+                100: '#ffe4e6',
+                200: '#fecdd3',
+                300: '#fda4af',
+                400: '#fb7185',
+                500: '#f43f5e',
+                600: '#e11d48',
+                700: '#be123c',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            }
+          },
+        },
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #ffffff;
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .gradient-bg {
+        background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+      }
+      @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+      }
+      .animate-float {
+        animation: float 4s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body class="text-gray-800 antialiased selection:bg-pink-500 selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-pink-100 transition-all">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#LINK-CHECKOUT" class="flex items-center gap-2.5">
+          <div class="w-10 h-10 bg-pink-100 border border-pink-200 rounded-2xl flex items-center justify-center text-xl shadow-xs">🌸</div>
+          <div>
+            <span class="text-xl font-black tracking-tight text-gray-900">My<span class="gradient-text">Teman</span></span>
+            <span class="block text-[9px] font-bold uppercase tracking-widest text-pink-500">CBT AI Companion</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center gap-8 font-semibold text-xs text-gray-600">
+          <a href="#fitur" class="hover:text-pink-600 transition-colors">Fitur Unggulan</a>
+          <a href="#metode" class="hover:text-pink-600 transition-colors">Metode CBT</a>
+          <a href="#testimoni" class="hover:text-pink-600 transition-colors">Kata Pengguna</a>
+          <a href="#harga" class="hover:text-pink-600 transition-colors">Paket Harga</a>
+          <a href="#faq" class="hover:text-pink-600 transition-colors">FAQ</a>
+        </nav>
+
+        <!-- CTA Header -->
+        <div class="flex items-center gap-3">
+          <a href="#harga" class="gradient-bg text-white px-5 py-2.5 rounded-full font-bold text-xs shadow-md shadow-pink-200 hover:shadow-lg hover:shadow-pink-300 hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+            <span>Mulai Sekarang</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="pt-32 pb-20 md:pt-40 md:pb-32 bg-gradient-to-b from-pink-50/70 via-rose-50/30 to-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+          
+          <!-- Hero Text -->
+          <div class="space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-pink-100/70 border border-pink-200 rounded-full text-pink-700 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+              <span>Baru Rilis • Pendamping Kesehatan Mental CBT</span>
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-gray-900 leading-[1.15] tracking-tight">
+              Tenangkan Pikiran, Redakan Cemas Bersama <span class="gradient-text">MyTeman</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-gray-600 leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
+              Aplikasi pendamping kesehatan mental berbasis Cognitive Behavioral Therapy (CBT) & Artificial Intelligence. Hadir untuk mendengarkan tanpa menghakimi, membantu reframing pikiran negatif, dan meredakan stres kapan pun kamu butuhkan.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#harga" class="w-full sm:w-auto gradient-bg text-white px-8 py-4 rounded-2xl font-bold text-sm shadow-xl shadow-pink-300/60 hover:shadow-2xl hover:shadow-pink-400 hover:-translate-y-0.5 transition-all text-center flex items-center justify-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Akses MyTeman — Rp 49.000</span>
+              </a>
+              <a href="#fitur" class="w-full sm:w-auto bg-white border border-pink-200 text-pink-600 hover:bg-pink-50 px-8 py-4 rounded-2xl font-bold text-sm transition-all text-center flex items-center justify-center gap-2">
+                <i data-lucide="play-circle" class="w-4 h-4"></i>
+                <span>Pelajari Fitur</span>
+              </a>
+            </div>
+
+            <!-- Single Transparency Badge -->
+            <div class="pt-6 border-t border-pink-100 flex items-center justify-center lg:justify-start gap-3 text-xs text-gray-500">
+              <div class="flex items-center gap-1.5 font-semibold text-gray-700 bg-pink-50 px-3 py-1.5 rounded-full border border-pink-100">
+                <i data-lucide="shield-check" class="w-4 h-4 text-pink-500"></i>
+                <span>Sekali bayar, akses penuh tanpa langganan tersembunyi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Mockup Card -->
+          <div class="relative flex justify-center lg:justify-end">
+            <div class="w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border border-pink-100 relative animate-float">
+              <!-- Mock App Window -->
+              <div class="bg-gradient-to-r from-pink-500 to-rose-500 p-4 rounded-2xl text-white flex justify-between items-center mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">🌸</span>
+                  <span class="font-bold text-sm">MyTeman Bicara</span>
+                </div>
+                <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-bold">Aktif 24/7</span>
+              </div>
+
+              <!-- Chat Bubble Preview -->
+              <div class="space-y-3 mb-4 text-xs">
+                <div class="bg-pink-50 p-3 rounded-2xl rounded-tl-none border border-pink-100 text-gray-700">
+                  <p className="font-semibold text-pink-700 mb-1">MyTeman 🌸</p>
+                  "Halo! Kebayang rasanya beban yang kamu pikul hari ini pasti berat sekali. Kamu mau ceritakan lebih banyak ke aku?"
+                </div>
+                <div class="bg-pink-500 text-white p-3 rounded-2xl rounded-tr-none ml-auto max-w-[85%]">
+                  "Aku merasa cemas banget soal presentasi esok hari, takut banget bikin kesalahan."
+                </div>
+                <div class="bg-pink-50 p-3 rounded-2xl rounded-tl-none border border-pink-100 text-gray-700">
+                  <p className="font-semibold text-pink-700 mb-1">MyTeman 🌸 (Reframing CBT)</p>
+                  "Perasaan cemas itu wajar. Namun ingat, merasa cemas bukan berarti kamu akan pasti gagal. Mari kita urai ketakutan ini bersama..."
+                </div>
+              </div>
+
+              <!-- Floating Feature Tags -->
+              <div class="grid grid-cols-2 gap-2 text-[11px] font-bold">
+                <div class="bg-pink-50 text-pink-700 p-2.5 rounded-xl border border-pink-100 flex items-center gap-1.5">
+                  <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                  <span>100% Privat Local</span>
+                </div>
+                <div class="bg-rose-50 text-rose-700 p-2.5 rounded-xl border border-rose-100 flex items-center gap-1.5">
+                  <i data-lucide="brain" class="w-3.5 h-3.5"></i>
+                  <span>Pendekatan CBT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BANNER -->
+    <section class="py-10 bg-gradient-to-r from-pink-600 via-rose-500 to-pink-600 text-white shadow-inner">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div>
+            <p class="text-3xl md:text-4xl font-black">24/7</p>
+            <p class="text-xs text-pink-100 font-medium mt-1">Siap Mendengar Kapan Saja</p>
+          </div>
+          <div>
+            <p class="text-3xl md:text-4xl font-black">100%</p>
+            <p class="text-xs text-pink-100 font-medium mt-1">Privasi Tersimpan di Perangkat</p>
+          </div>
+          <div>
+            <p class="text-3xl md:text-4xl font-black">CBT</p>
+            <p class="text-xs text-pink-100 font-medium mt-1">Metode Berbasis Psikologi</p>
+          </div>
+          <div>
+            <p class="text-3xl md:text-4xl font-black">1 Harga</p>
+            <p class="text-xs text-pink-100 font-medium mt-1">Tanpa Biaya Bulanan Berulang</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="fitur" class="py-20 md:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+          <span class="text-xs font-bold text-pink-600 uppercase tracking-widest bg-pink-50 px-3 py-1 rounded-full border border-pink-100">Ekosistem Lengkap</span>
+          <h2 class="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">Semua Fitur yang Kamu Butuhkan untuk Kedamaian Jiwa</h2>
+          <p class="text-sm text-gray-500 font-medium">Dirancang khusus secara ilmiah dengan pendekatan Terapi Perilaku Kognitif (CBT) yang terbukti secara klinis.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Feature Card 1 -->
+          <div class="bg-pink-50/40 p-8 rounded-3xl border border-pink-100 hover:border-pink-300 hover:shadow-xl hover:shadow-pink-100 transition-all group">
+            <div class="w-12 h-12 bg-gradient-to-tr from-pink-500 to-rose-500 text-white rounded-2xl flex items-center justify-center mb-6 shadow-md shadow-pink-200 group-hover:scale-110 transition-transform">
+              <i data-lucide="message-square" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-gray-900 mb-2">MyTeman AI Bicara</h3>
+            <p class="text-xs text-gray-600 leading-relaxed font-medium">Teman curhat pintar berbasis AI yang siap mendengarkan cerita kamu kapan pun tanpa stigma. Lengkap dengan respon suara hangat (Text-to-Speech).</p>
+          </div>
+
+          <!-- Feature Card 2 -->
+          <div class="bg-pink-50/40 p-8 rounded-3xl border border-pink-100 hover:border-pink-300 hover:shadow-xl hover:shadow-pink-100 transition-all group">
+            <div class="w-12 h-12 bg-gradient-to-tr from-pink-500 to-rose-500 text-white rounded-2xl flex items-center justify-center mb-6 shadow-md shadow-pink-200 group-hover:scale-110 transition-transform">
+              <i data-lucide="brain" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-gray-900 mb-2">Reframing Pikiran Negatif</h3>
+            <p class="text-xs text-gray-600 leading-relaxed font-medium">Ubah pola pikir distorsif (catastrophizing, all-or-nothing) menjadi 3 sudut pandang alternatif yang objektif dan menenangkan.</p>
+          </div>
+
+          <!-- Feature Card 3 -->
+          <div class="bg-pink-50/40 p-8 rounded-3xl border border-pink-100 hover:border-pink-300 hover:shadow-xl hover:shadow-pink-100 transition-all group">
+            <div class="w-12 h-12 bg-gradient-to-tr from-pink-500 to-rose-500 text-white rounded-2xl flex items-center justify-center mb-6 shadow-md shadow-pink-200 group-hover:scale-110 transition-transform">
+              <i data-lucide="wind" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-gray-900 mb-2">Latihan Bernapas 4-4-4</h3>
+            <p class="text-xs text-gray-600 leading-relaxed font-medium">Panduan visual pernapasan teratur untuk meredakan kepanikan, serangan kecemasan, dan ketegangan otot secara instan.</p>
+          </div>
+
+          <!-- Feature Card 4 -->
+          <div class="bg-pink-50/40 p-8 rounded-3xl border border-pink-100 hover:border-pink-300 hover:shadow-xl hover:shadow-pink-100 transition-all group">
+            <div class="w-12 h-12 bg-gradient-to-tr from-pink-500 to-rose-500 text-white rounded-2xl flex items-center justify-center mb-6 shadow-md shadow-pink-200 group-hover:scale-110 transition-transform">
+              <i data-lucide="activity" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-gray-900 mb-2">Jurnal Mood & Emosi</h3>
+            <p class="text-xs text-gray-600 leading-relaxed font-medium">Pantau siklus naik-turun suasana hati harianmu lengkap dengan pemicu dan tingkat intensitas emosi secara rinci.</p>
+          </div>
+
+          <!-- Feature Card 5 -->
+          <div class="bg-pink-50/40 p-8 rounded-3xl border border-pink-100 hover:border-pink-300 hover:shadow-xl hover:shadow-pink-100 transition-all group">
+            <div class="w-12 h-12 bg-gradient-to-tr from-pink-500 to-rose-500 text-white rounded-2xl flex items-center justify-center mb-6 shadow-md shadow-pink-200 group-hover:scale-110 transition-transform">
+              <i data-lucide="heart" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-gray-900 mb-2">Jurnal Syukur Harian</h3>
+            <p class="text-xs text-gray-600 leading-relaxed font-medium">Latihan harian menulis 3 hal positif untuk melatih otakmu agar selalu menemukan rasa syukur di tengah tantangan hidup.</p>
+          </div>
+
+          <!-- Feature Card 6 -->
+          <div class="bg-pink-50/40 p-8 rounded-3xl border border-pink-100 hover:border-pink-300 hover:shadow-xl hover:shadow-pink-100 transition-all group">
+            <div class="w-12 h-12 bg-gradient-to-tr from-pink-500 to-rose-500 text-white rounded-2xl flex items-center justify-center mb-6 shadow-md shadow-pink-200 group-hover:scale-110 transition-transform">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-gray-900 mb-2">Deteksi Krisis & Bantuan</h3>
+            <p class="text-xs text-gray-600 leading-relaxed font-medium">Sistem deteksi otomatis keadaan darurat yang langsung menghubungkan kamu dengan nomor hotline krisis resmi di Indonesia.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- METHOD CBT SECTION -->
+    <section id="metode" class="py-20 bg-pink-50/50 border-y border-pink-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          
+          <div class="space-y-6">
+            <span class="text-xs font-bold text-pink-600 uppercase tracking-widest bg-white px-3 py-1 rounded-full border border-pink-200">Mengapa CBT?</span>
+            <h2 class="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">Metode Berbasis Bukti yang Diakui Para Ahli Psikologi</h2>
+            <p class="text-xs md:text-sm text-gray-600 leading-relaxed font-medium">
+              Cognitive Behavioral Therapy (CBT) adalah metode terapi psikologis paling populer di dunia. CBT bekerja dengan cara membantu kamu menyadari hubungan antara **Pikiran, Perasaan, dan Perilaku**.
+            </p>
+            
+            <div class="space-y-4 pt-2">
+              <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-pink-100 shadow-sm">
+                <div class="p-2 bg-pink-100 text-pink-600 rounded-xl shrink-0">1</div>
+                <div>
+                  <h4 class="font-bold text-xs text-gray-900">Kenali Pikiran Otomatis</h4>
+                  <p class="text-[11px] text-gray-500 mt-0.5">Sering kali otak kita merespon situasi secara berlebihan tanpa fakta objektif.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-pink-100 shadow-sm">
+                <div class="p-2 bg-pink-100 text-pink-600 rounded-xl shrink-0">2</div>
+                <div>
+                  <h4 class="font-bold text-xs text-gray-900">Uji Validitas Pikiran</h4>
+                  <p class="text-[11px] text-gray-500 mt-0.5">AI MyTeman membantumu mengevaluasi apakah ketakutanmu nyata atau hanya asumsi.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-pink-100 shadow-sm">
+                <div class="p-2 bg-pink-100 text-pink-600 rounded-xl shrink-0">3</div>
+                <div>
+                  <h4 class="font-bold text-xs text-gray-900">Restrukturisasi Kognitif</h4>
+                  <p class="text-[11px] text-gray-500 mt-0.5">Bentuk kebiasaan berpikir baru yang lebih sehat dan tenang secara bertahap.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CBT Diagram Graphic -->
+          <div class="bg-white p-8 rounded-3xl shadow-xl border border-pink-100 text-center space-y-6">
+            <h3 class="font-black text-lg text-gray-800">Segitiga Hubungan CBT</h3>
+            
+            <div class="relative w-64 h-64 mx-auto flex items-center justify-center">
+              <div class="absolute top-0 bg-pink-100 text-pink-700 px-4 py-2 rounded-xl text-xs font-bold border border-pink-200">
+                💭 Pikiran (Thoughts)
+              </div>
+              <div class="absolute bottom-0 left-0 bg-rose-100 text-rose-700 px-4 py-2 rounded-xl text-xs font-bold border border-rose-200">
+                ❤️ Perasaan (Emotions)
+              </div>
+              <div class="absolute bottom-0 right-0 bg-amber-100 text-amber-700 px-4 py-2 rounded-xl text-xs font-bold border border-amber-200">
+                🚶 Perilaku (Behaviors)
+              </div>
+              <!-- Connector Lines SVG -->
+              <svg class="w-full h-full text-pink-300" viewBox="0 0 100 100">
+                <line x1="50" y1="20" x2="20" y2="80" stroke="currentColor" stroke-width="2" stroke-dasharray="4" />
+                <line x1="50" y1="20" x2="80" y2="80" stroke="currentColor" stroke-width="2" stroke-dasharray="4" />
+                <line x1="20" y1="80" x2="80" y2="80" stroke="currentColor" stroke-width="2" stroke-dasharray="4" />
+              </svg>
+            </div>
+
+            <p class="text-xs text-gray-500 italic">"Dengan merubah cara berpikir, perasaan dan perilakumu akan ikut membaik."</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="harga" class="py-20 md:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <span class="text-xs font-bold text-pink-600 uppercase tracking-widest bg-pink-50 px-3 py-1 rounded-full border border-pink-100">Harga Jujur & Transparan</span>
+          <h2 class="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">Satu Harga Jujur Untuk Semua Fitur</h2>
+          <p class="text-sm text-gray-500 font-medium">Tanpa biaya bulanan tersembunyi, tanpa langganan otomatis. Cukup bayar sekali dan nikmati seluruh ekosistem MyTeman.</p>
+        </div>
+
+        <div class="max-w-md mx-auto">
+          <!-- Single Simple Plan Card -->
+          <div class="bg-gradient-to-b from-white to-pink-50/40 p-8 rounded-3xl border-2 border-pink-300 shadow-xl shadow-pink-100 flex flex-col justify-between relative">
+            <div class="space-y-6">
+              <div class="flex justify-between items-center border-b border-pink-100 pb-4">
+                <div>
+                  <span class="text-xs font-bold text-pink-600 uppercase tracking-wider">Akses Penuh</span>
+                  <h3 class="text-2xl font-black text-gray-900 mt-0.5">MyTeman Pro</h3>
+                </div>
+                <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-2xl flex items-center justify-center text-xl">
+                  🌸
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-baseline gap-2">
+                  <span class="text-4xl sm:text-5xl font-black text-gray-900">Rp 49.000</span>
+                  <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">/ Akses Penuh</span>
+                </div>
+                <p class="text-xs text-pink-600 font-semibold">Sekali bayar untuk penggunaan tanpa batas.</p>
+              </div>
+
+              <hr class="border-pink-100">
+
+              <ul class="space-y-3.5 text-xs font-semibold text-gray-700">
+                <li class="flex items-center gap-3">
+                  <div class="w-5 h-5 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </div>
+                  <span>AI Curhat & Companion CBT 24/7</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <div class="w-5 h-5 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </div>
+                  <span>Analisis & Reframing Pikiran Negatif</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <div class="w-5 h-5 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </div>
+                  <span>Panduan Latihan Bernapas Visual 4-4-4</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <div class="w-5 h-5 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </div>
+                  <span>Jurnal Mood & Jurnal Rasa Syukur Harian</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <div class="w-5 h-5 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </div>
+                  <span>100% Data Privat Terjaga di Perangkat Kamu</span>
+                </li>
+              </ul>
+            </div>
+
+            <button class="mt-8 w-full py-4 gradient-bg text-white font-black rounded-2xl text-xs shadow-lg shadow-pink-300 hover:shadow-xl hover:shadow-pink-400 hover:scale-[1.02] active:scale-95 transition-all">
+              Beli Sekarang — Rp 49.000
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-20 md:py-28 bg-pink-50/30 border-t border-pink-100">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 space-y-3">
+          <span class="text-xs font-bold text-pink-600 uppercase tracking-widest bg-pink-50 px-3 py-1 rounded-full border border-pink-100">Pertanyaan Umum</span>
+          <h2 class="text-3xl font-black text-gray-900">Sering Ditanyakan (FAQ)</h2>
+        </div>
+
+        <div class="space-y-4">
+          
+          <details class="group bg-white p-5 rounded-2xl border border-pink-100 [&_summary::-webkit-details-marker]:hidden">
+            <summary class="flex justify-between items-center font-bold text-xs md:text-sm text-gray-900 cursor-pointer">
+              <span>Apakah biaya Rp 49.000 ini per bulan atau sekali bayar?</span>
+              <span class="transition group-open:rotate-180">
+                <i data-lucide="chevron-down" class="w-4 h-4 text-pink-500"></i>
+              </span>
+            </summary>
+            <p class="mt-3 text-xs text-gray-600 leading-relaxed font-medium">
+              Ini adalah pembayaran satu kali (sekali bayar). Kamu tidak akan ditagih biaya bulanan atau biaya berlangganan tersembunyi lainnya.
+            </p>
+          </details>
+
+          <details class="group bg-white p-5 rounded-2xl border border-pink-100 [&_summary::-webkit-details-marker]:hidden">
+            <summary class="flex justify-between items-center font-bold text-xs md:text-sm text-gray-900 cursor-pointer">
+              <span>Apakah MyTeman menggantikan psikolog atau psikiater profesional?</span>
+              <span class="transition group-open:rotate-180">
+                <i data-lucide="chevron-down" class="w-4 h-4 text-pink-500"></i>
+              </span>
+            </summary>
+            <p class="mt-3 text-xs text-gray-600 leading-relaxed font-medium">
+              Tidak. MyTeman dirancang sebagai alat pendamping (self-help CBT companion) untuk pertolongan emosional awal dan latihan mandiri. Jika Anda berada dalam kondisi krisis parah, kami menyarankan untuk tetap berkonsultasi dengan profesional medis.
+            </p>
+          </details>
+
+          <details class="group bg-white p-5 rounded-2xl border border-pink-100 [&_summary::-webkit-details-marker]:hidden">
+            <summary class="flex justify-between items-center font-bold text-xs md:text-sm text-gray-900 cursor-pointer">
+              <span>Bagaimana dengan kerahasiaan data dan cerita saya?</span>
+              <span class="transition group-open:rotate-180">
+                <i data-lucide="chevron-down" class="w-4 h-4 text-pink-500"></i>
+              </span>
+            </summary>
+            <p class="mt-3 text-xs text-gray-600 leading-relaxed font-medium">
+              Privasi Anda adalah prioritas utama. Catatan jurnal mood, reframing, dan sejarah obrolan disimpan secara lokal di browser/perangkat Anda sendiri (LocalStorage) tanpa disimpan permanen di server umum kami.
+            </p>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER CTA -->
+    <section class="py-16 gradient-bg text-white relative overflow-hidden">
+      <div class="max-w-5xl mx-auto px-4 text-center space-y-6 relative z-10">
+        <h2 class="text-3xl md:text-5xl font-black">Mulai Perjalanan Pikiran Tenang Bersama MyTeman</h2>
+        <p class="text-xs md:text-sm text-pink-100 max-w-xl mx-auto font-medium">
+          Dapatkan akses penuh ke aplikasi pendamping CBT & AI hari ini.
+        </p>
+        <div class="pt-2">
+          <a href="#harga" class="inline-flex items-center gap-2 bg-white text-pink-600 px-8 py-4 rounded-2xl font-black text-xs md:text-sm shadow-xl hover:bg-pink-50 hover:scale-105 active:scale-95 transition-all">
+            <span>Dapatkan Akses — Rp 49.000</span>
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800 text-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-4 gap-8">
+        
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🌸</span>
+            <span class="text-lg font-black text-white">MyTeman</span>
+          </div>
+          <p class="text-[11px] leading-relaxed text-gray-400">
+            Aplikasi pendamping kesehatan mental berbasis CBT & AI untuk mendukung kesejahteraan emosional harianmu.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-3">Navigasi</h4>
+          <ul class="space-y-2 text-[11px]">
+            <li><a href="#fitur" class="hover:text-pink-400">Fitur Utama</a></li>
+            <li><a href="#metode" class="hover:text-pink-400">Pendekatan CBT</a></li>
+            <li><a href="#harga" class="hover:text-pink-400">Paket Langganan</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-3">Bantuan Darurat</h4>
+          <p class="text-[11px] leading-relaxed text-gray-400 mb-2">
+            Jika dalam kondisi krisis jiwa segera hubungi ahlinya langsung ya, karena ini hanya teknologi AI.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-3">Legal & Privasi</h4>
+          <ul class="space-y-2 text-[11px]">
+            <li><a href="#LINK-CHECKOUT" class="hover:text-pink-400">Kebijakan Privasi</a></li>
+            <li><a href="#LINK-CHECKOUT" class="hover:text-pink-400">Syarat & Ketentuan</a></li>
+            <li><a href="#LINK-CHECKOUT" class="hover:text-pink-400">Sanggahan Medis</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-gray-800 text-center text-[10px] text-gray-500">
+        &copy; 2026 MyTeman Companion. All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
