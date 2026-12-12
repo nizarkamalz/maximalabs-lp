@@ -312,6 +312,7 @@ function buildSectionPages(){
     ds.forEach(function(dd){
       (dd.sections||[]).filter(function(s){return (m[0].test(s.title)||(key==='template'&&/halaman akses/i.test(s.title)))&&!/^aplikasi/i.test(s.title);}).forEach(function(sec){
         (dd.videos||[]).filter(function(v){return v.sectionId===sec.id;}).sort(function(a,b){return a.order-b.order;}).forEach(function(v){
+          if(/^Buka semua bonus jualan/i.test(v.title)&&(own.P||own.U))return;
           var t=norm(v.title);
           if(/halaman akses/i.test(v.title)){var n=(String(v.description).match(/berisi (\d+)|Isinya (\d+)/)||[]);t='akses'+(n[1]||n[2]||'');}
           if(seen[t])return;seen[t]=1;vids.push(v);
