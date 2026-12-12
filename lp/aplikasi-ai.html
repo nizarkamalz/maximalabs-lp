@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maximalabs 40 aplikasi AI</title>
+<meta name="claude:search" content="Landing page penjualan Maximalabs: bundel aplikasi AI siap pakai dan siap jual. Pengunjung melihat preview tiap aplikasi, memilih paket 20 atau 30 aplikasi, mengisi checkout, lalu mendapat tawaran add-on 10 aplikasi. Desain biru kobalt dengan aksen kuning, kartu preview bergaya layar ponsel.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: sales page, energetic but tidy
+   IDEA an app-store shelf: a wall of phone screens you can tap to preview
+   PICTURE hero wall of 9 animated phone tiles; full preview grid below
+   COLOUR white ground, cobalt #1a3cff bands, yellow #ffd23f accent, ink #0d1024
+   TYPE Plus Jakarta Sans 800 display + 400 text
+   LAYOUT laptop: title top-left over full-width tile wall; phone: title, wall (2 rows), CTA */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0d1c);--ink:light-dark(#0d1024,#eef0ff);--mut:light-dark(#4a4f6a,#a7acc8);--line:light-dark(#e3e6f3,#262a45);--card:light-dark(#f4f6ff,#14172b);--blue:#1a3cff;--deep:#0c1a8c;--yel:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,60px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:800}
+h3{font-size:19px}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.blue{background:var(--blue);color:#fff}.blue p,.blue .mut{color:#dfe5ff}
+.deep{background:var(--deep);color:#fff}
+.mut{color:var(--mut)}
+.g{border-bottom:2px dotted var(--yel);cursor:help}
+.draft{background:var(--yel);color:#0d1024;font-size:13px;padding:8px max(5vw,16px);text-align:center}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--blue);display:grid;place-items:center;color:var(--yel);font-style:normal;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;background:var(--yel);color:#0d1024;font-weight:800;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .lead{font-size:18px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 0}
+.stats b{font-size:28px;display:block;line-height:1}
+.stats span{font-size:14px;color:#dfe5ff}
+.wall{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;margin-top:40px;transform:translateY(40px)}
+.ph{aspect-ratio:9/16;border-radius:18px;background:#0d1024;padding:7px;box-shadow:0 10px 0 rgba(0,0,0,.18);position:relative;overflow:hidden;border:0;cursor:pointer;color:#fff;text-align:left;font:inherit;width:100%}
+.ph .scr{position:absolute;inset:7px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2));display:flex;flex-direction:column;padding:10px;gap:6px}
+.ph .nm{font-weight:800;font-size:13px;line-height:1.15}
+.ph .bar{height:7px;border-radius:4px;background:rgba(255,255,255,.35);animation:type 2.6s ease-in-out infinite;transform-origin:left}
+.ph .bar:nth-child(3){width:80%;animation-delay:.3s}.ph .bar:nth-child(4){width:60%;animation-delay:.6s}
+.ph .box{flex:1;border-radius:9px;background:rgba(255,255,255,.18);margin-top:4px;display:grid;place-items:center}
+.ph .play{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.ph .play::after{content:"";border-left:12px solid #0d1024;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.ph .tag{position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:6px}
+@keyframes type{0%{transform:scaleX(.2)}50%{transform:scaleX(1)}100%{transform:scaleX(.2)}}
+@media(prefers-reduced-motion:reduce){.ph .bar{animation:none}html{scroll-behavior:auto}}
+.after-wall{padding-top:80px}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pain{border-top:3px solid var(--ink);padding-top:14px}
+.pain p{color:var(--mut)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.c16{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#0d0a1c;box-shadow:0 6px 0 rgba(0,0,0,.15);margin-bottom:8px}
+.c16 img,.c16 video{width:100%;height:100%;object-fit:contain;display:block;background:#0d0a1c}
+.c16e{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:12px;background:linear-gradient(150deg,var(--c1),var(--c2));color:#fff;text-align:left}
+.c16e b{font-size:15px;line-height:1.2}.c16e small{opacity:.8;font-size:12px}
+.c16 .tag{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;background:rgba(0,0,0,.6);color:#fff;padding:2px 8px;border-radius:6px}
+.dm{margin-bottom:12px}.dm img,.dm video{width:100%;border-radius:14px;display:block;background:#0d0a1c}
+.item .ph{margin-bottom:8px}
+.item h4{margin:0;font-size:15px;line-height:1.25}
+.item p{font-size:13px;color:var(--mut);margin:2px 0 0}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;margin-top:4px;background:var(--card);border:1px solid var(--line)}
+.pill.P{background:var(--blue);color:#fff;border-color:var(--blue)}.pill.A{background:var(--yel);color:#0d1024;border-color:var(--yel)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{background:rgba(255,255,255,.08);border-radius:18px;padding:22px}
+.step b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--yel);color:#0d1024;font-size:20px;margin-bottom:12px}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:920px}
+.price{border:2px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.price.best{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 25%,transparent);position:relative}
+.price .flag{position:absolute;top:-14px;left:24px;background:var(--yel);color:#0d1024;font-weight:800;font-size:13px;padding:4px 12px;border-radius:8px}
+.price .amt{font-size:clamp(40px,5vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.price .amt small{font-size:18px;font-weight:600;color:var(--mut)}
+.price ul{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:8px}
+.price li{padding-left:28px;position:relative}
+.price li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--blue);mask:radial-gradient(circle,#000 40%,transparent 42%)}
+.price li::before{background:none;border:5px solid var(--blue)}
+.price .btn{margin-top:auto}
+.diff{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px}
+.bon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bon div{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.bon p{font-size:15px;color:var(--mut);margin:0}
+.slot{border:2px dashed var(--line);border-radius:18px;padding:22px;color:var(--mut);font-size:15px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer;min-height:28px}
+.faq p{margin:10px 0 0;color:var(--mut)}
+.co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+form{display:grid;gap:14px;background:var(--bg);color:var(--ink);border-radius:24px;padding:26px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input[type=text],input[type=email],input[type=tel]{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pk label{border:2px solid var(--line);border-radius:14px;padding:12px;font-weight:600;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.pk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue)}
+.pk label:has(input:checked){border-color:var(--blue);background:var(--card)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;border-top:1px solid var(--line);padding-top:12px}
+.view{display:none}
+body.v-oto .view.oto,body.v-done .view.done{display:block}
+body.v-oto main,body.v-done main{display:none}
+.oto-box{max-width:820px;margin:0 auto}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:22px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(720px,94vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,8,30,.7)}
+.dl{padding:18px}
+.dl .ph{max-width:240px;margin:0 auto 14px;display:block;cursor:default}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+@media(max-width:1000px){.wall{grid-template-columns:repeat(6,minmax(0,1fr))}.wall .ph:nth-child(n+7){display:none}.bon{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .top,.co,.prices{grid-template-columns:minmax(0,1fr)}.pains,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wall .ph:nth-child(n+7){display:none}.nav-l{display:none}.bon{grid-template-columns:minmax(0,1fr)}.pk{grid-template-columns:1fr}.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* member area preview + objection list + richer package cards */
+.mem{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.mock{border-radius:20px;background:#0b0f1e;box-shadow:0 24px 60px rgba(12,26,140,.25);overflow:hidden;border:1px solid #232a48;color:#e6e8f5;font-size:13px}
+.mock .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#131a33}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:#3a4166}.mock .bar i:nth-child(1){background:#ff6b6b}.mock .bar i:nth-child(2){background:#ffd23f}.mock .bar i:nth-child(3){background:#4ade80}
+.mock .bar span{margin-left:10px;background:#0b0f1e;border-radius:6px;padding:3px 10px;color:#8b93b8;font-size:11px;flex:1}
+.mock .body{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:330px}
+.mock nav.side{position:static;display:block;background:#0f1428;border:0;border-right:1px solid #1e2542;padding:14px 10px;backdrop-filter:none}
+.mock .side b{display:block;font-size:14px;margin:0 6px 12px;background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;color:transparent}
+.mock .side span{display:block;padding:7px 8px;border-radius:8px;color:#9aa1c4;font-size:12px}
+.mock .side span.on{background:#1f2750;color:#fff}
+.mock .main{padding:16px}
+.mock .hi{font-weight:800;font-size:16px;margin-bottom:4px}
+.mock .sub{color:#8b93b8;font-size:11px;margin-bottom:12px}
+.mock .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mock .app{border-radius:10px;padding:9px;background:#151c38;border:1px solid #232b4f}
+.mock .app em{display:block;width:22px;height:22px;border-radius:7px;margin-bottom:6px}
+.mock .app strong{display:block;font-size:11px}
+.mock .app small{display:block;color:#7c84aa;font-size:10px;margin-top:2px}
+.mock .app u{display:inline-block;margin-top:6px;text-decoration:none;font-size:10px;font-weight:700;color:#c4b5fd}
+.solve{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
+.solve li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.solve li>b{width:34px;height:34px;border-radius:10px;background:var(--blue);color:var(--yel);display:grid;place-items:center;font-size:16px}
+.solve h3{font-size:17px;margin:0 0 2px}
+.solve p{margin:0;color:var(--mut);font-size:15px}
+.pro-tag{display:inline-block;font-size:11px;font-weight:800;background:var(--yel);color:#0d1024;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.price li.no{color:var(--mut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mut) 60%,transparent)}
+.price li.no::before{border-color:var(--line)}
+.price li small{display:block;color:var(--mut);font-size:13.5px;line-height:1.4;margin-top:2px;text-decoration:none}
+.price h4{margin:10px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+@media(max-width:860px){.mem{grid-template-columns:minmax(0,1fr)}.mock .body{grid-template-columns:110px minmax(0,1fr)}.mock .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<nav><a class="logo" href="#top"><i>M</i>maximalabs.id</a><div class="row"><a class="nav-l mut" href="#preview" style="color:inherit">Preview</a><a class="nav-l mut" href="#harga" style="color:inherit">Harga</a><a class="btn sm" href="#harga">Ambil paket</a></div></nav>
+<main id="top">
+<section class="band blue hero"><div class="wrap">
+ <div class="top">
+  <div><h1>Punya 30 aplikasi AI sendiri. Pakai, ganti nama, lalu jual.</h1>
+  <p class="lead">Bundel aplikasi siap pakai dari Maximalabs untuk jualan, konten, keluarga dan anak. Tanpa coding, tanpa langganan bulanan. Tonton preview tiap aplikasi sebelum beli.</p></div>
+  <div><div class="stats"><div><b>30</b><span>aplikasi di paket Pro</span></div><div><b>Rp3.300</b><span>per aplikasi</span></div><div><b>Sekali bayar</b><span>akses selamanya</span></div></div>
+  <p style="margin-top:18px" class="row"><a class="btn" href="#harga">Lihat paket mulai Rp79rb</a><a class="btn ghost" href="#preview">Tonton preview</a></p></div>
+ </div>
+ <div class="wall" id="wall"></div>
+</div></section>
+
+<section class="band after-wall"><div class="wrap">
+ <h2>Jualan produk digital itu susah kalau produknya belum ada.</h2>
+ <div class="pains">
+  <div class="pain"><h3>Bikin aplikasi sendiri lama</h3><p>Belajar coding atau sewa developer makan waktu dan biaya, padahal belum tentu laku.</p></div>
+  <div class="pain"><h3>Konten harus jalan tiap hari</h3><p>Hook, skrip, carousel dan caption butuh ide baru terus. Aplikasinya ada di bundel ini.</p></div>
+  <div class="pain"><h3>Bingung mulai jualan dari mana</h3><p>Di member area ada panduan ganti nama, template landing page dan cara pasang iklan.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="preview" style="background:var(--card)"><div class="wrap">
+ <h2>Tonton dulu, baru putuskan.</h2>
+ <p class="mut">Ketuk kartu untuk melihat aplikasinya dipakai.</p>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band deep"><div class="wrap">
+ <h2>Tiga langkah dari beli sampai jualan.</h2>
+ <div class="steps">
+  <div class="step"><b>1</b><h3>Buka dan pakai</h3><p>Masuk member area pakai email pembelian. Semua aplikasi langsung bisa dibuka di browser.</p></div>
+  <div class="step"><b>2</b><h3>Ganti nama jadi milikmu</h3><p>Ikuti video tutorial rebranding. Ganti nama, warna dan teks sesuai brand kamu.</p></div>
+  <div class="step"><b>3</b><h3>Jual dan pasang iklan</h3><p>Pakai template landing page dan panduan iklan Meta yang sudah disiapkan.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="member" style="background:var(--card)"><div class="wrap">
+ <div class="mem">
+  <div>
+   <p class="mut" style="font-weight:700;margin-bottom:6px">ISI MEMBER AREA</p>
+   <h2>Semua yang kamu butuhkan untuk mulai jualan, sudah disiapkan.</h2>
+   <ul class="solve">
+    <li><b>1</b><div><h3>Bingung cara pakai dan ganti nama?</h3><p>Video tutorial rebranding 43 detik dan panduan langkah demi langkah. Tanpa coding.</p></div></li>
+    <li><b>2</b><div><h3>Belum punya halaman jualan?</h3><p>40 template landing page, satu per aplikasi, siap tempel ke Scalev atau Lynk.id.</p></div></li>
+    <li><b>3</b><div><h3>Pembeli mau diarahkan ke mana?</h3><p>Member area pembeli siap pakai. Tinggal kirim linknya, pembelimu langsung bisa buka semua aplikasi.</p></div></li>
+    <li><b>4</b><div><h3>Tidak tahu harus posting apa?<span class="pro-tag">PRO</span></h3><p>Kit prompt ide konten, gambar iklan dan teks iklan Meta, plus ebook Meta Ads dan Threads.</p></div></li>
+    <li><b>5</b><div><h3>Takut sudah beli tapi tidak laku?<span class="pro-tag">PRO</span></h3><p>Roadmap 1 juta pertama, marketing kit bundel dan video praktek campaign Meta Ads dari nol.</p></div></li>
+   </ul>
+  </div>
+  <div class="mock" aria-label="Contoh tampilan member area pembeli">
+   <div class="bar"><i></i><i></i><i></i><span>member area pembelimu</span></div>
+   <div class="body">
+    <nav class="side"><b>BrandKamu</b><span>Beranda</span><span class="on">Aplikasi AI</span><span>Video tutorial</span><span>Bonus</span><span>Panduan jualan</span><span>Template LP</span></nav>
+    <div class="main">
+     <div class="hi">Halo, selamat datang!</div>
+     <div class="sub">30 aplikasi siap dipakai. Ketuk untuk membuka.</div>
+     <div class="grid">
+      <div class="app"><em style="background:#7c3aed"></em><strong>HookLab</strong><small>Hook video</small><u>Buka</u></div>
+      <div class="app"><em style="background:#ec4899"></em><strong>ProductShot</strong><small>Foto katalog</small><u>Buka</u></div>
+      <div class="app"><em style="background:#10b981"></em><strong>RamadhanSeru</strong><small>Aktivitas Ramadhan</small><u>Buka</u></div>
+      <div class="app"><em style="background:#f59e0b"></em><strong>ClosingChat</strong><small>Follow-up WA</small><u>Buka</u></div>
+      <div class="app"><em style="background:#3b82f6"></em><strong>DongengMalam</strong><small>Dongeng anak</small><u>Buka</u></div>
+      <div class="app"><em style="background:#ef4444"></em><strong>CatatUang</strong><small>Keuangan harian</small><u>Buka</u></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="harga"><div class="wrap">
+ <h2>Pilih paketmu.</h2>
+ <p class="mut">Tambah Rp20rb saja untuk dapat 10 aplikasi lagi.</p>
+ <div class="prices" style="margin-top:30px">
+  <div class="price"><h3>Starter</h3><div class="amt">Rp79rb <small>/ 20 aplikasi</small></div>
+   <ul>
+    <li>20 aplikasi bisnis, konten dan harian<small>HookLab, ProductShot, ClosingChat, ScriptFYP, CatatUang dan lainnya</small></li>
+    <li>Bebas ganti nama dan jual ulang<small>Video tutorial rebranding, tanpa coding</small></li>
+    <li>40 template landing page jualan<small>Siap tempel ke Scalev atau Lynk.id</small></li>
+    <li>Member area pembeli 20 aplikasi<small>Link siap kirim ke pembelimu</small></li>
+    <li class="no">10 aplikasi Ramadhan dan edukasi anak</li>
+    <li class="no">Bonus jualan: kit prompt, ebook, roadmap, marketing kit</li>
+   </ul>
+   {{checkout:crs_5q5k6x6i6y6t2a2|Ambil Starter, Rp79rb}}</div>
+  <div class="price best"><span class="flag">Paling banyak dipilih</span><h3>Pro</h3><div class="amt">Rp99rb <small>/ 30 aplikasi</small></div>
+   <div class="diff">Cuma <b>+Rp20rb</b> dari Starter: dapat <b>10 aplikasi tambahan</b> dan <b>semua bonus jualan</b>. Itu Rp2rb per aplikasi.</div>
+   <ul>
+    <li><b>Semua isi Starter</b></li>
+    <li><b>6 aplikasi menyambut Ramadhan</b><small>RamadhanSeru, Kisah25Nabi, SirahApp, PosterKajian, DakwahGrafis, Muqatta. Pas dijual menjelang Ramadhan.</small></li>
+    <li><b>4 aplikasi edukasi anak</b><small>DongengMalam, MatematikaSeru, KuisKilat, AmanKids</small></li>
+    <li><b>Member area paket Pro</b><small>Member area pembeli 30 aplikasi untuk kamu berikan ke pembelimu. Jadi kamu tidak perlu pusing pembeli mau diarahkan ke mana.</small></li>
+    <li><b>Kit prompt promosi</b><small>Ide konten, gambar iklan dan teks iklan Meta, siap salin</small></li>
+    <li><b>Ebook Meta Ads dan Threads</b><small>Bacaan untuk cari pembeli pertama</small></li>
+    <li><b>Roadmap 1 juta pertama dan praktek Meta Ads</b><small>Video langkah demi langkah dari nol</small></li>
+    <li><b>Marketing kit bundel</b><small>Materi promosi siap pakai</small></li>
+   </ul>
+   {{checkout:crs_3s6n6t1b5o4k200|Ambil Pro, Rp99rb}}</div>
+ </div>
+</div></section>
+
+
+
+
+<section class="band faq"><div class="wrap" style="max-width:820px">
+ <h2>Pertanyaan yang sering ditanya.</h2>
+ <details><summary>Aplikasinya jalan di mana?</summary><p>Di browser HP atau laptop. Aplikasi dibuat dengan Gemini Canvas, jadi cukup buka tautannya. Ketersediaan ikut kebijakan Google.</p></details>
+ <details><summary>Perlu bisa coding?</summary><p>Tidak. Pakai dan ganti nama mengikuti video tutorial.</p></details>
+ <details><summary>Boleh dijual lagi?</summary><p>Boleh, setelah diganti nama sesuai panduan di member area.</p></details>
+ <details><summary>Bagaimana cara aksesnya?</summary><p>Setelah bayar, link member area dikirim ke WhatsApp dan email. Masuk pakai email pembelian.</p></details>
+ <details><summary>Bisa upgrade nanti?</summary><p>Bisa. Pembeli Pro bisa menambah 10 aplikasi lagi seharga Rp15rb, jadi lengkap 40 aplikasi.</p></details>
+</div></section>
+
+<section class="band blue" id="checkout"><div class="wrap co">
+ <div><h2>Amankan aksesmu sekarang.</h2><p>Pilih paket, isi data, lalu bayar lewat QRIS, e-wallet atau transfer bank. Akses member area langsung aktif setelah pembayaran.</p></div>
+ <div class="row" style="flex-wrap:wrap;gap:12px">{{checkout:crs_3s6n6t1b5o4k200|Ambil Pro, 30 aplikasi Rp99rb}} {{checkout:crs_5q5k6x6i6y6t2a2|Ambil Starter, 20 aplikasi Rp79rb}}</div>
+</div></section>
+</main>
+
+
+<footer><span>© 2026 Maximalabs.id</span><span>Pertanyaan: WhatsApp admin</span></footer>
+
+<dialog id="dlg"><div class="dl" style="position:relative"><button class="x" id="dx" aria-label="Tutup">×</button><div id="dbody"></div></div></dialog>
+
+<script>
+const CATS={b:"Bisnis & konten",i:"Menyambut Ramadhan",k:"Anak & edukasi",h:"Hidup sehari-hari"};
+const TIER={S:"Starter",P:"Pro",A:"Add-on"};
+const APPS=[
+["ProductShot","b","S","Ubah foto produk biasa jadi foto katalog ala studio.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-productshot.mp4"],
+["RoomVibe","b","S","Foto ruangan, pilih gaya, lihat desain interior barunya.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-roomvibe.mp4"],
+["NicheFinder","b","S","Temukan niche kecil yang laku dan ide produknya.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-nichefinder.mp4"],
+["CarouselKit","b","S","Konsep carousel Instagram slide demi slide.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-carouselkit.mp4"],
+["ClosingChat","b","S","Balasan chat WhatsApp yang bikin calon pembeli jadi transfer.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-closingchat.mp4"],
+["HookLab","b","S","Kalimat pembuka video yang bikin orang berhenti scroll.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-hooklab.mp4"],
+["LogoMind","b","S","Konsep logo dan arah visual brand dalam menit.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-logomind.mp4"],
+["ScriptFYP","b","S","Naskah video pendek siap rekam untuk TikTok dan Reels.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-scriptfyp.mp4"],
+["BioBoost","b","S","Rapikan bio dan profil medsos supaya lebih menjual.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-bioboost.mp4"],
+["SeriesLab","b","S","Rancang konsep konten berseri lengkap per episode.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-serieslab.mp4"],
+["MockupStudio","b","S","Mockup produk dan desain tanpa buka software desain.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-mockupstudio.mp4"],
+["ThreadCraft","b","S","Tulisan utas untuk Threads dan X dari satu ide.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-threadcraft.mp4"],
+["SaCu Pro","b","S","Alat bantu konten serba cepat untuk jualan online.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-sacupro.mp4"],
+["NexSearch","b","S","Riset topik apa saja, hasil rapi dalam poin & tabel.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-nexsearch.mp4"],
+["CatatUang","h","S","Catat pemasukan & pengeluaran, saldo terhitung otomatis.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-catatuang.mp4"],
+["LamarKerja","h","S","Surat lamaran kerja rapi dalam hitungan detik.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-lamarkerja.mp4"],
+["NotulaKu","h","S","Ubah catatan rapat jadi notulen & tugas yang jelas.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-notulaku.mp4"],
+["MasakApa","h","S","Masukkan bahan di kulkas, dapat ide resep lengkap.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-masakapa.mp4"],
+["T-Voice","h","S","Ubah teks jadi suara untuk voice over konten.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-tvoice.mp4"],
+["DietNusantara","h","S","Ubah menu masakan Indonesia jadi versi lebih sehat.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-dietnusantara.mp4"],
+["PosterKajian","i","P","Bikin prompt poster kajian, bebas gambar makhluk bernyawa.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-posterkajian.mp4"],
+["Muqatta","i","P","Muraja'ah hafalan Qur'an dengan audio diulang otomatis.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-muqatta.mp4"],
+["DakwahGrafis","i","P","Ubah catatan kajian jadi prompt infografis dakwah.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-dakwahgrafis.mp4"],
+["SirahApp","i","P","Kisah 10 sahabat Nabi yang dijamin surga.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-sirahapp.mp4"],
+["Kisah25Nabi","i","P","Sejarah singkat & mukjizat 25 Nabi dan Rasul.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-kisah25nabi.mp4"],
+["RamadhanSeru","i","P","Jurnal ibadah Ramadhan anak dengan bintang hadiah.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-ramadhanseru.mp4"],
+["DongengMalam","k","P","Dongeng tidur dengan nama si kecil sebagai tokohnya.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-dongengmalam.mp4"],
+["MatematikaSeru","k","P","Latihan hitung SD dengan skor dan level.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-matematikaseru.mp4"],
+["KuisKilat","k","P","Tempel materi pelajaran, jadi kuis pilihan ganda.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-kuiskilat.mp4"],
+["AmanKids","k","P","300 panduan menjawab pertanyaan anak soal keamanan tubuh.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-amankids.mp4"],
+["Anatomiku","k","A","Belajar organ tubuh manusia, lengkap dengan kuis & XP.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-anatomiku.mp4"],
+["Anatonimal","k","A","Belajar anatomi & kelompok hewan sambil main kuis.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-anatonimal.mp4"],
+["AyoMain","k","A","10 permainan edukatif untuk melatih logika anak.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-ayomain.mp4"],
+["CeritaRumahan","k","A","50 kisah keseharian anak untuk dibaca bersama.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-ceritarumahan.mp4"],
+["PillowTalk","h","A","Kartu pertanyaan obrolan hangat suami istri.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-pillowtalk.mp4"],
+["KencanAsik","h","A","Ide kencan tanpa gadget sesuai budget & suasana.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-kencanasik.mp4"],
+["IceBreaker","h","A","Ide ice-breaking kelas siap pakai dalam detik.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-icebreaker.mp4"],
+["TemuBarang","h","A","Catat lokasi barang penting biar gampang dicari.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-temubarang.mp4"],
+["NutriAdapt","h","A","Hitung target kalori & catat jurnal makan harian.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-nutriadapt.mp4"],
+["MyTeman","h","A","Ruang aman untuk curhat, menata pikiran, dan latihan napas.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-myteman.mp4"]
+].map((a,i)=>({id:i,name:a[0],cat:a[1],tier:a[2],desc:a[3],guess:!!a[5],img:a[4]}));
+
+{
+const PAL=[["#3b5bff","#7a2cff"],["#ff6a3d","#ff2e7e"],["#00a98f","#0a6bd6"],["#ffb800","#ff5a1f"],["#7b3cff","#1a3cff"],["#0094ff","#00c2a8"]];
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const phone=(a,tag)=>{const p=PAL[a.id%PAL.length];return `<button class="ph" data-id="${a.id}" aria-label="Preview ${esc(a.name)}" style="--c1:${p[0]};--c2:${p[1]}"><span class="scr"><span class="nm">${esc(a.name)}</span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="box"><span class="play"></span></span></span>${tag?`<span class="tag">${tag}</span>`:""}</button>`};
+const isVid=u=>/\.mp4$/.test(u||"");
+const media=(a,ctl)=>isVid(a.img)?(ctl?`<video src="${a.img}" controls autoplay muted playsinline preload="metadata"></video>`:`<video data-src="${a.img}" loop muted playsinline preload="none"></video>`):`<img src="${a.img}" alt="Tampilan ${esc(a.name)}" loading="lazy">`;
+const card16=(a)=>{const p=PAL[a.id%PAL.length];return `<button class="c16" data-id="${a.id}" aria-label="Preview ${esc(a.name)}" style="--c1:${p[0]};--c2:${p[1]}">${a.img?media(a,false):`<span class="c16e"><b>${esc(a.name)}</b><small>Preview segera</small></span>`}${a.img?`<span class="tag">${isVid(a.img)?"&#9654; Video":"Lihat"}</span>`:""}</button>`};
+const wallIds=[0,5,7,2,3,4,8,10,11];
+document.getElementById("wall").innerHTML=wallIds.map(i=>phone(APPS[i],APPS[i].img?"Lihat":"")).join("");
+const F=[["all","Semua 40"],["S","Starter (20)"],["P","+10 di Pro"],["A","Add-on (10)"],["b","Bisnis & konten"],["i","Ramadhan"],["k","Anak & edukasi"],["h","Hidup sehari-hari"]];
+let cur="all";
+const fl=document.getElementById("filters");
+const drawF=()=>{fl.innerHTML=F.map(f=>`<button class="chip" data-f="${f[0]}" aria-pressed="${cur==f[0]}">${f[1]}</button>`).join("")};
+const drawG=()=>{const list=APPS.filter(a=>cur=="all"||a.tier==cur||a.cat==cur);
+ document.getElementById("grid").innerHTML=list.map(a=>`<div class="item">${card16(a)}<h4>${esc(a.name)}</h4><p>${esc(a.desc)}</p><span class="pill ${a.tier}">${a.tier=="S"?"Starter & Pro":a.tier=="P"?"Pro":"Add-on"}</span></div>`).join("")};
+const vio="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:"200px"}):null;
+const lazyV=()=>document.querySelectorAll("video[data-src]:not([data-o])").forEach(v=>{v.dataset.o=1;if(vio)vio.observe(v);else{v.src=v.dataset.src;v.autoplay=true}});
+fl.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;cur=b.dataset.f;drawF();drawG();lazyV()});
+drawF();drawG();lazyV();
+const dlg=document.getElementById("dlg");
+document.addEventListener("click",e=>{const b=e.target.closest(".ph[data-id],.c16[data-id]");if(!b||b.closest("dialog"))return;const a=APPS[+b.dataset.id];
+ document.getElementById("dbody").innerHTML=(a.img?`<div class="dm">${media(a,true)}</div>`:phone(a,"preview segera"))+`<h3>${esc(a.name)}</h3><p class="mut">${esc(a.desc)}</p>`;
+ if(dlg.showModal)dlg.showModal()});
+document.getElementById("dx").onclick=()=>dlg.close();
+dlg.addEventListener("close",()=>{document.getElementById("dbody").innerHTML=""});
+dlg.addEventListener("click",e=>{if(e.target==dlg)dlg.close()});
+}
+</script>
+</body></html>
