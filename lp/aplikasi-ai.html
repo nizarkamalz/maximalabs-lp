@@ -171,6 +171,15 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
 .price .was s{text-decoration-thickness:2px}
 .price .was span{font-size:12.5px;font-weight:800;background:#ffe2e2;color:#c01818;border-radius:6px;padding:2px 8px}
 @media(max-width:760px){.quota{grid-template-columns:minmax(0,1fr)}.urg{font-size:13px}}
+
+.lpts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:24px}
+.lpt{margin:0;text-align:center}
+.lpf{container-type:size;aspect-ratio:9/18;border-radius:26px;background:#0d1024;padding:8px;box-shadow:0 14px 30px rgba(12,26,140,.18);overflow:hidden;position:relative}
+.lpf img{width:100%;display:block;border-radius:19px;animation:lpscroll 16s ease-in-out infinite alternate}
+@keyframes lpscroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 100cqh))}}
+.lpt figcaption{font-weight:800;font-size:14px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.lpf img{animation:none}}
+@media(max-width:860px){.lpts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px;margin-right:calc(-1*max(5vw,16px))}.lpt{flex:0 0 58%;scroll-snap-align:start}}
 </style></head><body>
 <div class="urg"><b>Harga sesi pertama</b> khusus 50 pembeli pertama. Setelah kuota habis, harga naik. <a href="#harga">Lihat harga</a></div>
 <nav><a class="logo" href="#top"><i>M</i>maximalabs.id</a><div class="row"><a class="nav-l mut" href="#preview" style="color:inherit">Preview</a><a class="nav-l mut" href="#harga" style="color:inherit">Harga</a><a class="btn sm" href="#harga">Ambil paket</a></div></nav>
@@ -244,6 +253,14 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
    </div>
   </div>
  </div>
+</div></section>
+
+<section class="band" id="contoh-lp"><div class="wrap">
+ <p class="kick">BONUS TEMPLATE</p>
+ <h2>Contoh landing page jualan yang ikut kamu dapat.</h2>
+ <p class="mut">Satu LP untuk tiap aplikasi, total 40 file. Copy sudah ditulis, tinggal pasang link checkout lalu tempel ke Scalev atau Lynk.id.</p>
+ <div class="lpts"><figure class="lpt"><div class="lpf"><img src="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@d6df4ca/lp-preview/hooklab.webp" alt="Contoh landing page HookLab" loading="lazy" decoding="async" style="animation-delay:-0.0s"></div><figcaption>LP HookLab</figcaption></figure><figure class="lpt"><div class="lpf"><img src="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@d6df4ca/lp-preview/t-voice.webp" alt="Contoh landing page T-Voice" loading="lazy" decoding="async" style="animation-delay:-2.5s"></div><figcaption>LP T-Voice</figcaption></figure><figure class="lpt"><div class="lpf"><img src="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@d6df4ca/lp-preview/productshot.webp" alt="Contoh landing page ProductShot" loading="lazy" decoding="async" style="animation-delay:-5.0s"></div><figcaption>LP ProductShot</figcaption></figure><figure class="lpt"><div class="lpf"><img src="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@d6df4ca/lp-preview/ramadhanseru.webp" alt="Contoh landing page RamadhanSeru" loading="lazy" decoding="async" style="animation-delay:-7.5s"></div><figcaption>LP RamadhanSeru</figcaption></figure><figure class="lpt"><div class="lpf"><img src="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@d6df4ca/lp-preview/dongengmalam.webp" alt="Contoh landing page DongengMalam" loading="lazy" decoding="async" style="animation-delay:-10.0s"></div><figcaption>LP DongengMalam</figcaption></figure></div>
+ <p class="mut" style="margin-top:14px;font-weight:700">+35 template lainnya di member area.</p>
 </div></section>
 
 <section class="band" id="harga"><div class="wrap">
