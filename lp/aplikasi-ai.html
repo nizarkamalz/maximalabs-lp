@@ -426,6 +426,9 @@ dlg.addEventListener("click",e=>{if(e.target==dlg)dlg.close()});
   document.addEventListener('click',function(e){
     var btn=e.target.closest&&e.target.closest('[data-mxl-course]');if(!btn)return;
     cur=btn.getAttribute('data-mxl-course');
+    /* AddToCart: pengunjung memilih paket (membuka form checkout) */
+    try{var PR={'crs_5q5k6x6i6y6t2a2':[79000,'Maximalabs Starter 20 aplikasi'],'crs_3s6n6t1b5o4k200':[99000,'Maximalabs Pro 30 aplikasi']},it=PR[cur];
+      if(window.fbq&&it)fbq('track','AddToCart',{value:it[0],currency:'IDR',content_ids:[cur],content_name:it[1],content_type:'product'},{eventID:'atc_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)});}catch(e){}
     var b=box();if(!b)return;
     var c=document.getElementById('mx-bump-cb');c.checked=false;
     var show=cur===PRO;b.style.display=show?'flex':'none';document.getElementById('mx-total').style.display=show?'block':'none';total();
