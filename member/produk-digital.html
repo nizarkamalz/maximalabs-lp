@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Produk Digital Saya - Maximalabs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:{brand:{purple:'#7C3AED',pink:'#EC4899',green:'#10B981'}}}}}
+</script>
+<style>
+  body{font-family:Inter,sans-serif}
+  .grad{background:linear-gradient(135deg,#7C3AED,#EC4899)}
+  .grad-text{background:linear-gradient(90deg,#7C3AED,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  a,a:visited{text-decoration:none}
+  .desc a{color:#7C3AED;text-decoration:underline;word-break:break-all}
+  .page{display:none}.page.on{display:block;animation:up .35s ease-out}
+  @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .nav.on{background:#F5F3FF;color:#7C3AED;font-weight:700}
+  .nav.on i{color:#7C3AED}
+  .lockov{background:linear-gradient(180deg,rgba(17,24,39,.15),rgba(17,24,39,.65))}
+  video{background:#111827}
+  ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#DDD6FE;border-radius:4px}
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+<!-- Top bar -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <button id="menuBtn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100" aria-label="Menu"><i class="ph ph-list text-2xl"></i></button>
+      <a href="/" class="text-xl font-extrabold tracking-tight"><span class="grad-text">Maximalabs</span></a>
+    </div>
+    <nav class="flex items-center gap-1 text-sm font-semibold">
+      <a href="/member-area" class="px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100"><i class="ph ph-graduation-cap mr-1"></i><span class="hidden sm:inline">Kursus</span></a>
+      <a href="/lp/produk-digital" class="px-3 py-2 rounded-lg bg-purple-50 text-brand-purple"><i class="ph ph-squares-four mr-1"></i><span class="hidden sm:inline">Produk Digital</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- Gate: not logged in -->
+<section id="gate" class="hidden min-h-[80vh] flex items-center justify-center p-4">
+  <div class="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 text-center">
+    <div class="w-16 h-16 grad rounded-2xl mx-auto mb-5 flex items-center justify-center text-white"><i class="ph-bold ph-lock-key text-3xl"></i></div>
+    <h1 class="text-2xl font-extrabold mb-2">Masuk dulu, ya</h1>
+    <p class="text-gray-500 mb-6">Halaman Produk Digital khusus member. Masuk dengan email yang kamu pakai saat membeli.</p>
+    <a href="/member-login" class="block w-full grad text-white font-bold py-3.5 rounded-xl shadow-lg shadow-purple-200">Masuk Member</a>
+  </div>
+</section>
+
+<!-- Loading -->
+<section id="loading" class="min-h-[70vh] flex items-center justify-center">
+  <div class="flex items-center gap-3 text-gray-500"><i class="ph ph-circle-notch animate-spin text-2xl text-brand-purple"></i> Memuat produk kamu...</div>
+</section>
+
+<!-- App shell -->
+<div id="app" class="hidden max-w-7xl mx-auto lg:flex">
+  <aside id="side" class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-72 shrink-0 bg-white lg:bg-transparent border-r lg:border-0 border-gray-100 p-4 overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform">
+    <div class="bg-white lg:rounded-2xl lg:shadow-sm lg:border lg:border-gray-100 p-3">
+      <div class="px-3 pt-2 pb-3">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-gray-400">Paket kamu</div>
+        <div id="pkg" class="mt-2 flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="text-[11px] font-bold uppercase tracking-widest text-gray-400 px-3 pt-3 pb-2">Menu</div>
+      <div id="navList" class="space-y-1"></div>
+    </div>
+  </aside>
+  <div id="scrim" class="hidden fixed inset-0 z-20 bg-black/30 lg:hidden"></div>
+
+  <main class="flex-1 min-w-0 p-4 md:p-6 lg:pl-2 pb-16">
+    <!-- Beranda -->
+    <section class="page" data-page="beranda">
+      <div class="grad rounded-3xl p-6 md:p-10 text-white relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-white/10 rounded-full"></div>
+        <div class="absolute right-24 -bottom-20 w-48 h-48 bg-white/10 rounded-full"></div>
+        <div class="relative">
+          <div class="inline-flex items-center gap-2 bg-white/20 rounded-full px-3 py-1 text-xs font-bold tracking-wide mb-4"><i class="ph-bold ph-sparkle"></i> PRODUK DIGITAL MAXIMALABS</div>
+          <h1 class="text-3xl md:text-4xl font-extrabold leading-tight mb-3">Halo, <span id="hello">member</span>!</h1>
+          <p class="text-purple-100 md:text-lg max-w-2xl">Semua aplikasi AI, tutorial, bonus, dan panduan jualan ada di sini. Coba aplikasinya, ganti nama jadi brandmu, lalu jual.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button data-go="aplikasi" class="bg-white text-brand-purple font-bold px-5 py-3 rounded-xl shadow hover:shadow-lg transition"><i class="ph-bold ph-squares-four mr-1"></i> Buka aplikasi</button>
+            <button data-go="tutorial" class="bg-white/15 border border-white/40 font-bold px-5 py-3 rounded-xl hover:bg-white/25 transition"><i class="ph-bold ph-play-circle mr-1"></i> Video tutorial</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 md:gap-4 mt-5">
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 md:p-5"><div class="text-2xl md:text-3xl font-extrabold text-brand-purple" id="stOpen">0</div><div class="text-xs md:text-sm text-gray-500 font-medium">Aplikasi terbuka</div></div>
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 md:p-5"><div class="text-2xl md:text-3xl font-extrabold text-gray-400" id="stLock">0</div><div class="text-xs md:text-sm text-gray-500 font-medium">Masih terkunci</div></div>
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 md:p-5"><div class="text-2xl md:text-3xl font-extrabold text-brand-pink">40</div><div class="text-xs md:text-sm text-gray-500 font-medium">Total aplikasi</div></div>
+      </div>
+
+      <div id="upsellBox"></div>
+
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 md:p-7 mt-5">
+        <h2 class="text-xl font-extrabold mb-1">Peta perjalanan</h2>
+        <p class="text-gray-500 text-sm mb-5">Ikuti 5 langkah ini supaya hasilnya maksimal.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3" id="steps"></div>
+      </div>
+
+      <div class="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 flex gap-3">
+        <i class="ph-bold ph-info text-xl shrink-0"></i>
+        <div>Semua aplikasi dibuat dengan Gemini Canvas. Ketersediaannya mengikuti kebijakan Google dan bisa berubah kalau fitur itu dihapus.</div>
+      </div>
+    </section>
+
+    <!-- Aplikasi -->
+    <section class="page" data-page="aplikasi">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-5">
+        <div>
+          <h1 class="text-2xl md:text-3xl font-extrabold">Aplikasi AI</h1>
+          <p class="text-gray-500 text-sm mt-1">Klik "Buka aplikasi" untuk membukanya di tab baru. <span id="appCount"></span></p>
+        </div>
+        <div class="relative md:w-72">
+          <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input id="q" type="search" placeholder="Cari aplikasi..." class="w-full bg-white border border-gray-200 rounded-xl py-2.5 pl-10 pr-3 focus:outline-none focus:border-brand-purple focus:ring-2 focus:ring-purple-100">
+        </div>
+      </div>
+      <div id="filters" class="flex gap-2 overflow-x-auto pb-2 mb-4"></div>
+      <div id="grid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      <div id="empty" class="hidden text-center text-gray-500 py-16"><i class="ph ph-magnifying-glass text-4xl text-gray-300"></i><p class="mt-2">Aplikasi tidak ditemukan.</p></div>
+    </section>
+
+    <!-- Section pages from course -->
+    <div id="dynPages"></div>
+  </main>
+</div>
+
+<!-- Checkout dialog -->
+<div id="co" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl">
+    <div class="flex justify-between items-start mb-1">
+      <h3 id="coTitle" class="text-lg font-extrabold pr-6"></h3>
+      <button id="coX" class="p-1 text-gray-400 hover:text-gray-700" aria-label="Tutup"><i class="ph ph-x text-xl"></i></button>
+    </div>
+    <p id="coSub" class="text-sm text-gray-500 mb-4"></p>
+    <form id="coForm" class="space-y-3">
+      <input name="name" required placeholder="Nama lengkap" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-purple">
+      <input name="email" type="email" required placeholder="Email" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-purple">
+      <input name="phone" required placeholder="Nomor WhatsApp" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-purple">
+      <p id="coErr" class="text-sm text-red-600"></p>
+      <button id="coBtn" class="w-full grad text-white font-bold py-3.5 rounded-xl shadow-lg shadow-purple-200 disabled:opacity-60">Lanjut ke pembayaran</button>
+    </form>
+  </div>
+</div>
+
+<!-- Preview dialog -->
+<div id="pv" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+  <div class="bg-white w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl">
+    <div class="aspect-video bg-gray-900"><video id="pvVid" class="w-full h-full" controls playsinline muted></video></div>
+    <div class="p-5 flex items-start justify-between gap-4">
+      <div><h3 id="pvName" class="text-lg font-extrabold"></h3><p id="pvDesc" class="text-sm text-gray-500 mt-1"></p></div>
+      <button id="pvX" class="shrink-0 px-4 py-2 rounded-xl bg-gray-100 font-semibold hover:bg-gray-200">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var C={S:'crs_5q5k6x6i6y6t2a2',P:'crs_3s6n6t1b5o4k200',U:'crs_6j1033204q5h5x0',A:'crs_4g1q2t5p0x0f2h5'};
+var PRICE={S:79000,P:99000,U:20000,A:15000};
+var PKG={S:'Starter',P:'Pro',U:'Upgrade Pro',A:'Add-on'};
+var CATS={b:'Bisnis & konten',i:'Islami',k:'Anak & edukasi',h:'Hidup sehari-hari'};
+var CATIC={b:'ph-storefront',i:'ph-moon-stars',k:'ph-baby',h:'ph-house-line'};
+var COLORS=['#7C3AED','#EC4899','#0EA5E9','#10B981','#F59E0B','#EF4444','#6366F1','#14B8A6'];
+var APPS=[
+["ProductShot","b","S","Ubah foto produk biasa jadi foto katalog ala studio.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-productshot.mp4"],
+["RoomVibe","b","S","Foto ruangan, pilih gaya, lihat desain interior barunya.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-roomvibe.mp4"],
+["NicheFinder","b","S","Temukan niche kecil yang laku dan ide produknya.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-nichefinder.mp4"],
+["CarouselKit","b","S","Konsep carousel Instagram slide demi slide.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-carouselkit.mp4"],
+["ClosingChat","b","S","Balasan chat WhatsApp yang bikin calon pembeli jadi transfer.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-closingchat.mp4"],
+["HookLab","b","S","Kalimat pembuka video yang bikin orang berhenti scroll.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-hooklab.mp4"],
+["LogoMind","b","S","Konsep logo dan arah visual brand dalam menit.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-logomind.mp4"],
+["ScriptFYP","b","S","Naskah video pendek siap rekam untuk TikTok dan Reels.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-scriptfyp.mp4"],
+["BioBoost","b","S","Rapikan bio dan profil medsos supaya lebih menjual.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-bioboost.mp4"],
+["SeriesLab","b","S","Rancang konsep konten berseri lengkap per episode.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-serieslab.mp4"],
+["MockupStudio","b","S","Mockup produk dan desain tanpa buka software desain.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-mockupstudio.mp4"],
+["ThreadCraft","b","S","Tulisan utas untuk Threads dan X dari satu ide.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@918b544/preview/v2-threadcraft.mp4"],
+["SaCu Pro","b","S","Alat bantu konten serba cepat untuk jualan online.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-sacupro.mp4"],
+["NexSearch","b","S","Riset topik apa saja, hasil rapi dalam poin & tabel.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-nexsearch.mp4"],
+["CatatUang","h","S","Catat pemasukan & pengeluaran, saldo terhitung otomatis.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-catatuang.mp4"],
+["LamarKerja","h","S","Surat lamaran kerja rapi dalam hitungan detik.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-lamarkerja.mp4"],
+["NotulaKu","h","S","Ubah catatan rapat jadi notulen & tugas yang jelas.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-notulaku.mp4"],
+["MasakApa","h","S","Masukkan bahan di kulkas, dapat ide resep lengkap.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-masakapa.mp4"],
+["T-Voice","h","S","Ubah teks jadi suara untuk voice over konten.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-tvoice.mp4"],
+["DietNusantara","h","S","Ubah menu masakan Indonesia jadi versi lebih sehat.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-dietnusantara.mp4"],
+["PosterKajian","i","P","Bikin prompt poster kajian, bebas gambar makhluk bernyawa.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-posterkajian.mp4"],
+["Muqatta","i","P","Muraja'ah hafalan Qur'an dengan audio diulang otomatis.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-muqatta.mp4"],
+["DakwahGrafis","i","P","Ubah catatan kajian jadi prompt infografis dakwah.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-dakwahgrafis.mp4"],
+["SirahApp","i","P","Kisah 10 sahabat Nabi yang dijamin surga.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-sirahapp.mp4"],
+["Kisah25Nabi","i","P","Sejarah singkat & mukjizat 25 Nabi dan Rasul.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-kisah25nabi.mp4"],
+["RamadhanSeru","i","P","Jurnal ibadah Ramadhan anak dengan bintang hadiah.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-ramadhanseru.mp4"],
+["DongengMalam","k","P","Dongeng tidur dengan nama si kecil sebagai tokohnya.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-dongengmalam.mp4"],
+["MatematikaSeru","k","P","Latihan hitung SD dengan skor dan level.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-matematikaseru.mp4"],
+["KuisKilat","k","P","Tempel materi pelajaran, jadi kuis pilihan ganda.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-kuiskilat.mp4"],
+["AmanKids","k","P","300 panduan menjawab pertanyaan anak soal keamanan tubuh.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-amankids.mp4"],
+["Anatomiku","k","A","Belajar organ tubuh manusia, lengkap dengan kuis & XP.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-anatomiku.mp4"],
+["Anatonimal","k","A","Belajar anatomi & kelompok hewan sambil main kuis.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-anatonimal.mp4"],
+["AyoMain","k","A","10 permainan edukatif untuk melatih logika anak.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-ayomain.mp4"],
+["CeritaRumahan","k","A","50 kisah keseharian anak untuk dibaca bersama.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-ceritarumahan.mp4"],
+["PillowTalk","h","A","Kartu pertanyaan obrolan hangat suami istri.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-pillowtalk.mp4"],
+["KencanAsik","h","A","Ide kencan tanpa gadget sesuai budget & suasana.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-kencanasik.mp4"],
+["IceBreaker","h","A","Ide ice-breaking kelas siap pakai dalam detik.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-icebreaker.mp4"],
+["TemuBarang","h","A","Catat lokasi barang penting biar gampang dicari.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-temubarang.mp4"],
+["NutriAdapt","h","A","Hitung target kalori & catat jurnal makan harian.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-nutriadapt.mp4"],
+["MyTeman","h","A","Ruang aman untuk curhat, menata pikiran, dan latihan napas.","https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@b977109/preview/v3-myteman.mp4"]
+].map(function(a,i){return {id:i,name:a[0],cat:a[1],tier:a[2],desc:a[3],vid:a[4]};});
+
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var rp=function(n){return 'Rp'+Number(n).toLocaleString('id-ID');};
+var norm=function(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');};
+var linkify=function(s){return esc(s).replace(/(https?:\/\/[^\s<>"']+[^\s<>"'.,;:!?)\]])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g,'<br>');};
+function api(u,o){return fetch('/api'+u,Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},o||{})).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(j.error||('Gagal ('+r.status+')'));e.status=r.status;throw e;}return j;});});}
+
+var me=null,own={},links={},detail={};
+function has(t){
+  if(t==='S')return own.S||own.P;
+  if(t==='P')return own.P||(own.S&&own.U);
+  if(t==='A')return own.A;
+  return false;
+}
+function hasPro(){return own.P||(own.S&&own.U);}
+// which product unlocks a locked tier for this member
+function unlockFor(t){
+  if(t==='S')return 'S';
+  if(t==='P')return own.S?'U':'P';
+  if(t==='A')return hasPro()?'A':(own.S?'U':'P');
+}
+function ctaLabel(k,t){
+  if(k==='U')return 'Upgrade ke Pro +'+rp(PRICE.U);
+  if(k==='P')return t==='A'?'Butuh Pro dulu · '+rp(PRICE.P):'Buka dengan Pro · '+rp(PRICE.P);
+  if(k==='S')return 'Buka dengan Starter · '+rp(PRICE.S);
+  return 'Buka Add-on · '+rp(PRICE.A);
+}
+
+// ---------- boot ----------
+api('/me').then(function(j){me=j.user||j;if(!me||!me.id)throw {status:401};return api('/courses');})
+.then(function(j){
+  (j.courses||[]).forEach(function(c){for(var k in C)if(C[k]===c.id&&c.isEnrolled)own[k]=true;});
+  var ks=Object.keys(own);
+  return Promise.all(ks.map(function(k){return api('/courses/'+C[k]).then(function(d){detail[k]=d;}).catch(function(){});}));
+})
+.then(function(){buildLinks();render();})
+.catch(function(e){$('#loading').classList.add('hidden');$('#gate').classList.remove('hidden');$('#gate').style.display='flex';});
+
+function buildLinks(){
+  Object.keys(detail).forEach(function(k){
+    (detail[k].videos||[]).forEach(function(v){
+      var m=String(v.description||'').match(/https?:\/\/(?:share\.gemini\.google|gemini\.google\.com|g\.co)[^\s<>"')]+/);
+      if(!m)return;
+      var t=norm(String(v.title).replace(/by maximalabs/i,''));
+      APPS.forEach(function(a){if(!links[a.id]&&norm(a.name)===t)links[a.id]=m[0];});
+    });
+  });
+}
+
+// ---------- render ----------
+function render(){
+  $('#loading').classList.add('hidden');$('#app').classList.remove('hidden');
+  $('#hello').textContent=(me.name||'member').split(' ')[0];
+  var tags=Object.keys(own).map(function(k){return '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-green-100 text-green-700"><i class="ph-bold ph-check"></i> '+PKG[k]+'</span>';});
+  $('#pkg').innerHTML=tags.length?tags.join(''):'<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gray-100 text-gray-500">Belum ada paket</span>';
+  var open=APPS.filter(function(a){return has(a.tier);}).length;
+  $('#stOpen').textContent=open;$('#stLock').textContent=40-open;
+  renderUpsell();renderSteps();buildSectionPages();renderNav();renderFilters();renderGrid();
+  var start=(location.hash||'').slice(1)||'beranda';go($('.page[data-page="'+start+'"]')?start:'beranda');
+}
+
+function renderUpsell(){
+  var k=null,txt='';
+  if(!own.S&&!own.P){k='P';txt='Ambil paket Pro: 30 aplikasi AI siap pakai dan siap jual.';}
+  else if(!hasPro()){k='U';txt='Tambah 10 aplikasi Islami dan anak. Total jadi 30 aplikasi, cukup tambah '+rp(PRICE.U)+'.';}
+  else if(!own.A){k='A';txt='Lengkapi jadi 40 aplikasi dengan 10 aplikasi keluarga dan anak.';}
+  if(!k){$('#upsellBox').innerHTML='';return;}
+  $('#upsellBox').innerHTML='<div class="mt-5 rounded-2xl border-2 border-dashed border-purple-200 bg-white p-5 flex flex-col md:flex-row md:items-center gap-4"><div class="w-12 h-12 rounded-xl grad text-white flex items-center justify-center shrink-0"><i class="ph-bold ph-rocket-launch text-2xl"></i></div><div class="flex-1"><div class="font-extrabold">'+(k==='U'?'Upgrade ke Pro':k==='A'?'Buka Add-on':'Buka semua aplikasi')+'</div><div class="text-sm text-gray-500">'+txt+'</div></div><button class="buy grad text-white font-bold px-5 py-3 rounded-xl shadow-md shadow-purple-200 whitespace-nowrap" data-k="'+k+'">'+ctaLabel(k,'')+'</button></div>';
+}
+
+var STEPS=[
+  ['ph-squares-four','Coba aplikasinya','Kenali tiap aplikasi sebelum dijual.','aplikasi','Buka aplikasi'],
+  ['ph-paint-brush','Ganti nama','Rebrand dengan nama dan warna brandmu.','tutorial','Lihat tutorial'],
+  ['ph-browser','Buat landing page','Pakai template HTML yang sudah disiapkan.','template','Buka template'],
+  ['ph-lightbulb','Siapkan konten','Ide konten dan materi promosi di menu Bonus.','bonus','Buka bonus'],
+  ['ph-megaphone','Pasang iklan','Ikuti panduan jualan langkah demi langkah.','panduan','Buka panduan']
+];
+function renderSteps(){
+  $('#steps').innerHTML=STEPS.map(function(s,i){return '<div class="rounded-2xl border border-gray-100 p-4 hover:border-purple-200 hover:shadow-sm transition flex flex-col"><div class="flex items-center gap-2 mb-3"><span class="w-8 h-8 rounded-full grad text-white text-sm font-extrabold flex items-center justify-center">'+(i+1)+'</span><i class="ph-bold '+s[0]+' text-xl text-brand-purple"></i></div><div class="font-bold mb-1">'+s[1]+'</div><div class="text-sm text-gray-500 flex-1">'+s[2]+'</div><button data-go="'+s[3]+'" class="mt-3 text-sm font-bold text-brand-purple text-left hover:underline">'+s[4]+' <i class="ph-bold ph-arrow-right"></i></button></div>';}).join('');
+}
+
+// Non-app sections of the best owned course become their own pages.
+var SECMAP=[
+  [/mulai/i,'mulai','Mulai di sini','ph-flag-banner'],
+  [/tutorial/i,'tutorial','Video tutorial','ph-play-circle'],
+  [/bonus/i,'bonus','Bonus','ph-gift'],
+  [/panduan/i,'panduan','Panduan jualan','ph-chart-line-up'],
+  [/template|landing/i,'template','Template landing page','ph-browser']
+];
+var secPages=[];
+function buildSectionPages(){
+  var d=detail.P||detail.S||detail.U||detail.A;
+  var html='';secPages=[];
+  SECMAP.forEach(function(m){
+    var key=m[1],sec=d&&(d.sections||[]).find(function(s){return m[0].test(s.title)&&!/aplikasi/i.test(s.title);});
+    var vids=sec?(d.videos||[]).filter(function(v){return v.sectionId===sec.id;}).sort(function(a,b){return a.order-b.order;}):[];
+    secPages.push({key:key,title:m[2],icon:m[3],n:vids.length});
+    if(key==='mulai')return; // merged into beranda
+    html+='<section class="page" data-page="'+key+'"><h1 class="text-2xl md:text-3xl font-extrabold mb-1">'+m[2]+'</h1><p class="text-gray-500 text-sm mb-5">'+(vids.length?vids.length+' materi':'')+'</p>';
+    if(!d){html+=lockedSection();}
+    else if(!vids.length){html+='<div class="bg-white rounded-2xl border border-gray-100 p-10 text-center text-gray-500"><i class="ph ph-hourglass-medium text-4xl text-gray-300"></i><p class="mt-2">Materi segera hadir.</p></div>';}
+    else html+='<div class="grid gap-4">'+vids.map(itemCard).join('')+'</div>';
+    html+='</section>';
+  });
+  $('#dynPages').innerHTML=html;
+}
+function lockedSection(){return '<div class="bg-white rounded-2xl border border-gray-100 p-10 text-center"><i class="ph-bold ph-lock-key text-4xl text-gray-300"></i><p class="mt-2 text-gray-500 mb-5">Materi ini terbuka setelah kamu punya paket.</p><button class="buy grad text-white font-bold px-5 py-3 rounded-xl" data-k="P">'+ctaLabel('P','P')+'</button></div>';}
+function ytId(u){var m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m&&m[1];}
+function itemCard(v){
+  var y=ytId(v.youtubeUrl);
+  return '<article class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">'+
+    (y?'<div class="aspect-video bg-gray-900"><iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/'+y+'" title="'+esc(v.title)+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>':'')+
+    '<div class="p-5"><h3 class="font-bold text-lg mb-1">'+esc(v.title)+'</h3>'+(v.description?'<div class="desc text-sm text-gray-600 leading-relaxed">'+linkify(v.description)+'</div>':'')+'</div></article>';
+}
+
+function renderNav(){
+  var items=[['beranda','Beranda','ph-house'],['aplikasi','Aplikasi AI','ph-squares-four']];
+  secPages.forEach(function(p){if(p.key!=='mulai')items.push([p.key,p.title,p.icon]);});
+  $('#navList').innerHTML=items.map(function(it){return '<button class="nav w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-600 hover:bg-gray-50 text-left" data-go="'+it[0]+'"><i class="ph '+it[2]+' text-lg text-gray-400"></i>'+it[1]+(it[0]==='aplikasi'?'<span class="ml-auto text-[11px] font-bold bg-purple-100 text-brand-purple rounded-full px-2 py-0.5">'+$('#stOpen').textContent+'/40</span>':'')+'</button>';}).join('')+
+  '<div class="border-t border-gray-100 my-3"></div><a href="/member-area" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-600 hover:bg-gray-50"><i class="ph ph-graduation-cap text-lg text-gray-400"></i>Kursus saya</a>';
+}
+
+var filter='all',query='';
+function renderFilters(){
+  var F=[['all','Semua'],['open','Terbuka'],['lock','Terkunci'],['b',CATS.b],['i',CATS.i],['k',CATS.k],['h',CATS.h]];
+  $('#filters').innerHTML=F.map(function(f){return '<button data-f="'+f[0]+'" class="flt whitespace-nowrap text-sm font-semibold px-4 py-2 rounded-full border '+(f[0]===filter?'grad text-white border-transparent':'bg-white border-gray-200 text-gray-600 hover:border-purple-300')+'">'+f[1]+'</button>';}).join('');
+}
+function renderGrid(){
+  var list=APPS.filter(function(a){
+    var ok=has(a.tier);
+    if(filter==='open'&&!ok)return false;
+    if(filter==='lock'&&ok)return false;
+    if(CATS[filter]&&a.cat!==filter)return false;
+    if(query&&(a.name+' '+a.desc).toLowerCase().indexOf(query)<0)return false;
+    return true;
+  }).sort(function(a,b){return (has(b.tier)?1:0)-(has(a.tier)?1:0)||a.id-b.id;});
+  $('#appCount').textContent='('+APPS.filter(function(a){return has(a.tier);}).length+' dari 40 terbuka)';
+  $('#empty').classList.toggle('hidden',list.length>0);
+  $('#grid').innerHTML=list.map(appCard).join('');
+  observeVideos();
+}
+function appCard(a){
+  var ok=has(a.tier),col=COLORS[a.id%COLORS.length],url=links[a.id];
+  var k=ok?null:unlockFor(a.tier);
+  var btn=ok?(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener" class="flex-1 text-center bg-brand-green hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl transition"><i class="ph-bold ph-arrow-square-out mr-1"></i>Buka aplikasi</a>':'<span class="flex-1 text-center bg-gray-100 text-gray-500 font-semibold py-2.5 rounded-xl text-sm">Link menyusul</span>')
+    :'<button class="buy flex-1 grad text-white font-bold py-2.5 rounded-xl text-sm" data-k="'+k+'"><i class="ph-bold ph-lock-key-open mr-1"></i>'+ctaLabel(k,a.tier)+'</button>';
+  return '<article class="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">'+
+    '<button class="pvb relative aspect-video block w-full overflow-hidden" data-id="'+a.id+'" style="background:'+col+'" aria-label="Lihat preview '+esc(a.name)+'">'+
+      (a.vid?'<video data-src="'+esc(a.vid)+'" class="w-full h-full object-cover '+(ok?'':'grayscale-[.6] opacity-80')+'" loop muted playsinline preload="none"></video>':'')+
+      (ok?'':'<span class="lockov absolute inset-0 flex items-center justify-center"><span class="bg-white/95 text-gray-800 text-xs font-bold px-3 py-1.5 rounded-full shadow"><i class="ph-bold ph-lock-simple"></i> Terkunci</span></span>')+
+      '<span class="absolute bottom-2 right-2 bg-black/60 text-white text-[11px] font-semibold px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition"><i class="ph-bold ph-play"></i> Preview</span>'+
+    '</button>'+
+    '<div class="p-4 flex-1 flex flex-col">'+
+      '<div class="flex items-center gap-2 mb-2"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:'+col+'1a;color:'+col+'"><i class="ph-bold '+CATIC[a.cat]+'"></i> '+CATS[a.cat]+'</span>'+(ok?'<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700">Terbuka</span>':'')+'</div>'+
+      '<h3 class="font-extrabold text-lg leading-tight">'+esc(a.name)+' <span class="text-xs font-semibold text-gray-400">by Maximalabs</span></h3>'+
+      '<p class="text-sm text-gray-500 mt-1 flex-1">'+esc(a.desc)+'</p>'+
+      '<div class="mt-4 flex gap-2">'+btn+'</div>'+
+    '</div></article>';
+}
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});},{rootMargin:'100px'}):null;
+function observeVideos(){$$('#grid video[data-src]').forEach(function(v){if(io)io.observe(v);else v.src=v.dataset.src;});}
+
+// ---------- navigation ----------
+function go(p){
+  $$('.page').forEach(function(s){s.classList.toggle('on',s.dataset.page===p);});
+  $$('.nav').forEach(function(n){n.classList.toggle('on',n.dataset.go===p);});
+  if(history.replaceState)history.replaceState(null,'','#'+p);
+  closeSide();window.scrollTo({top:0,behavior:'smooth'});
+}
+function openSide(){$('#side').classList.remove('-translate-x-full');$('#scrim').classList.remove('hidden');}
+function closeSide(){$('#side').classList.add('-translate-x-full');$('#scrim').classList.add('hidden');}
+$('#menuBtn').onclick=openSide;$('#scrim').onclick=closeSide;
+$('#q').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();renderGrid();});
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go);return;}
+  var f=e.target.closest('.flt');if(f){filter=f.dataset.f;renderFilters();renderGrid();return;}
+  var b=e.target.closest('.buy');if(b){openCheckout(b.dataset.k);return;}
+  var pv=e.target.closest('.pvb');if(pv){openPreview(APPS[+pv.dataset.id]);return;}
+});
+
+// ---------- preview ----------
+function openPreview(a){
+  if(!a.vid)return;
+  $('#pvName').textContent=a.name+' by Maximalabs';$('#pvDesc').textContent=a.desc;
+  var v=$('#pvVid');v.src=a.vid;$('#pv').classList.remove('hidden');var p=v.play();if(p&&p.catch)p.catch(function(){});
+}
+function closePreview(){var v=$('#pvVid');v.pause();v.removeAttribute('src');v.load();$('#pv').classList.add('hidden');}
+$('#pvX').onclick=closePreview;$('#pv').addEventListener('click',function(e){if(e.target.id==='pv')closePreview();});
+
+// ---------- checkout ----------
+var coKey=null;
+var TITLES={S:'Maximalabs Starter: 20 aplikasi AI',P:'Maximalabs Pro: 30 aplikasi AI',U:'Upgrade ke Pro: +10 aplikasi Islami & anak',A:'Maximalabs Add-on: 10 aplikasi AI tambahan'};
+function openCheckout(k){
+  coKey=k;$('#coTitle').textContent=TITLES[k];
+  $('#coSub').textContent=rp(PRICE[k])+' · Akses langsung terbuka di akunmu setelah pembayaran berhasil.';
+  var f=$('#coForm');f.name.value=me&&me.name||'';f.email.value=me&&me.email||'';f.phone.value=me&&me.phone||'';
+  $('#coErr').textContent='';$('#coBtn').disabled=false;$('#co').classList.remove('hidden');
+}
+function closeCheckout(){$('#co').classList.add('hidden');}
+$('#coX').onclick=closeCheckout;$('#co').addEventListener('click',function(e){if(e.target.id==='co')closeCheckout();});
+var snapP=null;
+function loadSnap(){
+  if(window.snap)return Promise.resolve(window.snap);
+  if(!snapP)snapP=api('/config').then(function(c){return new Promise(function(res,rej){var s=document.createElement('script');s.src=c.midtransSnapUrl;s.setAttribute('data-client-key',c.midtransClientKey);s.onload=function(){res(window.snap);};s.onerror=function(){snapP=null;rej(new Error('Gagal memuat halaman pembayaran.'));};document.head.appendChild(s);});});
+  return snapP;
+}
+$('#coForm').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,btn=$('#coBtn');btn.disabled=true;$('#coErr').textContent='';
+  var eid='pd'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  if(window.fbq)try{fbq('track','InitiateCheckout',{value:PRICE[coKey],currency:'IDR',content_ids:[C[coKey]]},{eventID:eid+'_ic'});}catch(x){}
+  api('/checkout',{method:'POST',body:JSON.stringify({courseId:C[coKey],name:f.name.value,email:f.email.value,phone:f.phone.value,eventId:eid})})
+  .then(function(d){
+    var done=function(){location.href='/pembayaran/selesai?order='+encodeURIComponent(d.orderId);};
+    closeCheckout();
+    return loadSnap().then(function(s){s.pay(d.token,{onSuccess:done,onPending:done,onClose:function(){btn.disabled=false;}});}).catch(function(){location.href=d.redirectUrl;});
+  })
+  .catch(function(x){$('#coErr').textContent=x.message;btn.disabled=false;});
+});
+})();
+</script>
+</body>
+</html>
