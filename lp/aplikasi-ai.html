@@ -162,7 +162,17 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
 .pain .fix span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--yel);color:#0d1024;display:grid;place-items:center;font-size:13px}
 @media(max-width:760px){.pains{gap:14px}.pain{padding:18px;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:4px}.pain .pi{grid-row:span 2;margin:0}.pain .fix{grid-column:1/-1;margin-top:10px}}
 .c16{-webkit-tap-highlight-color:transparent}
+
+.urg{background:#0d1024;color:#fff;font-size:14px;text-align:center;padding:9px max(5vw,16px);line-height:1.4}
+.urg b{color:var(--yel)}.urg a{color:var(--yel);font-weight:700;margin-left:6px}
+.quota{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:920px;margin-top:6px}
+.quota div{background:color-mix(in srgb,var(--yel) 22%,var(--bg));border:1.5px solid var(--yel);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45}
+.price .was{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--mut);margin-top:-2px}
+.price .was s{text-decoration-thickness:2px}
+.price .was span{font-size:12.5px;font-weight:800;background:#ffe2e2;color:#c01818;border-radius:6px;padding:2px 8px}
+@media(max-width:760px){.quota{grid-template-columns:minmax(0,1fr)}.urg{font-size:13px}}
 </style></head><body>
+<div class="urg"><b>Harga sesi pertama</b> khusus 50 pembeli pertama. Setelah kuota habis, harga naik. <a href="#harga">Lihat harga</a></div>
 <nav><a class="logo" href="#top"><i>M</i>maximalabs.id</a><div class="row"><a class="nav-l mut" href="#preview" style="color:inherit">Preview</a><a class="nav-l mut" href="#harga" style="color:inherit">Harga</a><a class="btn sm" href="#harga">Ambil paket</a></div></nav>
 <main id="top">
 <section class="band blue hero"><div class="wrap">
@@ -238,9 +248,12 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
 
 <section class="band" id="harga"><div class="wrap">
  <h2>Pilih paketmu.</h2>
- <p class="mut">Tambah Rp20rb saja untuk dapat 10 aplikasi lagi.</p>
+ <div class="quota">
+  <div><b>Kuota sesi pertama: 50 pembeli.</b> Makin cepat kamu mulai, makin besar peluangmu jualan, karena penjual bundel ini masih sedikit.</div>
+  <div><b>Setelah 50 kuota terisi, harga naik</b> ke harga normal: Starter Rp179rb dan Pro Rp249rb.</div>
+ </div>
  <div class="prices" style="margin-top:30px">
-  <div class="price"><h3>Starter</h3><div class="amt">Rp79rb <small>/ 20 aplikasi</small></div>
+  <div class="price"><h3>Starter</h3><div class="was"><s>Rp179rb</s> <span>Hemat Rp100rb</span></div><div class="amt">Rp79rb <small>/ 20 aplikasi</small></div>
    <ul>
     <li>20 aplikasi bisnis, konten dan harian<small>HookLab, ProductShot, ClosingChat, ScriptFYP, CatatUang dan lainnya</small></li>
     <li>Bebas ganti nama dan jual ulang<small>Video tutorial rebranding, tanpa coding</small></li>
@@ -250,7 +263,7 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
     <li class="no">Bonus jualan: kit prompt, ebook, roadmap, marketing kit</li>
    </ul>
    {{checkout:crs_5q5k6x6i6y6t2a2|Ambil Starter, Rp79rb}}</div>
-  <div class="price best"><span class="flag">Paling banyak dipilih</span><h3>Pro</h3><div class="amt">Rp99rb <small>/ 30 aplikasi</small></div>
+  <div class="price best"><span class="flag">Paling banyak dipilih</span><h3>Pro</h3><div class="was"><s>Rp249rb</s> <span>Hemat Rp150rb</span></div><div class="amt">Rp99rb <small>/ 30 aplikasi</small></div>
    <div class="diff">Cuma <b>+Rp20rb</b> dari Starter: dapat <b>10 aplikasi tambahan</b> dan <b>semua bonus jualan</b>. Itu Rp2rb per aplikasi.</div>
    <ul>
     <li><b>Semua isi Starter</b></li>
@@ -279,7 +292,7 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
 </div></section>
 
 <section class="band blue" id="checkout"><div class="wrap co">
- <div><h2>Amankan aksesmu sekarang.</h2><p>Pilih paket, isi data, lalu bayar lewat QRIS, e-wallet atau transfer bank. Akses member area langsung aktif setelah pembayaran.</p></div>
+ <div><h2>Amankan aksesmu sekarang.</h2><p>Harga sesi pertama berlaku untuk 50 pembeli pertama. Pilih paket, isi data, lalu bayar lewat QRIS, e-wallet atau transfer bank. Selesaikan pembayaran agar slotmu aman. Akses member area langsung aktif setelah bayar.</p></div>
  <div class="row" style="flex-wrap:wrap;gap:12px">{{checkout:crs_3s6n6t1b5o4k200|Ambil Pro, 30 aplikasi Rp99rb}} {{checkout:crs_5q5k6x6i6y6t2a2|Ambil Starter, 20 aplikasi Rp79rb}}</div>
 </div></section>
 </main>
