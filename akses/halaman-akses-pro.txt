@@ -381,20 +381,6 @@
           <p class="text-slate-400 text-sm mt-1">Pelajari rebranding, pembuatan landing page, dan rancangan iklan selangkah demi selangkah.</p>
         </div>
 
-        <!-- Kode Lisensi -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5 mb-6 ">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center flex-shrink-0 text-2xl">
-            <i class="ph-fill ph-key"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">Kode Lisensi Ide Konten CEP dan CEPI</div>
-            <div class="text-lg sm:text-xl font-black text-white tracking-wide break-all select-all">bismillahberkah</div>
-          </div>
-          <button type="button" data-copy="bismillahberkah" class="copy-code shrink-0 bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs font-bold py-2.5 px-4 rounded-lg inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap">
-            <i class="ph ph-copy"></i> <span class="copy-label">Salin Kode</span>
-          </button>
-        </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <!-- Vid Card 1 -->
           <article class="glass-card rounded-2xl p-6 flex flex-col border border-slate-800">
@@ -442,19 +428,13 @@
                 <i class="ph-fill ph-robot"></i>
               </div>
               <div>
-                <h3 class="text-lg font-bold text-white leading-tight">Penggunaan Ide Konten CEP</h3>
-                <p class="text-sm text-slate-400 mt-1"><span class="text-emerald-400 font-semibold text-xs uppercase tracking-wider block mb-1">Kegunaan</span> Untuk meng-generate ratusan ide konten secara instan, baik untuk kebutuhan organik maupun ads.</p>
+                <h3 class="text-lg font-bold text-white leading-tight">Kit Prompt Ide Konten</h3>
+                <p class="text-sm text-slate-400 mt-1"><span class="text-emerald-400 font-semibold text-xs uppercase tracking-wider block mb-1">Kegunaan</span> Prompt siap salin untuk ratusan ide konten organik dan iklan, di ChatGPT atau Gemini.</p>
               </div>
             </div>
             <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-slate-800/50">
-              <a href="https://chatgpt.com/g/g-68b2a8d8fc34819190ea49d6b2034ab9-ide-konten-cep" target="_blank" rel="noopener" class="cta cta-white bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors shadow-lg shadow-emerald-900/20">
+              <a href="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@d9d70cb/bonus/kit-prompt-promosi.txt" target="_blank" rel="noopener" class="cta cta-white bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors shadow-lg shadow-emerald-900/20">
                 <i class="ph ph-arrow-up-right"></i> Buka Prompt
-              </a>
-              <a href="https://youtu.be/ZqN2XZQFG0A" target="_blank" rel="noopener" class="cta cta-slate bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors border border-slate-700">
-                <i class="ph-fill ph-play"></i> Part 1
-              </a>
-              <a href="https://youtu.be/PhoUUmJ6yA4" target="_blank" rel="noopener" class="cta cta-slate bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors border border-slate-700">
-                <i class="ph-fill ph-play"></i> Part 2
               </a>
             </div>
           </article>
@@ -466,16 +446,13 @@
                 <i class="ph-fill ph-image"></i>
               </div>
               <div>
-                <h3 class="text-lg font-bold text-white leading-tight">Penggunaan CEPI</h3>
-                <p class="text-sm text-slate-400 mt-1"><span class="text-purple-400 font-semibold text-xs uppercase tracking-wider block mb-1">Kegunaan</span> Meng-generate gambar berkualitas tinggi atau materi Ad Image khusus untuk periklanan.</p>
+                <h3 class="text-lg font-bold text-white leading-tight">Kit Prompt Gambar Iklan</h3>
+                <p class="text-sm text-slate-400 mt-1"><span class="text-purple-400 font-semibold text-xs uppercase tracking-wider block mb-1">Kegunaan</span> Prompt siap salin untuk membuat gambar iklan di ChatGPT atau Gemini.</p>
               </div>
             </div>
             <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-slate-800/50">
-              <a href="https://chatgpt.com/g/g-68af180866348191b005b751ef268f41-cepi-content-ad-image-generator" target="_blank" rel="noopener" class="cta cta-white bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors shadow-lg shadow-purple-900/20">
-                <i class="ph ph-arrow-up-right"></i> Buka Produk
-              </a>
-              <a href="https://youtu.be/ThxDyBUokDU" target="_blank" rel="noopener" class="cta cta-slate bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors border border-slate-700">
-                <i class="ph-fill ph-play"></i> Tutorial
+              <a href="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@d9d70cb/bonus/kit-prompt-promosi.txt" target="_blank" rel="noopener" class="cta cta-white bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors shadow-lg shadow-purple-900/20">
+                <i class="ph ph-arrow-up-right"></i> Buka Prompt
               </a>
             </div>
           </article>
@@ -491,20 +468,6 @@
           <p class="text-slate-400 text-sm mt-1">Materi dan tools eksklusif tambahan untuk mendukung promosi produkmu.</p>
         </div>
 
-        <!-- Kode Lisensi -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5 mb-6 ">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center flex-shrink-0 text-2xl">
-            <i class="ph-fill ph-key"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">Kode Lisensi Ide Konten CEP dan CEPI</div>
-            <div class="text-lg sm:text-xl font-black text-white tracking-wide break-all select-all">bismillahberkah</div>
-          </div>
-          <button type="button" data-copy="bismillahberkah" class="copy-code shrink-0 bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs font-bold py-2.5 px-4 rounded-lg inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap">
-            <i class="ph ph-copy"></i> <span class="copy-label">Salin Kode</span>
-          </button>
-        </div>
-
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <article class="glass-card rounded-2xl p-6 border border-slate-800 flex items-center justify-between hover:border-amber-500/50 transition-colors">
             <div class="flex items-center gap-4">
@@ -513,10 +476,10 @@
               </div>
               <div>
                 <h3 class="text-lg font-bold text-white">Ide Promosi</h3>
-                <p class="text-sm text-slate-400 mt-0.5">Generator ide kampanye promosi</p>
+                <p class="text-sm text-slate-400 mt-0.5">Prompt siap salin untuk ide kampanye</p>
               </div>
             </div>
-            <a href="https://chatgpt.com/g/g-68b2a8d8fc34819190ea49d6b2034ab9-ide-konten-cep" target="_blank" rel="noopener" class="cta cta-icon w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-500/20 hover:text-amber-400 text-slate-400 border border-slate-700 flex items-center justify-center transition-all flex-shrink-0">
+            <a href="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@d9d70cb/bonus/kit-prompt-promosi.txt" target="_blank" rel="noopener" class="cta cta-icon w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-500/20 hover:text-amber-400 text-slate-400 border border-slate-700 flex items-center justify-center transition-all flex-shrink-0">
               <i class="ph ph-arrow-up-right text-lg"></i>
             </a>
           </article>
@@ -528,10 +491,10 @@
               </div>
               <div>
                 <h3 class="text-lg font-bold text-white">Gambar Promosi</h3>
-                <p class="text-sm text-slate-400 mt-0.5">Pembuat visual gambar otomatis</p>
+                <p class="text-sm text-slate-400 mt-0.5">Prompt siap salin untuk gambar iklan</p>
               </div>
             </div>
-            <a href="https://chatgpt.com/g/g-68af180866348191b005b751ef268f41-cepi-content-ad-image-generator" target="_blank" rel="noopener" class="cta cta-icon w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-500/20 hover:text-amber-400 text-slate-400 border border-slate-700 flex items-center justify-center transition-all flex-shrink-0">
+            <a href="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@d9d70cb/bonus/kit-prompt-promosi.txt" target="_blank" rel="noopener" class="cta cta-icon w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-500/20 hover:text-amber-400 text-slate-400 border border-slate-700 flex items-center justify-center transition-all flex-shrink-0">
               <i class="ph ph-arrow-up-right text-lg"></i>
             </a>
           </article>
