@@ -1,0 +1,56 @@
+KIT PROMPT PROMOSI
+Prompt siap salin untuk ChatGPT, Gemini, atau Claude. Ganti bagian dalam [kurung siku].
+
+=== 1. IDE KONTEN DAN PROMOSI ===
+Prompt siap salin untuk ChatGPT, Gemini, atau Claude (versi gratis juga bisa). Ganti bagian dalam [kurung siku], lalu kirim.
+
+--- SALIN DARI SINI ---
+Kamu adalah ahli konten dan iklan untuk pasar Indonesia.
+Produk saya: [nama aplikasi/produk, contoh: HookLab, aplikasi pembuat kalimat pembuka video]
+Harga: [contoh: Rp49.000]
+Target pembeli: [contoh: ibu rumah tangga yang jualan online di TikTok]
+Masalah utama mereka: [contoh: video sepi penonton, bingung mulai bicara apa]
+
+Buatkan:
+1. 20 ide konten organik (TikTok/Reels/Threads). Tiap ide berisi: hook 1 kalimat, isi singkat 3 poin, dan ajakan di akhir.
+2. 10 angle iklan berbeda (rasa sakit, hasil, bukti, perbandingan, harga, dll). Tiap angle beri 1 headline maksimal 8 kata.
+3. 5 ide promo (diskon terbatas, bundling, bonus, testimoni, dll) yang cocok untuk produk digital murah.
+Pakai bahasa santai sehari-hari, tanpa janji berlebihan.
+--- SAMPAI SINI ---
+
+Tips: minta "buat 20 lagi dengan sudut berbeda" untuk menambah ide.
+
+=== 2. GAMBAR IKLAN ===
+Prompt siap salin untuk ChatGPT (fitur gambar) atau Gemini (Nano Banana). Ganti bagian dalam [kurung siku]. Kalau punya screenshot aplikasimu, lampirkan juga.
+
+--- SALIN DARI SINI ---
+Buatkan gambar iklan Instagram/Facebook rasio [1:1 untuk feed / 9:16 untuk story].
+Produk: [nama aplikasi], aplikasi AI untuk [manfaat utama].
+Tampilan: layar HP menampilkan aplikasi (pakai screenshot terlampir bila ada), dipegang tangan, latar [warna brand, contoh: ungu ke pink] yang bersih.
+Teks di gambar, Bahasa Indonesia, besar dan mudah dibaca:
+- Judul: "[headline maksimal 6 kata, contoh: Video Sepi? Coba Hook Ini]"
+- Sub: "[manfaat singkat, contoh: 100 kalimat pembuka dalam 1 menit]"
+- Label kecil: "[harga atau promo, contoh: Cuma Rp49rb]"
+Gaya: modern, kontras tinggi, tidak ramai, ruang kosong cukup. Jangan ada teks lain selain yang saya tulis.
+--- SAMPAI SINI ---
+
+Tips: buat 3 versi warna atau judul berbeda, lalu uji di iklan. Kalau teksnya salah eja, minta "perbaiki teksnya persis seperti yang saya tulis".
+
+=== 3. TEKS IKLAN META ===
+Prompt siap salin untuk menulis teks iklan Meta (Facebook/Instagram). Ganti bagian dalam [kurung siku].
+
+--- SALIN DARI SINI ---
+Tulis 5 variasi teks iklan Meta untuk produk saya.
+Produk: [nama aplikasi], [manfaat utama]
+Harga: [harga]
+Target: [siapa pembelinya]
+Link: [link landing page/checkout]
+
+Tiap variasi berisi:
+- Primary text 3 sampai 5 kalimat pendek: buka dengan masalah, tunjukkan hasil, sebut harga, tutup dengan ajakan klik.
+- Headline maksimal 40 karakter.
+- Deskripsi maksimal 25 karakter.
+Gaya: bahasa sehari-hari Indonesia, jujur, tanpa klaim "pasti untung" atau "dijamin". Variasi 1 fokus rasa sakit, 2 fokus hasil, 3 fokus harga murah, 4 fokus cerita singkat, 5 fokus pertanyaan.
+--- SAMPAI SINI ---
+
+Tips: pasang 3 sampai 5 variasi sekaligus di satu iklan (fitur Advantage+ creative) supaya Meta memilih yang terbaik.
