@@ -150,6 +150,7 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
 .price li small{display:block;color:var(--mut);font-size:13.5px;line-height:1.4;margin-top:2px;text-decoration:none}
 .price h4{margin:10px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 @media(max-width:860px){.mem{grid-template-columns:minmax(0,1fr)}.mock .body{grid-template-columns:110px minmax(0,1fr)}.mock .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#grid .item h4{font-size:13.5px}#grid .item p{font-size:12px}#grid .pill{font-size:10px}}
 </style></head><body>
 <nav><a class="logo" href="#top"><i>M</i>maximalabs.id</a><div class="row"><a class="nav-l mut" href="#preview" style="color:inherit">Preview</a><a class="nav-l mut" href="#harga" style="color:inherit">Harga</a><a class="btn sm" href="#harga">Ambil paket</a></div></nav>
 <main id="top">
@@ -177,6 +178,7 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
  <p class="mut">Ketuk kartu untuk melihat aplikasinya dipakai.</p>
  <div class="filters" id="filters"></div>
  <div class="grid" id="grid"></div>
+ <div style="text-align:center;margin-top:22px"><button class="btn ghost" id="more" type="button">Lihat semua 40 aplikasi</button></div>
 </div></section>
 
 <section class="band deep"><div class="wrap">
@@ -327,19 +329,25 @@ const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const phone=(a,tag)=>{const p=PAL[a.id%PAL.length];return `<button class="ph" data-id="${a.id}" aria-label="Preview ${esc(a.name)}" style="--c1:${p[0]};--c2:${p[1]}"><span class="scr"><span class="nm">${esc(a.name)}</span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="box"><span class="play"></span></span></span>${tag?`<span class="tag">${tag}</span>`:""}</button>`};
 const isVid=u=>/\.mp4$/.test(u||"");
-const media=(a,ctl)=>isVid(a.img)?(ctl?`<video src="${a.img}" controls autoplay muted playsinline preload="metadata"></video>`:`<video data-src="${a.img}" loop muted playsinline preload="none"></video>`):`<img src="${a.img}" alt="Tampilan ${esc(a.name)}" loading="lazy">`;
+const media=(a,ctl)=>isVid(a.img)?(ctl?`<video src="${a.img}" controls autoplay muted playsinline webkit-playsinline preload="auto"></video>`:`<video data-src="${a.img}" loop muted playsinline preload="none"></video>`):`<img src="${a.img}" alt="Tampilan ${esc(a.name)}" loading="lazy">`;
 const card16=(a)=>{const p=PAL[a.id%PAL.length];return `<button class="c16" data-id="${a.id}" aria-label="Preview ${esc(a.name)}" style="--c1:${p[0]};--c2:${p[1]}">${a.img?media(a,false):`<span class="c16e"><b>${esc(a.name)}</b><small>Preview segera</small></span>`}${a.img?`<span class="tag">${isVid(a.img)?"&#9654; Video":"Lihat"}</span>`:""}</button>`};
 const wallIds=[0,5,7,2,3,4,8,10,11];
 document.getElementById("wall").innerHTML=wallIds.map(i=>phone(APPS[i],APPS[i].img?"Lihat":"")).join("");
 const F=[["all","Semua 40"],["S","Starter (20)"],["P","+10 di Pro"],["A","Add-on (10)"],["b","Bisnis & konten"],["i","Ramadhan"],["k","Anak & edukasi"],["h","Hidup sehari-hari"]];
-let cur="all";
+let cur="all",showAll=false;const LIM=innerWidth<700?6:8;
 const fl=document.getElementById("filters");
 const drawF=()=>{fl.innerHTML=F.map(f=>`<button class="chip" data-f="${f[0]}" aria-pressed="${cur==f[0]}">${f[1]}</button>`).join("")};
-const drawG=()=>{const list=APPS.filter(a=>cur=="all"||a.tier==cur||a.cat==cur);
+const FEAT=["HookLab","ProductShot","T-Voice","RamadhanSeru","ClosingChat","DongengMalam","LogoMind","MasakApa"];const fi=a=>{const i=FEAT.indexOf(a.name);return i<0?99:i};
+const drawG=()=>{let all=APPS.filter(a=>cur=="all"||a.tier==cur||a.cat==cur);if(cur=="all")all=all.slice().sort((x,y)=>fi(x)-fi(y));const list=showAll?all:all.slice(0,LIM);
+ const mb=document.getElementById("more");mb.style.display=(showAll||all.length<=LIM)?"none":"";mb.textContent="Lihat semua "+all.length+" aplikasi";
  document.getElementById("grid").innerHTML=list.map(a=>`<div class="item">${card16(a)}<h4>${esc(a.name)}</h4><p>${esc(a.desc)}</p><span class="pill ${a.tier}">${a.tier=="S"?"Starter & Pro":a.tier=="P"?"Pro":"Add-on"}</span></div>`).join("")};
-const vio="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:"200px"}):null;
+const prep=v=>{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","")};
+const vio="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){prep(v);if(!v.src){v.preload="auto";v.src=v.dataset.src+"#t=0.1"}const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()}),{rootMargin:"200px"}):null;
+const kick=()=>document.querySelectorAll("#grid video[src]").forEach(v=>{prep(v);const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)v.play().catch(()=>{})});
+addEventListener("touchstart",kick,{once:true,passive:true});addEventListener("scroll",kick,{once:true,passive:true});
 const lazyV=()=>document.querySelectorAll("video[data-src]:not([data-o])").forEach(v=>{v.dataset.o=1;if(vio)vio.observe(v);else{v.src=v.dataset.src;v.autoplay=true}});
-fl.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;cur=b.dataset.f;drawF();drawG();lazyV()});
+fl.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;cur=b.dataset.f;showAll=false;drawF();drawG();lazyV()});
+document.getElementById("more").addEventListener("click",()=>{showAll=true;drawG();lazyV()});
 drawF();drawG();lazyV();
 const dlg=document.getElementById("dlg");
 document.addEventListener("click",e=>{const b=e.target.closest(".ph[data-id],.c16[data-id]");if(!b||b.closest("dialog"))return;const a=APPS[+b.dataset.id];
