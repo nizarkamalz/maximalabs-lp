@@ -322,6 +322,7 @@ function buildSectionPages(){
     if(key==='mulai')return; // merged into beranda
     html+='<section class="page" data-page="'+key+'"><h1 class="text-2xl md:text-3xl font-extrabold mb-1">'+m[2]+'</h1><p class="text-gray-500 text-sm mb-5">'+(vids.length?vids.length+' materi':'')+'</p>';
     if(!d){html+=lockedSection();}
+    else if(!vids.length&&own.S&&!own.P&&!own.U){html+='<div class="bg-white rounded-2xl border-2 border-dashed border-purple-200 p-10 text-center"><i class="ph-bold ph-lock-key text-4xl text-purple-300"></i><p class="mt-2 font-bold">Khusus paket Pro</p><p class="text-gray-500 text-sm mb-5">Panduan jualan, marketing kit, roadmap dan praktek Meta Ads terbuka setelah upgrade.</p><button class="buy grad text-white font-bold px-5 py-3 rounded-xl" data-k="U">'+ctaLabel('U','')+'</button></div>';}
     else if(!vids.length){html+='<div class="bg-white rounded-2xl border border-gray-100 p-10 text-center text-gray-500"><i class="ph ph-hourglass-medium text-4xl text-gray-300"></i><p class="mt-2">Materi segera hadir.</p></div>';}
     else html+='<div class="grid gap-4">'+vids.map(itemCard).join('')+'</div>';
     html+='</section>';
