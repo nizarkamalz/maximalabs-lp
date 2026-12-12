@@ -408,7 +408,7 @@
               </div>
             </div>
             <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-slate-800/50">
-              <a href="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@member-produk/preview/panduan-rebranding.mp4" target="_blank" rel="noopener" class="cta cta-white bg-brand-blue hover:bg-blue-600 text-white text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors">
+              <a href="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@e1b5156/preview/panduan-rebranding.mp4" target="_blank" rel="noopener" class="cta cta-white bg-brand-blue hover:bg-blue-600 text-white text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors">
                 <i class="ph-fill ph-play"></i> Tonton Tutorial
               </a>
             </div>
