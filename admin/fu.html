@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Follow-up Pembeli · Admin Maximalabs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#F7F5FF;color:#111827}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0}
+.sub{color:#6b7280;margin:2px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.st{background:#fff;border:1px solid #ECE9F7;border-radius:14px;padding:12px 14px}
+.st b{display:block;font-size:20px}
+.st span{color:#6b7280;font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1.5px solid #DDD6FE;background:#fff;color:#5B21B6;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;border-color:transparent}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar input[type=search]{flex:1;min-width:200px;border:1px solid #DDD6FE;border-radius:10px;padding:9px 12px;font-size:14px}
+.bar label{font-size:13px;color:#374151;display:flex;gap:6px;align-items:center}
+.btn{border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.wa{background:#22C55E;color:#fff}
+.gh{background:#fff;color:#5B21B6;border:1.5px solid #DDD6FE}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border:1px solid #ECE9F7;border-radius:14px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.card.done{opacity:.55}
+.nm{font-weight:800;font-size:15px}
+.meta{color:#6b7280;font-size:12.5px;margin-top:2px;word-break:break-all}
+.pill{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+.p-pending{background:#FEF3C7;color:#92400E}.p-paid{background:#DCFCE7;color:#166534}.p-failed,.p-expired{background:#FEE2E2;color:#991B1B}.p-refunded{background:#E5E7EB;color:#374151}
+.prod{font-size:13px;margin-top:4px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.fu{font-size:12px;color:#166534;font-weight:700}
+.empty{background:#fff;border:1px dashed #DDD6FE;border-radius:14px;padding:30px;text-align:center;color:#6b7280}
+.tpl{background:#fff;border:1px solid #ECE9F7;border-radius:14px;padding:14px;margin-top:18px}
+.tpl textarea{width:100%;min-height:110px;border:1px solid #DDD6FE;border-radius:10px;padding:10px;font:13px/1.5 system-ui,sans-serif}
+.tpl h3{margin:0 0 4px;font-size:15px}
+.tpl p{margin:0 0 8px;color:#6b7280;font-size:12.5px}
+#gate{display:none;background:#fff;border-radius:14px;padding:30px;text-align:center}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.card{grid-template-columns:1fr}.acts{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Follow-up pembeli</h1>
+  <div class="sub">Halaman khusus admin. Data diambil langsung dari pesanan Midtrans di situs.</div>
+  <div id="gate">Halaman ini hanya untuk admin. Silakan <a href="/admin/login">masuk sebagai admin</a> dulu.</div>
+  <div id="app" style="display:none">
+    <div class="stats">
+      <div class="st"><b id="sPend">0</b><span>Belum bayar (menunggu)</span></div>
+      <div class="st"><b id="sFail">0</b><span>Gagal / kedaluwarsa</span></div>
+      <div class="st"><b id="sPaid">0</b><span>Sudah bayar</span></div>
+      <div class="st"><b id="sRev">Rp0</b><span>Omzet lunas</span></div>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-t="unpaid">Belum bayar</button>
+      <button class="tab" data-t="paid">Sudah bayar</button>
+      <button class="tab" data-t="all">Semua</button>
+    </div>
+    <div class="bar">
+      <input type="search" id="q" placeholder="Cari nama, email, HP, nomor pesanan">
+      <label><input type="checkbox" id="hideTest" checked> Sembunyikan pesanan tes</label>
+      <label><input type="checkbox" id="hideDone"> Sembunyikan yang sudah di-FU</label>
+      <button class="btn gh" id="reload">Muat ulang</button>
+    </div>
+    <div class="list" id="list"></div>
+
+    <div class="tpl">
+      <h3>Template pesan WhatsApp</h3>
+      <p>Bisa diubah, tersimpan di browser ini. Kode: {nama} {produk} {harga} {order} {link}</p>
+      <b style="font-size:13px">Belum bayar</b>
+      <textarea id="tplUnpaid"></textarea>
+      <b style="font-size:13px">Sudah bayar</b>
+      <textarea id="tplPaid"></textarea>
+      <button class="btn gh" id="tplReset" style="margin-top:8px">Kembalikan template awal</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+var TPL_UNPAID='Halo kak {nama}, ini dari Maximalabs.\n\nKami lihat pesanan *{produk}* ({harga}) belum selesai dibayar. Ada kendala di pembayarannya?\n\nKalau mau lanjut, buka halaman bayarnya di sini:\n{link}\n\nKalau ingin ganti metode pembayaran, cukup checkout ulang di halaman yang sama dengan email yang sama. Kami bantu kalau ada yang bingung.';
+var TPL_PAID='Halo kak {nama}, terima kasih sudah membeli *{produk}* di Maximalabs.\n\nAkses sudah aktif. Masuk pakai email kakak di sini:\nhttps://maximalabs.id/member-login\n\nSemua aplikasi, tutorial dan bonus ada di halaman Produk Digital:\nhttps://maximalabs.id/lp/produk-digital\n\nKalau ada pertanyaan soal rebranding atau cara jualannya, balas chat ini saja ya.';
+var KEY='mxfu_done',TK='mxfu_tpl';
+var orders=[],tab='unpaid',done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+var tpl={};try{tpl=JSON.parse(localStorage.getItem(TK)||'{}');}catch(e){}
+var $=function(s){return document.querySelector(s);};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var rp=function(n){return 'Rp'+Number(n||0).toLocaleString('id-ID');};
+var short=function(t){t=String(t||'');var m=t.match(/^Maximalabs ([^:]+)/);return m?'Maximalabs '+m[1]:t;};
+var isTest=function(o){return /@example\.com$/i.test(o.email)||/uji/i.test(o.courseTitle||'')||/^tes /i.test(o.name||'');};
+var wa=function(p){p=String(p||'').replace(/\D/g,'');if(p.indexOf('0')===0)p='62'+p.slice(1);if(p.indexOf('8')===0)p='62'+p;return p;};
+var when=function(s){try{var d=new Date(s);return d.toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}catch(e){return s;}};
+var ago=function(s){var m=Math.round((Date.now()-new Date(s))/60000);if(m<60)return m+' mnt lalu';var h=Math.round(m/60);if(h<48)return h+' jam lalu';return Math.round(h/24)+' hari lalu';};
+var PAY={bank_transfer:'VA',echannel:'Mandiri Bill',qris:'QRIS',gopay:'GoPay',shopeepay:'ShopeePay',cstore:'Gerai',credit_card:'Kartu'};
+function msg(o){
+  var t=o.status==='paid'?(tpl.paid||TPL_PAID):(tpl.unpaid||TPL_UNPAID);
+  var link='https://maximalabs.id/pembayaran/selesai?order='+encodeURIComponent(o.id);
+  if(o.status!=='pending')link='https://maximalabs.id/lp/'+(o.lpSlug||'aplikasi-ai')+'#harga';
+  return t.replace(/\{nama\}/g,(o.name||'').split(' ')[0]).replace(/\{produk\}/g,short(o.courseTitle)).replace(/\{harga\}/g,rp(o.amount)).replace(/\{order\}/g,o.id).replace(/\{link\}/g,link);
+}
+function render(){
+  var q=$('#q').value.trim().toLowerCase(),ht=$('#hideTest').checked,hd=$('#hideDone').checked;
+  var base=orders.filter(function(o){return !(ht&&isTest(o));});
+  var paid=base.filter(function(o){return o.status==='paid';});
+  $('#sPend').textContent=base.filter(function(o){return o.status==='pending';}).length;
+  $('#sFail').textContent=base.filter(function(o){return o.status==='failed'||o.status==='expired';}).length;
+  $('#sPaid').textContent=paid.length;
+  $('#sRev').textContent=rp(paid.reduce(function(a,o){return a+(o.amount||0);},0));
+  var rows=base.filter(function(o){
+    if(tab==='unpaid'&&o.status==='paid')return false;
+    if(tab==='unpaid'&&o.status==='refunded')return false;
+    if(tab==='paid'&&o.status!=='paid')return false;
+    if(hd&&done[o.id])return false;
+    if(q&&[o.name,o.email,o.phone,o.id,o.courseTitle].join(' ').toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+  /* email yang akhirnya sudah bayar tidak perlu di-FU di tab belum bayar */
+  if(tab==='unpaid'){var paidMail={};paid.forEach(function(o){paidMail[o.email.toLowerCase()+'|'+o.courseId]=1;});rows=rows.filter(function(o){return !paidMail[o.email.toLowerCase()+'|'+o.courseId];});}
+  if(!rows.length){$('#list').innerHTML='<div class="empty">Tidak ada pesanan di sini.</div>';return;}
+  $('#list').innerHTML=rows.map(function(o){
+    var p=wa(o.phone),d=done[o.id];
+    return '<div class="card'+(d?' done':'')+'"><div><div class="nm">'+esc(o.name)+'<span class="pill p-'+esc(o.status)+'">'+({pending:'MENUNGGU',paid:'LUNAS',failed:'GAGAL',expired:'KEDALUWARSA',refunded:'REFUND'}[o.status]||esc(o.status))+'</span>'+(isTest(o)?'<span class="pill p-refunded">TES</span>':'')+'</div>'+
+      '<div class="meta">'+esc(o.email)+' · '+esc(o.phone||'-')+'</div>'+
+      '<div class="prod"><b>'+esc(short(o.courseTitle))+'</b> · '+rp(o.amount)+(o.paymentType?' · '+(PAY[o.paymentType]||esc(o.paymentType)):'')+'</div>'+
+      '<div class="meta">'+esc(o.id)+' · dibuat '+when(o.created)+' ('+ago(o.created)+')'+(o.paidAt?' · lunas '+when(o.paidAt):'')+(d?' · <span class="fu">di-FU '+when(d)+'</span>':'')+'</div></div>'+
+      '<div class="acts">'+(p?'<a class="btn wa" target="_blank" rel="noopener" data-fu="'+esc(o.id)+'" href="https://wa.me/'+p+'?text='+encodeURIComponent(msg(o))+'">WhatsApp</a>':'')+
+      '<a class="btn gh" href="mailto:'+esc(o.email)+'?subject='+encodeURIComponent(o.status==='paid'?'Akses '+short(o.courseTitle)+' sudah aktif':'Pesanan '+short(o.courseTitle)+' kamu')+'&body='+encodeURIComponent(msg(o))+'" data-fu="'+esc(o.id)+'">Email</a>'+
+      (o.status!=='paid'?'<button class="btn gh" data-check="'+esc(o.id)+'">Cek status</button>':'')+
+      '<button class="btn gh" data-mark="'+esc(o.id)+'">'+(d?'Batal tandai':'Tandai sudah FU')+'</button></div></div>';
+  }).join('');
+}
+function load(){
+  $('#list').innerHTML='<div class="empty">Memuat pesanan…</div>';
+  fetch('/api/admin/orders',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(j){
+    orders=j.orders||[];$('#app').style.display='';$('#gate').style.display='none';render();
+  }).catch(function(){$('#app').style.display='none';$('#gate').style.display='block';});
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.tab');if(t){[].forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.toggle('on',x===t);});tab=t.getAttribute('data-t');render();return;}
+  var f=e.target.closest('[data-fu]');if(f){done[f.getAttribute('data-fu')]=new Date().toISOString();localStorage.setItem(KEY,JSON.stringify(done));setTimeout(render,300);return;}
+  var m=e.target.closest('[data-mark]');if(m){var id=m.getAttribute('data-mark');if(done[id])delete done[id];else done[id]=new Date().toISOString();localStorage.setItem(KEY,JSON.stringify(done));render();return;}
+  var c=e.target.closest('[data-check]');if(c){c.textContent='Mengecek…';c.disabled=true;fetch('/api/admin/orders/'+encodeURIComponent(c.getAttribute('data-check'))+'/check',{method:'POST',credentials:'same-origin'}).then(function(r){return r.json();}).then(function(j){if(j.order){orders=orders.map(function(o){return o.id===j.order.id?j.order:o;});render();}else{c.textContent=j.note||j.error||'Belum ada transaksi';}}).catch(function(){c.textContent='Gagal cek';});}
+});
+$('#q').addEventListener('input',render);$('#hideTest').addEventListener('change',render);$('#hideDone').addEventListener('change',render);$('#reload').addEventListener('click',load);
+$('#tplUnpaid').value=tpl.unpaid||TPL_UNPAID;$('#tplPaid').value=tpl.paid||TPL_PAID;
+function saveTpl(){tpl={unpaid:$('#tplUnpaid').value,paid:$('#tplPaid').value};localStorage.setItem(TK,JSON.stringify(tpl));render();}
+$('#tplUnpaid').addEventListener('change',saveTpl);$('#tplPaid').addEventListener('change',saveTpl);
+$('#tplReset').addEventListener('click',function(){localStorage.removeItem(TK);tpl={};$('#tplUnpaid').value=TPL_UNPAID;$('#tplPaid').value=TPL_PAID;render();});
+load();
+})();
+</script>
+</body>
+</html>
