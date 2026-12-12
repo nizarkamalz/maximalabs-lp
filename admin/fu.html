@@ -100,7 +100,7 @@ function msg(o){
   var t=o.status==='paid'?(tpl.paid||TPL_PAID):(tpl.unpaid||TPL_UNPAID);
   var link='https://maximalabs.id/pembayaran/selesai?order='+encodeURIComponent(o.id);
   if(o.status!=='pending')link='https://maximalabs.id/lp/'+(o.lpSlug||'aplikasi-ai')+'#harga';
-  return t.replace(/\{nama\}/g,(o.name||'').split(' ')[0]).replace(/\{produk\}/g,short(o.courseTitle)).replace(/\{harga\}/g,rp(o.amount)).replace(/\{order\}/g,o.id).replace(/\{link\}/g,link);
+  return t.replace(/\{nama\}/g,(function(n){n=(n||'').trim().split(' ')[0];return n.charAt(0).toUpperCase()+n.slice(1).toLowerCase();})(o.name)).replace(/\{produk\}/g,short(o.courseTitle)).replace(/\{harga\}/g,rp(o.amount)).replace(/\{order\}/g,o.id).replace(/\{link\}/g,link);
 }
 function render(){
   var q=$('#q').value.trim().toLowerCase(),ht=$('#hideTest').checked,hd=$('#hideDone').checked;
