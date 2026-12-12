@@ -212,6 +212,14 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
 .co .safe{margin-top:12px;font-size:14px;color:#dfe5ff}
 @media(max-width:760px){.seg,.after,.trust{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mock .body{grid-template-columns:minmax(0,1fr)}.mock nav.side{display:flex!important;gap:4px;overflow-x:auto;border-right:0;border-bottom:1px solid #1e2542;padding:8px}.mock .side b{display:none}.mock .side span{white-space:nowrap;flex:none}.mock .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.demo{margin:0;border-radius:18px;overflow:hidden;background:#0b0f1e;border:1px solid #232a48;box-shadow:0 24px 60px rgba(12,26,140,.25)}
+.demo .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#131a33}
+.demo .bar i{width:10px;height:10px;border-radius:50%;background:#ff6b6b}.demo .bar i:nth-child(2){background:#ffd23f}.demo .bar i:nth-child(3){background:#4ade80}
+.demo .bar span{margin-left:10px;background:#0b0f1e;border-radius:6px;padding:3px 10px;color:#8b93b8;font-size:11px;flex:1}
+.demo img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f7f7fb}
+.demo figcaption{padding:8px 14px;font-size:12px;color:#8b93b8}
+.trust h4 .shield{flex:none}.co .safe{display:flex;align-items:center;gap:8px}.co .safe svg{flex:none}
+.trust>div:first-child{border-color:#10b981}
 </style></head><body>
 <div class="urg"><b>Harga sesi pertama</b> khusus 50 pembeli pertama. Setelah kuota habis, harga naik. <a href="#harga">Lihat harga</a></div>
 <nav><a class="logo" href="#top"><i>M</i>maximalabs.id</a><div class="row"><a class="nav-l mut" href="#preview" style="color:inherit">Preview</a><a class="nav-l mut" href="#harga" style="color:inherit">Harga</a><a class="btn sm" href="#harga">Mulai jualan</a></div></nav>
@@ -368,30 +376,15 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
     <li><b>Buka member area Maximalabs</b><small>Semua aplikasi, video tutorial, template landing page dan halaman akses pembeli ada di satu tempat.</small></li>
    </ol>
   </div>
-  <div class="mock" aria-label="Contoh tampilan member area setelah bayar">
+  <figure class="demo" aria-label="Video tampilan member area setelah bayar">
    <div class="bar"><i></i><i></i><i></i><span>maximalabs.id/member-area</span></div>
-   <div class="body">
-    <nav class="side"><b>Maximalabs</b><span class="on">Produk Digital Saya</span><span>Aplikasi AI</span><span>Video tutorial</span><span>Template LP</span><span>Halaman akses pembeli</span><span>Bonus jualan</span></nav>
-    <div class="main">
-     <span class="ok">&#10003; Akses Pro aktif</span>
-     <div class="hi">Halo kak, selamat datang!</div>
-     <div class="sub">30 aplikasi siap dipakai dan dijual ulang.</div>
-     <div class="tabs"><span class="on">Semua</span><span>Bisnis &amp; konten</span><span>Ramadhan</span><span>Anak</span></div>
-     <div class="grid">
-      <div class="app"><em style="background:#7c3aed"></em><strong>HookLab</strong><small>Hook video</small><u>Buka</u></div>
-      <div class="app"><em style="background:#ec4899"></em><strong>ProductShot</strong><small>Foto katalog</small><u>Buka</u></div>
-      <div class="app"><em style="background:#10b981"></em><strong>RamadhanSeru</strong><small>Aktivitas Ramadhan</small><u>Buka</u></div>
-      <div class="app"><em style="background:#f59e0b"></em><strong>T-Voice</strong><small>Voice over</small><u>Buka</u></div>
-      <div class="app"><em style="background:#3b82f6"></em><strong>ScriptFYP</strong><small>Skrip video</small><u>Buka</u></div>
-      <div class="app"><em style="background:#ef4444"></em><strong>PosterKajian</strong><small>Poster kajian</small><u>Buka</u></div>
-     </div>
-    </div>
-   </div>
+   <a href="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@059eac2/member-demo/member-demo.mp4" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@059eac2/member-demo/member-demo.webp" alt="Rekaman member area Maximalabs: Beranda, Aplikasi AI, Video tutorial, Bonus, Panduan jualan, Template landing page" loading="lazy" width="720" height="405"></a>
+   <figcaption>Rekaman member area asli dengan akun contoh paket Pro. Ketuk untuk memutar versi HD.</figcaption>
+  </figure>
   </div>
- </div>
  <div class="trust">
-  <div><h4>&#128274; Pembayaran aman lewat Midtrans</h4><p>Pembayaran diproses Midtrans, payment gateway resmi berizin Bank Indonesia. Data kartu dan rekeningmu tidak pernah kami simpan.</p><div class="pay"><span>QRIS</span><span>E-wallet</span><span>Virtual Account bank</span></div></div>
-  <div><h4>&#128737; Garansi akses</h4><p>Kalau ada aplikasi yang tidak bisa dibuka, kabari kami. Linknya kami ganti dalam 1x24 jam. Kalau tidak bisa diganti, uangmu kami kembalikan penuh.</p></div>
+  <div><h4><svg class="shield" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9.9 8 11 4.6-1.1 8-5.8 8-11V5l-8-3z" fill="#10b981"/><path d="m8.5 12.2 2.4 2.4 4.8-4.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pembayaran aman lewat Midtrans</h4><p>Pembayaran diproses Midtrans, payment gateway resmi berizin Bank Indonesia. Data kartu dan rekeningmu tidak pernah kami simpan.</p><div class="pay"><span>QRIS</span><span>E-wallet</span><span>Virtual Account bank</span></div></div>
+  <div><h4><svg class="shield" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9.9 8 11 4.6-1.1 8-5.8 8-11V5l-8-3z" fill="#1a3cff"/><path d="m8.5 12.2 2.4 2.4 4.8-4.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Garansi akses</h4><p>Kalau ada aplikasi yang tidak bisa dibuka, kabari kami. Linknya kami ganti dalam 1x24 jam. Kalau tidak bisa diganti, uangmu kami kembalikan penuh.</p></div>
  </div>
 </div></section>
 
@@ -408,7 +401,7 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
 </div></section>
 
 <section class="band blue" id="checkout"><div class="wrap co">
- <div><h2>Amankan aksesmu sekarang.</h2><p>Harga sesi pertama berlaku untuk 50 pembeli pertama. Pilih paket, isi data, lalu bayar lewat QRIS, e-wallet atau transfer bank. Selesaikan pembayaran agar slotmu aman. Akses member area langsung aktif setelah bayar.</p><p class="safe">&#128274; Pembayaran aman diproses Midtrans. Garansi akses 1x24 jam.</p></div>
+ <div><h2>Amankan aksesmu sekarang.</h2><p>Harga sesi pertama berlaku untuk 50 pembeli pertama. Pilih paket, isi data, lalu bayar lewat QRIS, e-wallet atau transfer bank. Selesaikan pembayaran agar slotmu aman. Akses member area langsung aktif setelah bayar.</p><p class="safe"><svg class="shield" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9.9 8 11 4.6-1.1 8-5.8 8-11V5l-8-3z" fill="#10b981"/><path d="m8.5 12.2 2.4 2.4 4.8-4.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pembayaran aman diproses Midtrans. Garansi akses 1x24 jam.</p></div>
  <div class="row" style="flex-wrap:wrap;gap:12px">{{checkout:crs_3s6n6t1b5o4k200|Saya Mau Jualan Paket Pro · Rp99rb}} {{checkout:crs_5q5k6x6i6y6t2a2|Mulai dari Starter · Rp79rb}}</div>
 </div></section>
 </main>
