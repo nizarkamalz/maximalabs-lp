@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
+<title>Maximalabs — Member Area</title>
+<!-- Ganti semua tulisan "Maximalabs" dengan nama brandmu (Ctrl+H / Find & Replace). -->
+
+<!-- Fonts: Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Icons: Phosphor Icons -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+        },
+        colors: {
+          slate: {
+            850: '#151e2e',
+            900: '#0f172a',
+            950: '#020617',
+          },
+          brand: {
+            cyan: '#F0ABFC',
+            blue: '#7C3AED',
+            dark: '#12051f',
+          }
+        },
+        animation: {
+          'fade-in': 'fadeIn 0.4s ease-out forwards',
+          'slide-up': 'slideUp 0.4s ease-out forwards',
+        },
+        keyframes: {
+          fadeIn: {
+            '0%': { opacity: '0' },
+            '100%': { opacity: '1' },
+          },
+          slideUp: {
+            '0%': { opacity: '0', transform: 'translateY(15px)' },
+            '100%': { opacity: '1', transform: 'translateY(0)' },
+          }
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  /* Mencegah default warna biru/ungu pada link dari browser & iOS */
+  a, a:visited, a[href^="tel"], a[href^="mailto"] { 
+    text-decoration: none; 
+  }
+
+  /* ===== LOCK WARNA TEKS TOMBOL / LINK CTA =====
+     Warna dikunci untuk semua state (link, visited, hover, active, focus)
+     sehingga tidak berubah menjadi biru/ungu setelah diklik. */
+  a.cta, a.cta:link, a.cta:visited, a.cta:active, a.cta:focus {
+    -webkit-text-fill-color: currentColor;
+    text-decoration: none;
+  }
+  a.cta-white, a.cta-white:link, a.cta-white:visited, a.cta-white:hover, a.cta-white:active, a.cta-white:focus { color: #ffffff !important; }
+  a.cta-cyan, a.cta-cyan:link, a.cta-cyan:visited, a.cta-cyan:active, a.cta-cyan:focus { color: #F0ABFC !important; }
+  a.cta-cyan:hover { color: #ffffff !important; }
+  a.cta-slate, a.cta-slate:link, a.cta-slate:visited, a.cta-slate:active, a.cta-slate:focus { color: #cbd5e1 !important; }
+  a.cta-slate:hover { color: #ffffff !important; }
+  a.cta-icon, a.cta-icon:link, a.cta-icon:visited, a.cta-icon:active, a.cta-icon:focus { color: #94a3b8 !important; }
+  a.cta-icon:hover { color: #fbbf24 !important; }
+  a.cta-dim, a.cta-dim:link, a.cta-dim:visited, a.cta-dim:active, a.cta-dim:focus { color: #64748b !important; cursor: not-allowed; }
+  
+  /* Custom Scrollbar for a premium look */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #0f172a; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  
+  /* Utilities */
+  .glass-card { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(51, 65, 85, 0.5); }
+  .text-gradient { background: linear-gradient(90deg, #C084FC, #F472B6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .bg-gradient-primary { background: linear-gradient(135deg, #7C3AED, #EC4899); }
+  
+  [data-page-content].hidden { display: none !important; }
+</style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased overflow-hidden selection:bg-brand-blue selection:text-white">
+
+<!-- LOGIN SCREEN -->
+<section id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950 p-4 transition-opacity duration-500">
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full bg-brand-blue/10 blur-[120px]"></div>
+    <div class="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-brand-cyan/10 blur-[100px]"></div>
+  </div>
+  
+  <div class="relative w-full max-w-md glass-card rounded-3xl p-8 shadow-2xl shadow-brand-blue/10 animate-slide-up text-center">
+    <div class="text-2xl font-black tracking-tight mb-1 text-white"><span class="text-gradient">Maximalabs</span></div>
+    <div class="text-[10px] tracking-[0.2em] text-brand-cyan font-bold uppercase mb-6">Member Access Portal</div>
+    
+    <h1 class="text-3xl font-bold leading-tight mb-3">Selamat datang di<br><span class="text-gradient">Member Area</span></h1>
+    <p class="text-sm text-slate-400 mb-8">Masukkan email yang kamu gunakan saat membeli Maximalabs untuk melanjutkan pembelajaran.</p>
+    
+    <form id="loginForm" novalidate class="text-left">
+      <label for="email" class="block text-xs font-bold text-slate-300 mb-2 uppercase tracking-wide">Email Pembelian</label>
+      <div class="relative">
+        <i class="ph ph-envelope-simple absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+        <input id="email" type="email" placeholder="nama@email.com" autocomplete="email" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl py-3.5 pl-12 pr-4 focus:outline-none focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 transition-all placeholder:text-slate-500">
+      </div>
+      
+      <button type="submit" class="w-full mt-6 bg-gradient-primary hover:brightness-110 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-brand-blue/30 flex items-center justify-center gap-2 group">
+        Masuk ke Member Area 
+        <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+      </button>
+    </form>
+    
+    <div id="note" class="text-xs text-slate-500 mt-6 min-h-[1rem]">Akses langsung • Tanpa konfirmasi email</div>
+  </div>
+</section>
+
+<!-- MAIN APP (LMS) -->
+<div id="app" class="flex h-screen w-full hidden opacity-0 transition-opacity duration-500 bg-slate-950">
+  
+  <!-- Mobile Sidebar Overlay -->
+  <div id="sidebarOverlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity opacity-0"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 border-r border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static lg:flex-shrink-0 transition-transform duration-300 ease-in-out">
+    
+    <!-- Sidebar Header -->
+    <div class="p-6 border-b border-slate-800/60 flex items-center justify-between">
+      <div>
+        <div class="text-xl font-black tracking-tight text-white"><span class="text-gradient">Maximalabs</span></div>
+        <small class="block text-slate-400 text-[11px] font-medium mt-0.5">Tools · Ide · Konten · Cuan</small>
+      </div>
+      <button id="closeSidebarBtn" class="lg:hidden text-slate-400 hover:text-white bg-slate-800 rounded-lg p-2 transition-colors">
+        <i class="ph ph-x"></i>
+      </button>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1.5" aria-label="Menu utama">
+      <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3 px-3">Menu Pembelajaran</div>
+      
+      <button data-page="beranda" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all border border-transparent">
+        <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-brand-cyan nav-icon transition-colors"><i class="ph-fill ph-house text-lg"></i></div>
+        <span>Beranda</span>
+      </button>
+
+      <button data-page="tools" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all border border-transparent">
+        <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-brand-cyan nav-icon transition-colors"><i class="ph-fill ph-toolbox text-lg"></i></div>
+        <span>Akses Tools</span>
+      </button>
+
+      <button data-page="tutorial" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all border border-transparent">
+        <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-brand-cyan nav-icon transition-colors"><i class="ph-fill ph-play-circle text-lg"></i></div>
+        <span>Video Tutorial</span>
+      </button>
+
+      <button data-page="bonus" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all border border-transparent">
+        <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-brand-cyan nav-icon transition-colors"><i class="ph-fill ph-star text-lg"></i></div>
+        <span>Bonus Spesial</span>
+      </button>
+
+      <button data-page="lphtml" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all border border-transparent">
+        <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-brand-cyan nav-icon transition-colors"><i class="ph-fill ph-layout text-lg"></i></div>
+        <span>Landing Page HTML</span>
+      </button>
+
+      <button data-page="panduan" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all border border-transparent">
+        <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-brand-cyan nav-icon transition-colors"><i class="ph-fill ph-storefront text-lg"></i></div>
+        <span>Panduan Jualan</span>
+      </button>
+    </nav>
+
+    <!-- Sidebar Footer Tip -->
+    <div class="p-4 m-4 mt-auto rounded-2xl bg-slate-800/50 border border-slate-700 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-16 h-16 bg-brand-blue/10 rounded-bl-full"></div>
+      <div class="flex gap-2 text-brand-cyan mb-1">
+        <i class="ph-fill ph-lightbulb text-lg"></i>
+        <span class="text-xs font-bold uppercase tracking-wider">Tips Sukses</span>
+      </div>
+      <p class="text-[11px] text-slate-400 leading-relaxed relative z-10">Mulai dari langkah awal. Kenali tools-nya dulu, lalu rebranding dan siapkan materi jualanmu.</p>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 flex flex-col min-w-0 bg-slate-950 relative overflow-y-auto">
+    <!-- Topbar -->
+    <header class="sticky top-0 z-30 glass-card border-b border-slate-800/50 px-4 sm:px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3 lg:hidden">
+        <button id="openSidebarBtn" class="text-slate-300 hover:text-white p-2 -ml-2 rounded-lg bg-slate-800/50 transition-colors">
+          <i class="ph ph-list text-2xl"></i>
+        </button>
+        <div class="text-lg font-black tracking-tight text-white"><span class="text-gradient">Maximalabs</span></div>
+      </div>
+      
+      <div class="hidden lg:block text-slate-400 font-medium text-sm">
+        Pusat Pembelajaran & Resources
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-4 ml-auto">
+        <div class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-full py-1.5 pl-2 pr-4 shadow-inner hidden sm:flex">
+          <div class="w-6 h-6 rounded-full bg-gradient-primary flex items-center justify-center text-[10px] font-bold text-white uppercase" id="avatarInitial"></div>
+          <span id="memberEmail" class="text-xs text-slate-300 font-medium truncate max-w-[150px]"></span>
+        </div>
+        <button id="out" class="text-xs font-medium text-slate-400 border border-slate-700 rounded-full py-2 px-4 hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/30 transition-all flex items-center gap-1.5">
+          <i class="ph ph-sign-out"></i> <span class="hidden sm:inline">Keluar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content Container -->
+    <div class="p-4 sm:p-8 max-w-[1600px] w-full mx-auto pb-24">
+      
+      <!-- ================= SECTION: BERANDA ================= -->
+      <div data-page-content="beranda" class="animate-fade-in">
+        <!-- Hero Banner -->
+        <section class="relative overflow-hidden rounded-3xl p-6 sm:p-10 mb-8 border border-slate-800 bg-slate-900 shadow-2xl flex flex-col justify-center min-h-[280px]">
+          <!-- Decorative Background Elements -->
+          <div class="absolute top-0 right-0 w-full h-full overflow-hidden pointer-events-none">
+            <div class="absolute -right-20 -top-20 w-[400px] h-[400px] bg-brand-blue/10 rounded-full blur-3xl"></div>
+            <div class="absolute right-40 bottom-[-50px] w-[300px] h-[300px] bg-brand-cyan/10 rounded-full blur-2xl"></div>
+            <!-- Grid Pattern -->
+            <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#F0ABFC 1px, transparent 1px); background-size: 24px 24px;"></div>
+          </div>
+          
+          <div class="relative z-10 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/20 text-brand-cyan text-xs font-bold tracking-wider mb-4">
+              <i class="ph-fill ph-sparkle"></i> PUSAT MEMBER MAXIMALABS
+            </span>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black leading-tight text-white mb-4 tracking-tight">
+              Selamat Datang di <br>Member Area <span class="text-gradient">Maximalabs</span>
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl">
+              Platform lengkap untuk menemukan semua tools, panduan komprehensif, dan video tutorial demi membantumu membuat, memasarkan, dan menjual produk digital dengan lebih mudah.
+            </p>
+          </div>
+        </section>
+
+        <!-- Video Pengantar -->
+        <section class="mb-8">
+          <article class="glass-card rounded-2xl p-5 sm:p-6 border border-brand-blue/30 bg-gradient-to-br from-slate-900 to-slate-900/50">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center flex-shrink-0 text-2xl">
+                <i class="ph-fill ph-youtube-logo"></i>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold text-white leading-tight">Tonton Ini Dulu Kalau Masih Bingung</h2>
+            </div>
+            <div class="max-w-4xl mx-auto">
+              <div class="relative w-full overflow-hidden rounded-xl border border-slate-800 bg-black aspect-video">
+                <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/h14DTUOsb2A?rel=0" title="Tonton Ini Dulu Kalau Masih Bingung" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Syllabus / Steps -->
+        <section class="mb-8">
+          <div class="flex items-end justify-between mb-6">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+                <i class="ph-fill ph-path text-brand-cyan"></i> Peta Perjalanan
+              </h2>
+              <p class="text-slate-400 text-sm mt-1">Ikuti 5 langkah berurutan agar kamu bisa memaksimalkan hasilmu.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <!-- Step 1 -->
+            <article class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center hover:border-brand-blue/50 hover:bg-slate-800/50 transition-colors group">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl font-bold text-white group-hover:bg-brand-blue group-hover:border-brand-blue transition-colors">1</div>
+              <div class="flex-1">
+                <h3 class="text-base font-bold text-white mb-1 leading-snug">Buka & coba tools</h3>
+                <p class="text-sm text-slate-400">Uji coba sendiri. Jadi sebelum jual, kamu sudah tahu seluk-beluk tools tersebut dengan detail.</p>
+              </div>
+              <a href="#tools" data-go="tools" class="cta cta-cyan shrink-0 inline-flex items-center gap-2 text-xs font-bold text-brand-cyan hover:text-white border border-brand-cyan/30 hover:bg-brand-cyan/20 px-4 py-2.5 rounded-lg transition-all w-full sm:w-auto justify-center">
+                BUKA AKSES TOOLS <i class="ph ph-arrow-right"></i>
+              </a>
+            </article>
+
+            <!-- Step 2 -->
+            <article class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center hover:border-brand-blue/50 hover:bg-slate-800/50 transition-colors group">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl font-bold text-white group-hover:bg-brand-blue group-hover:border-brand-blue transition-colors">2</div>
+              <div class="flex-1">
+                <h3 class="text-base font-bold text-white mb-1 leading-snug">Rebranding nama</h3>
+                <p class="text-sm text-slate-400">Setelah mencobanya, rebranding dengan nama sendiri agar produkmu memiliki identitas unik.</p>
+              </div>
+              <a href="#tutorial" data-go="tutorial" class="cta cta-cyan shrink-0 inline-flex items-center gap-2 text-xs font-bold text-brand-cyan hover:text-white border border-brand-cyan/30 hover:bg-brand-cyan/20 px-4 py-2.5 rounded-lg transition-all w-full sm:w-auto justify-center">
+                LIHAT TUTORIAL <i class="ph ph-arrow-right"></i>
+              </a>
+            </article>
+
+            <!-- Step 3 -->
+            <article class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center hover:border-brand-blue/50 hover:bg-slate-800/50 transition-colors group">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl font-bold text-white group-hover:bg-brand-blue group-hover:border-brand-blue transition-colors">3</div>
+              <div class="flex-1">
+                <h3 class="text-base font-bold text-white mb-1 leading-snug">Bikin Landing Page</h3>
+                <p class="text-sm text-slate-400">Gunakan file HTML responsif yang telah disediakan untuk etalase produkmu.</p>
+              </div>
+              <a href="#lphtml" data-go="lphtml" class="cta cta-cyan shrink-0 inline-flex items-center gap-2 text-xs font-bold text-brand-cyan hover:text-white border border-brand-cyan/30 hover:bg-brand-cyan/20 px-4 py-2.5 rounded-lg transition-all w-full sm:w-auto justify-center">
+                BUKA LP HTML <i class="ph ph-arrow-right"></i>
+              </a>
+            </article>
+
+            <!-- Step 4 -->
+            <article class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center hover:border-brand-blue/50 hover:bg-slate-800/50 transition-colors group">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl font-bold text-white group-hover:bg-brand-blue group-hover:border-brand-blue transition-colors">4</div>
+              <div class="flex-1">
+                <h3 class="text-base font-bold text-white mb-1 leading-snug">Rancang Ide Konten</h3>
+                <p class="text-sm text-slate-400">Buat strategi konten sosial media. Cara lengkapnya ada di menu Bonus & Video.</p>
+              </div>
+              <a href="#bonus" data-go="bonus" class="cta cta-cyan shrink-0 inline-flex items-center gap-2 text-xs font-bold text-brand-cyan hover:text-white border border-brand-cyan/30 hover:bg-brand-cyan/20 px-4 py-2.5 rounded-lg transition-all w-full sm:w-auto justify-center">
+                BUKA BONUS <i class="ph ph-arrow-right"></i>
+              </a>
+            </article>
+
+            <!-- Step 5 -->
+            <article class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center hover:border-brand-blue/50 hover:bg-slate-800/50 transition-colors group">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl font-bold text-white group-hover:bg-brand-blue group-hover:border-brand-blue transition-colors">5</div>
+              <div class="flex-1">
+                <h3 class="text-base font-bold text-white mb-1 leading-snug">Bikin Konten Iklan</h3>
+                <p class="text-sm text-slate-400">Siapkan materi iklan (Ad Creative). Tonton tutorial untuk cara detailnya.</p>
+              </div>
+              <a href="#tutorial" data-go="tutorial" class="cta cta-cyan shrink-0 inline-flex items-center gap-2 text-xs font-bold text-brand-cyan hover:text-white border border-brand-cyan/30 hover:bg-brand-cyan/20 px-4 py-2.5 rounded-lg transition-all w-full sm:w-auto justify-center">
+                LIHAT TUTORIAL <i class="ph ph-arrow-right"></i>
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <!-- Catatan -->
+        <div class="flex gap-3 items-start rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3">
+          <i class="ph-fill ph-info text-amber-400 text-base mt-0.5 shrink-0"></i>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            <span class="font-semibold text-amber-400">Catatan:</span> Semua aplikasi dibuat menggunakan Gemini Canvas, jadi ketahanan aplikasi bergantung pada aturan pihak Google ya. Jika Google menghapus fitur Gemini Canvas, maka aplikasi kemungkinan bisa hilang.
+          </p>
+        </div>
+      </div>
+
+      <!-- ================= SECTION: TOOLS ================= -->
+      <div data-page-content="tools" class="hidden animate-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+              <i class="ph-fill ph-toolbox text-brand-cyan"></i> Akses Tools Utama
+            </h2>
+            <p class="text-slate-400 text-sm mt-1">Klik pada nama tool untuk membukanya di tab baru. (Total: <span id="toolCount">0</span> Tools)</p>
+          </div>
+          
+          <div class="relative w-full sm:w-72">
+            <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input id="q" type="search" placeholder="Cari tools..." class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl py-2.5 pl-10 pr-4 focus:outline-none focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan transition-all text-sm placeholder:text-slate-500">
+          </div>
+        </div>
+
+        <div id="tg" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+          <!-- Tools items will be rendered here by JS -->
+        </div>
+        
+        <div id="nores" class="hidden py-12 text-center border border-slate-800 border-dashed rounded-2xl bg-slate-900/30 mt-4">
+          <i class="ph ph-magnifying-glass text-4xl text-slate-600 mb-3"></i>
+          <p class="text-slate-400 font-medium">Tools tidak ditemukan.</p>
+          <p class="text-slate-500 text-sm">Coba gunakan kata kunci pencarian yang lain.</p>
+        </div>
+      </div>
+
+      <!-- ================= SECTION: TUTORIAL ================= -->
+      <div data-page-content="tutorial" class="hidden animate-fade-in">
+        <div class="mb-8">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <i class="ph-fill ph-play-circle text-brand-cyan"></i> Video Tutorial
+          </h2>
+          <p class="text-slate-400 text-sm mt-1">Pelajari rebranding, pembuatan landing page, dan rancangan iklan selangkah demi selangkah.</p>
+        </div>
+
+        <!-- Kode Lisensi -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5 mb-6 ">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center flex-shrink-0 text-2xl">
+            <i class="ph-fill ph-key"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">Kode Lisensi Ide Konten CEP dan CEPI</div>
+            <div class="text-lg sm:text-xl font-black text-white tracking-wide break-all select-all">bismillahberkah</div>
+          </div>
+          <button type="button" data-copy="bismillahberkah" class="copy-code shrink-0 bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs font-bold py-2.5 px-4 rounded-lg inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap">
+            <i class="ph ph-copy"></i> <span class="copy-label">Salin Kode</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Vid Card 1 -->
+          <article class="glass-card rounded-2xl p-6 flex flex-col border border-slate-800">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center flex-shrink-0 text-2xl">
+                <i class="ph-fill ph-youtube-logo"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white leading-tight">Cara Rebranding dan Edit</h3>
+                <p class="text-sm text-slate-400 mt-1">Panduan praktis melakukan rebranding tools dengan menggunakan namamu sendiri.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-slate-800/50">
+              <a href="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@member-produk/preview/panduan-rebranding.mp4" target="_blank" rel="noopener" class="cta cta-white bg-brand-blue hover:bg-blue-600 text-white text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors">
+                <i class="ph-fill ph-play"></i> Tonton Tutorial
+              </a>
+            </div>
+          </article>
+
+          <!-- Vid Card 2 -->
+          <article class="glass-card rounded-2xl p-6 flex flex-col border border-slate-800">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center flex-shrink-0 text-2xl">
+                <i class="ph-fill ph-youtube-logo"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white leading-tight">Cara Bikin Landing Page</h3>
+                <p class="text-sm text-slate-400 mt-1">Tutorial langkah demi langkah memakai source code HTML yang telah disediakan.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-slate-800/50">
+              <a href="https://youtu.be/TMEGF9hPI8g" target="_blank" rel="noopener" class="cta cta-white bg-brand-blue hover:bg-blue-600 text-white text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors">
+                <i class="ph-fill ph-play"></i> Tonton Tutorial
+              </a>
+              <button data-go="lphtml" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors border border-slate-700">
+                <i class="ph ph-arrow-right"></i> Ke File HTML
+              </button>
+            </div>
+          </article>
+
+          <!-- Vid Card 3 -->
+          <article class="glass-card rounded-2xl p-6 flex flex-col border border-slate-800">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0 text-2xl">
+                <i class="ph-fill ph-robot"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white leading-tight">Penggunaan Ide Konten CEP</h3>
+                <p class="text-sm text-slate-400 mt-1"><span class="text-emerald-400 font-semibold text-xs uppercase tracking-wider block mb-1">Kegunaan</span> Untuk meng-generate ratusan ide konten secara instan, baik untuk kebutuhan organik maupun ads.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-slate-800/50">
+              <a href="https://chatgpt.com/g/g-68b2a8d8fc34819190ea49d6b2034ab9-ide-konten-cep" target="_blank" rel="noopener" class="cta cta-white bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors shadow-lg shadow-emerald-900/20">
+                <i class="ph ph-arrow-up-right"></i> Buka Prompt
+              </a>
+              <a href="https://youtu.be/ZqN2XZQFG0A" target="_blank" rel="noopener" class="cta cta-slate bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors border border-slate-700">
+                <i class="ph-fill ph-play"></i> Part 1
+              </a>
+              <a href="https://youtu.be/PhoUUmJ6yA4" target="_blank" rel="noopener" class="cta cta-slate bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors border border-slate-700">
+                <i class="ph-fill ph-play"></i> Part 2
+              </a>
+            </div>
+          </article>
+
+          <!-- Vid Card 4 -->
+          <article class="glass-card rounded-2xl p-6 flex flex-col border border-slate-800">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center flex-shrink-0 text-2xl">
+                <i class="ph-fill ph-image"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white leading-tight">Penggunaan CEPI</h3>
+                <p class="text-sm text-slate-400 mt-1"><span class="text-purple-400 font-semibold text-xs uppercase tracking-wider block mb-1">Kegunaan</span> Meng-generate gambar berkualitas tinggi atau materi Ad Image khusus untuk periklanan.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-slate-800/50">
+              <a href="https://chatgpt.com/g/g-68af180866348191b005b751ef268f41-cepi-content-ad-image-generator" target="_blank" rel="noopener" class="cta cta-white bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors shadow-lg shadow-purple-900/20">
+                <i class="ph ph-arrow-up-right"></i> Buka Produk
+              </a>
+              <a href="https://youtu.be/ThxDyBUokDU" target="_blank" rel="noopener" class="cta cta-slate bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold py-2.5 px-4 rounded-lg flex items-center gap-2 transition-colors border border-slate-700">
+                <i class="ph-fill ph-play"></i> Tutorial
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- ================= SECTION: BONUS ================= -->
+      <div data-page-content="bonus" class="hidden animate-fade-in">
+        <div class="mb-8">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <i class="ph-fill ph-star text-amber-400"></i> Bonus Tambahan
+          </h2>
+          <p class="text-slate-400 text-sm mt-1">Materi dan tools eksklusif tambahan untuk mendukung promosi produkmu.</p>
+        </div>
+
+        <!-- Kode Lisensi -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5 mb-6 ">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center flex-shrink-0 text-2xl">
+            <i class="ph-fill ph-key"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">Kode Lisensi Ide Konten CEP dan CEPI</div>
+            <div class="text-lg sm:text-xl font-black text-white tracking-wide break-all select-all">bismillahberkah</div>
+          </div>
+          <button type="button" data-copy="bismillahberkah" class="copy-code shrink-0 bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs font-bold py-2.5 px-4 rounded-lg inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap">
+            <i class="ph ph-copy"></i> <span class="copy-label">Salin Kode</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <article class="glass-card rounded-2xl p-6 border border-slate-800 flex items-center justify-between hover:border-amber-500/50 transition-colors">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center flex-shrink-0 text-2xl">
+                <i class="ph-fill ph-lightbulb-filament"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Ide Promosi</h3>
+                <p class="text-sm text-slate-400 mt-0.5">Generator ide kampanye promosi</p>
+              </div>
+            </div>
+            <a href="https://chatgpt.com/g/g-68b2a8d8fc34819190ea49d6b2034ab9-ide-konten-cep" target="_blank" rel="noopener" class="cta cta-icon w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-500/20 hover:text-amber-400 text-slate-400 border border-slate-700 flex items-center justify-center transition-all flex-shrink-0">
+              <i class="ph ph-arrow-up-right text-lg"></i>
+            </a>
+          </article>
+
+          <article class="glass-card rounded-2xl p-6 border border-slate-800 flex items-center justify-between hover:border-amber-500/50 transition-colors">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center flex-shrink-0 text-2xl">
+                <i class="ph-fill ph-image-square"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Gambar Promosi</h3>
+                <p class="text-sm text-slate-400 mt-0.5">Pembuat visual gambar otomatis</p>
+              </div>
+            </div>
+            <a href="https://chatgpt.com/g/g-68af180866348191b005b751ef268f41-cepi-content-ad-image-generator" target="_blank" rel="noopener" class="cta cta-icon w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-500/20 hover:text-amber-400 text-slate-400 border border-slate-700 flex items-center justify-center transition-all flex-shrink-0">
+              <i class="ph ph-arrow-up-right text-lg"></i>
+            </a>
+          </article>
+
+          <article class="glass-card rounded-2xl p-6 border border-slate-800 flex items-center justify-between hover:border-amber-500/50 transition-colors">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center flex-shrink-0 text-2xl">
+                <i class="ph-fill ph-book-open-text"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Ebook Threads</h3>
+                <p class="text-sm text-slate-400 mt-0.5">Panduan membangun konten & audiens di Threads</p>
+              </div>
+            </div>
+            <a href="https://drive.google.com/file/d/1XTyUuxJiQ7FUKa4PWDx4Ja2C4UAl3HnB/view?usp=sharing" target="_blank" rel="noopener" class="cta cta-icon w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-500/20 hover:text-amber-400 text-slate-400 border border-slate-700 flex items-center justify-center transition-all flex-shrink-0">
+              <i class="ph ph-arrow-up-right text-lg"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+
+      <!-- ================= SECTION: PANDUAN JUALAN ================= -->
+      <div data-page-content="panduan" class="hidden animate-fade-in">
+        <div class="mb-8">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <i class="ph-fill ph-storefront text-brand-cyan"></i> Panduan Jualan
+          </h2>
+          <p class="text-slate-400 text-sm mt-1">Pilih cara jualan yang paling cocok: satuan atau bundling semua produk.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+          <!-- Jualan Satuan -->
+          <article class="glass-card rounded-2xl p-6 border border-slate-800">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-12 h-12 rounded-xl bg-brand-blue/20 text-brand-cyan flex items-center justify-center flex-shrink-0 text-2xl border border-brand-blue/30">
+                <i class="ph-fill ph-package"></i>
+              </div>
+              <h3 class="text-lg font-bold text-white leading-tight">Jika kamu mau jualan satuan, langkahnya :</h3>
+            </div>
+            <ol class="space-y-3">
+              <li class="flex gap-3 items-start">
+                <span class="w-7 h-7 shrink-0 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-white">1</span>
+                <span class="text-sm text-slate-300 pt-1">Buka menu "Akses Tools"</span>
+              </li>
+              <li class="flex gap-3 items-start">
+                <span class="w-7 h-7 shrink-0 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-white">2</span>
+                <span class="text-sm text-slate-300 pt-1">Pilih salah satu produk</span>
+              </li>
+              <li class="flex gap-3 items-start">
+                <span class="w-7 h-7 shrink-0 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-white">3</span>
+                <span class="text-sm text-slate-300 pt-1">Ambil link-nya langsung atau rebranding dulu</span>
+              </li>
+              <li class="flex gap-3 items-start">
+                <span class="w-7 h-7 shrink-0 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-white">4</span>
+                <span class="text-sm text-slate-300 pt-1">Taruh link-nya di bagian akses produkmu</span>
+              </li>
+            </ol>
+          </article>
+
+          <!-- Jualan Bundling -->
+          <article class="glass-card rounded-2xl p-6 border border-slate-800">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0 text-2xl">
+                <i class="ph-fill ph-stack"></i>
+              </div>
+              <h3 class="text-lg font-bold text-white leading-tight">Jika kamu mau jualan bundling langsung semua produk, langkahnya :</h3>
+            </div>
+
+            <div class="space-y-5">
+              <!-- Cara 1 -->
+              <div>
+                <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">Cara 1:</div>
+                <p class="text-sm text-slate-300 mb-3">Ambil link ini dan langsung kamu taruh di halaman akses produkmu</p>
+                <div class="flex flex-col sm:flex-row gap-2 sm:items-stretch">
+                  <a href="https://maximalabs.id/lp/akses-starter" target="_blank" rel="noopener" class="cta cta-cyan flex-1 min-w-0 inline-flex items-center gap-2 text-xs font-bold text-brand-cyan hover:text-white border border-brand-cyan/30 hover:bg-brand-cyan/20 px-4 py-2.5 rounded-lg transition-all break-all">
+                    <i class="ph ph-link shrink-0"></i> https://maximalabs.id/lp/akses-starter
+                  </a>
+                  <button type="button" id="copyLinkBtn" data-copy="https://maximalabs.id/lp/akses-starter" class="shrink-0 bg-brand-blue hover:bg-blue-600 text-white text-xs font-bold py-2.5 px-4 rounded-lg inline-flex items-center justify-center gap-2 transition-colors shadow-lg shadow-brand-blue/20 whitespace-nowrap">
+                    <i class="ph ph-copy"></i> <span class="copy-label">Salin Link</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Cara 2 -->
+              <div class="pt-5 border-t border-slate-800/60">
+                <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-3">Cara 2:</div>
+                <ul class="space-y-2.5">
+                  <li class="flex gap-3 items-start text-sm text-slate-300"><i class="ph-fill ph-check-circle text-emerald-400 mt-0.5 shrink-0"></i><span>Pergi ke menu "Landing Page HTML"</span></li>
+                  <li class="flex gap-3 items-start text-sm text-slate-300"><i class="ph-fill ph-check-circle text-emerald-400 mt-0.5 shrink-0"></i><span>Download "File HTML Halaman Akses"</span></li>
+                  <li class="flex gap-3 items-start text-sm text-slate-300"><i class="ph-fill ph-check-circle text-emerald-400 mt-0.5 shrink-0"></i><span>Pergi platform yang kamu gunakan untuk bikin website yang mendukung html seperti Scalev atau Lynk id</span></li>
+                  <li class="flex gap-3 items-start text-sm text-slate-300"><i class="ph-fill ph-check-circle text-emerald-400 mt-0.5 shrink-0"></i><span>Copy Paste HTML tersebut</span></li>
+                  <li class="flex gap-3 items-start text-sm text-slate-300"><i class="ph-fill ph-check-circle text-emerald-400 mt-0.5 shrink-0"></i><span>Kamu bisa edit dan ganti namanya</span></li>
+                </ul>
+                <button data-go="lphtml" class="mt-4 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold py-2.5 px-4 rounded-lg inline-flex items-center gap-2 transition-colors border border-slate-700">
+                  <i class="ph ph-arrow-right"></i> Ke Landing Page HTML
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Catatan -->
+        <div class="flex gap-3 items-start rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3">
+          <i class="ph-fill ph-info text-amber-400 text-base mt-0.5 shrink-0"></i>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            <span class="font-semibold text-amber-400">Catatan:</span> Jika tidak mau ribet, bisa pakai cara 1 aja ya. Cukup ambil link tersebut untuk dijual lagi. Dan kamu memiliki halaman akses yang rapi tanpa harus bikin ulang.
+          </p>
+        </div>
+
+        <!-- Cara Jualan dan Cari Traffic -->
+        <article class="glass-card rounded-2xl p-6 border border-slate-800 mt-5">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center flex-shrink-0 text-2xl">
+              <i class="ph-fill ph-trend-up"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white leading-tight">Cara Jualan dan Cari Traffic</h3>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div>
+              <h4 class="text-sm font-bold text-white mb-3 flex items-center gap-2"><i class="ph-fill ph-play-circle text-brand-cyan text-lg"></i> Roadmap 1 Juta Pertama</h4>
+              <div class="relative w-full overflow-hidden rounded-xl border border-slate-800 bg-black aspect-video">
+                <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/Sq2MKBINCV8?rel=0" title="Roadmap 1 Juta Pertama" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-white mb-3 flex items-center gap-2"><i class="ph-fill ph-play-circle text-brand-cyan text-lg"></i> Praktek Bikin Campaign Iklan di Meta Ads</h4>
+              <div class="relative w-full overflow-hidden rounded-xl border border-slate-800 bg-black aspect-video">
+                <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/ezito5v95f4?rel=0" title="Praktek Bikin Campaign Iklan di Meta Ads" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pelajari Juga 3 Ebook Ini -->
+        <article class="glass-card rounded-2xl p-6 border border-slate-800 mt-5">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center flex-shrink-0 text-2xl">
+              <i class="ph-fill ph-books"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white leading-tight">Pelajari Juga 3 Ebook Ini</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <a href="https://drive.google.com/drive/folders/1uvxaeK6cnCMNJjq652sEZYlOUeHYXb49?usp=sharing" target="_blank" rel="noopener" class="cta cta-slate group flex items-center gap-4 p-4 bg-slate-900 border border-slate-800 hover:border-brand-blue/50 hover:bg-slate-800/80 rounded-xl transition-all">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center flex-shrink-0 text-2xl"><i class="ph-fill ph-folder-open"></i></div>
+              <div class="min-w-0 flex-1">
+                <h4 class="text-sm font-bold text-white">2 Ebook Meta Ads</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Buka folder Google Drive berisi 2 ebook Meta Ads</p>
+              </div>
+              <i class="ph ph-arrow-up-right text-slate-500 group-hover:text-brand-cyan transition-colors"></i>
+            </a>
+            <a href="https://drive.google.com/file/d/1XTyUuxJiQ7FUKa4PWDx4Ja2C4UAl3HnB/view" target="_blank" rel="noopener" class="cta cta-slate group flex items-center gap-4 p-4 bg-slate-900 border border-slate-800 hover:border-brand-blue/50 hover:bg-slate-800/80 rounded-xl transition-all">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center flex-shrink-0 text-2xl"><i class="ph-fill ph-book-open-text"></i></div>
+              <div class="min-w-0 flex-1">
+                <h4 class="text-sm font-bold text-white">1 Ebook Threads</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Panduan membangun konten &amp; audiens di Threads</p>
+              </div>
+              <i class="ph ph-arrow-up-right text-slate-500 group-hover:text-brand-cyan transition-colors"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- ================= SECTION: LP HTML ================= -->
+      <div data-page-content="lphtml" class="hidden animate-fade-in">
+        <div class="mb-8">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <i class="ph-fill ph-layout text-brand-cyan"></i> Template Landing Page
+          </h2>
+          <p class="text-slate-400 text-sm mt-1">Kumpulan source code template HTML siap pakai, tinggal modifikasi dan upload.</p>
+        </div>
+
+        <div class="flex flex-col gap-5">
+          <article class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 border border-brand-blue/30 bg-gradient-to-br from-slate-900 to-slate-900/50 relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-brand-blue/10 to-transparent pointer-events-none"></div>
+            
+            <div class="w-20 h-20 rounded-2xl bg-brand-blue/20 text-brand-cyan flex items-center justify-center flex-shrink-0 text-4xl border border-brand-blue/30 shadow-[0_0_30px_rgba(236,72,153,0.15)]">
+              <i class="ph-fill ph-folder-open"></i>
+            </div>
+            
+            <div class="flex-1 text-center md:text-left z-10">
+              <h3 class="text-xl font-bold text-white mb-2">Paket Landing Page HTML per Aplikasi</h3>
+              <p class="text-sm text-slate-400 max-w-xl">Unduh satu file zip berisi landing page HTML untuk tiap aplikasi yang kamu butuhkan. Sangat disarankan untuk menonton video panduannya terlebih dahulu agar proses editing berjalan lancar.</p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto z-10">
+              <a href="https://cdn.jsdelivr.net/gh/nizarkamalz/maximalabs-lp@member-produk/lp-produk/lp-per-produk.zip" target="_blank" rel="noopener" class="cta cta-white bg-brand-blue hover:bg-blue-600 text-white text-sm font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg shadow-brand-blue/20 whitespace-nowrap">
+                <i class="ph ph-folder-arrow-down text-lg"></i> Unduh Zip
+              </a>
+              <a href="https://youtu.be/TMEGF9hPI8g" target="_blank" rel="noopener" class="cta cta-slate bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-sm font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors whitespace-nowrap">
+                <i class="ph-fill ph-play-circle text-lg"></i> Panduan
+              </a>
+            </div>
+          </article>
+
+          <!-- File HTML Halaman Akses -->
+          <article class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 border border-brand-blue/30 bg-gradient-to-br from-slate-900 to-slate-900/50 relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-brand-blue/10 to-transparent pointer-events-none"></div>
+            
+            <div class="w-20 h-20 rounded-2xl bg-brand-blue/20 text-brand-cyan flex items-center justify-center flex-shrink-0 text-4xl border border-brand-blue/30 shadow-[0_0_30px_rgba(236,72,153,0.15)]">
+              <i class="ph-fill ph-file-html"></i>
+            </div>
+            
+            <div class="flex-1 text-center md:text-left z-10">
+              <h3 class="text-xl font-bold text-white mb-2">File HTML Halaman Akses</h3>
+              <p class="text-sm text-slate-400 max-w-xl">Unduh file HTML halaman akses (member area) ini untuk kamu pakai dan sesuaikan sendiri.</p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto z-10">
+              <a href="https://drive.google.com/file/d/1O2ni-sZ9ar0bEcwPtbQEXMOQ3kkZpccg/view?usp=sharing" target="_blank" rel="noopener" class="cta cta-white bg-brand-blue hover:bg-blue-600 text-white text-sm font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg shadow-brand-blue/20 whitespace-nowrap">
+                <i class="ph ph-download-simple text-lg"></i> Unduh File
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-6 border-t border-slate-800/50 text-center text-slate-500 text-xs font-medium">
+      <span class="text-brand-cyan font-bold">Maximalabs</span> &nbsp;•&nbsp; Tools · Ide · Konten · Cuan &nbsp;•&nbsp; &copy; 2026
+    </footer>
+  </main>
+</div>
+
+<script>
+// Data Tools
+const T = [["ProductShot by Maximalabs", "https://share.gemini.google/qP6OoG1ogmjr"], ["RoomVibe by Maximalabs", "https://share.gemini.google/JHLyp4KiAsNm"], ["NicheFinder by Maximalabs", "https://share.gemini.google/RsqITgZfzUTY"], ["CarouselKit by Maximalabs", "https://share.gemini.google/FkJlSi1hDR6a"], ["ClosingChat by Maximalabs", "https://share.gemini.google/SM4u8pPfijO3"], ["HookLab by Maximalabs", "https://share.gemini.google/adPtKrCCKFLC"], ["LogoMind by Maximalabs", "https://share.gemini.google/vSEFhJzCbIGE"], ["ScriptFYP by Maximalabs", "https://share.gemini.google/Sgm4N2m7wkK0"], ["BioBoost by Maximalabs", "https://share.gemini.google/VzkQQBAN2xiC"], ["SeriesLab by Maximalabs", "https://share.gemini.google/ANmY84r40uKw"], ["MockupStudio by Maximalabs", "https://share.gemini.google/Cm6HIGp46gEm"], ["ThreadCraft by Maximalabs", "https://share.gemini.google/Kq5jOGz0Npmn"], ["SaCu Pro by Maximalabs", "https://share.gemini.google/Lbti1gVmjj13"], ["NexSearch by Maximalabs", "https://share.gemini.google/s64QUhVXZfWN"], ["CatatUang by Maximalabs", "https://share.gemini.google/336ah4lbc3R0"], ["LamarKerja by Maximalabs", "https://share.gemini.google/GBIel3IL917t"], ["NotulaKu by Maximalabs", "https://share.gemini.google/q1BU7K8hT06o"], ["MasakApa by Maximalabs", "https://share.gemini.google/6DoUeJ7FIAWc"], ["T-Voice by Maximalabs", "https://share.gemini.google/XyUXef0jIPyL"], ["DietNusantara by Maximalabs", "https://share.gemini.google/kZy8F3836cc2"]];
+
+// Elements
+const $ = s => document.querySelector(s);
+const PAGES = ["beranda", "tools", "tutorial", "bonus", "lphtml", "panduan"];
+const loginScreen = $("#loginScreen");
+const appScreen = $("#app");
+const searchInput = $("#q");
+const tgContainer = $("#tg");
+const noResMsg = $("#nores");
+const toolCount = $("#toolCount");
+const sidebar = $("#sidebar");
+const sidebarOverlay = $("#sidebarOverlay");
+
+// Init Tool count
+toolCount.textContent = T.length;
+
+// Render Tools Function
+function renderTools(filterText = "") {
+  const f = filterText.toLowerCase();
+  const filtered = T.map((t, i) => [i + 1, ...t]).filter(t => t[1].toLowerCase().includes(f));
+  
+  tgContainer.innerHTML = filtered.map(t => `
+    <a href="${t[2]}" target="_blank" rel="noopener" class="cta cta-slate group flex items-center gap-3 p-3 bg-slate-900 border border-slate-800 hover:border-brand-blue/50 hover:bg-slate-800/80 rounded-xl transition-all hover:-translate-y-0.5 text-slate-300 hover:text-white">
+      <div class="w-10 h-10 rounded-lg bg-slate-800 text-brand-cyan flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-brand-blue/20 transition-colors">
+        ${String(t[0]).padStart(2, '0')}
+      </div>
+      <div class="min-w-0 flex-1">
+        <h4 class="text-sm font-semibold text-slate-200 truncate group-hover:text-white transition-colors">${t[1]}</h4>
+      </div>
+      <i class="ph ph-arrow-up-right text-slate-500 group-hover:text-brand-cyan transition-colors mr-1"></i>
+    </a>
+  `).join("");
+  
+  const hasResults = filtered.length > 0;
+  tgContainer.classList.toggle("hidden", !hasResults);
+  noResMsg.classList.toggle("hidden", hasResults);
+}
+
+// Navigation Logic
+function showPage(pageId) {
+  if (!PAGES.includes(pageId)) pageId = "beranda";
+  
+  // Hide all sections, show active
+  document.querySelectorAll("[data-page-content]").forEach(el => {
+    el.classList.toggle("hidden", el.dataset.pageContent !== pageId);
+  });
+  
+  // Update nav buttons UI
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    const isActive = btn.dataset.page === pageId;
+    // active styling
+    if(isActive) {
+      btn.classList.add("bg-gradient-to-r", "from-slate-800", "to-slate-900", "border-l-2", "!border-l-brand-cyan", "text-white");
+      btn.classList.remove("border-transparent", "text-slate-400");
+      btn.querySelector(".nav-icon").classList.add("bg-brand-cyan/20", "text-brand-cyan");
+      btn.querySelector(".nav-icon").classList.remove("bg-slate-800");
+    } else {
+      btn.classList.remove("bg-gradient-to-r", "from-slate-800", "to-slate-900", "border-l-2", "!border-l-brand-cyan", "text-white");
+      btn.classList.add("border-transparent", "text-slate-400");
+      btn.querySelector(".nav-icon").classList.remove("bg-brand-cyan/20", "text-brand-cyan");
+      btn.querySelector(".nav-icon").classList.add("bg-slate-800");
+    }
+  });
+
+  // History API
+  try { history.replaceState(null, "", "#" + pageId); } catch (e) {}
+  
+  // Scroll to top of main area
+  const mainArea = document.querySelector('main');
+  if(mainArea) mainArea.scrollTo({top: 0, behavior: 'smooth'});
+  
+  // Close sidebar on mobile
+  closeMobileSidebar();
+}
+
+// Mobile Sidebar Toggles
+function openMobileSidebar() {
+  sidebar.classList.remove("-translate-x-full");
+  sidebarOverlay.classList.remove("hidden");
+  // slight delay for transition
+  setTimeout(() => { sidebarOverlay.classList.remove("opacity-0"); }, 10);
+}
+
+function closeMobileSidebar() {
+  sidebar.classList.add("-translate-x-full");
+  sidebarOverlay.classList.add("opacity-0");
+  setTimeout(() => { sidebarOverlay.classList.add("hidden"); }, 300); // match duration
+}
+
+$("#openSidebarBtn").onclick = openMobileSidebar;
+$("#closeSidebarBtn").onclick = closeMobileSidebar;
+sidebarOverlay.onclick = closeMobileSidebar;
+
+// Login Logic
+function enterApp(email, targetPage) {
+  $("#memberEmail").textContent = email;
+  $("#avatarInitial").textContent = email.charAt(0).toUpperCase();
+  
+  // Animations
+  loginScreen.classList.add("opacity-0");
+  setTimeout(() => {
+    loginScreen.classList.add("hidden");
+    appScreen.classList.remove("hidden");
+    // Trigger reflow to apply opacity correctly
+    void appScreen.offsetWidth;
+    appScreen.classList.remove("opacity-0");
+    showPage(targetPage || "beranda");
+  }, 500);
+}
+
+$("#loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("#email").value.trim();
+  const noteEl = $("#note");
+  
+  if (!/^\S+@\S+\.\S+$/.test(v)) {
+    noteEl.innerHTML = `<span class="text-red-400 font-medium bg-red-500/10 py-1 px-3 rounded-full inline-block mt-2"><i class="ph ph-warning-circle inline-block align-text-bottom mr-1"></i>Masukkan email valid!</span>`;
+    return;
+  }
+  
+  try { sessionStorage.setItem("jad_email", v); } catch (x) {}
+  enterApp(v, "beranda");
+});
+
+// Logout Logic
+$("#out").onclick = () => {
+  try { sessionStorage.removeItem("jad_email"); } catch (x) {}
+  
+  appScreen.classList.add("opacity-0");
+  setTimeout(() => {
+    appScreen.classList.add("hidden");
+    loginScreen.classList.remove("hidden");
+    void loginScreen.offsetWidth;
+    loginScreen.classList.remove("opacity-0");
+    $("#email").value = "";
+    $("#note").innerHTML = "Akses langsung • Tanpa konfirmasi email";
+    try { history.replaceState(null, "", window.location.pathname); } catch(e) {}
+  }, 500);
+};
+
+// Event Listeners
+searchInput.addEventListener("input", e => renderTools(e.target.value));
+
+document.querySelectorAll(".nav-btn").forEach(b => {
+  b.onclick = () => showPage(b.dataset.page);
+});
+
+document.querySelectorAll("[data-go]").forEach(a => {
+  a.onclick = e => {
+    e.preventDefault();
+    showPage(a.dataset.go);
+  };
+});
+
+// Tombol Salin Link
+const copyBtn = $("#copyLinkBtn");
+if (copyBtn) {
+  copyBtn.addEventListener("click", async () => {
+    const text = copyBtn.dataset.copy;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (err) {
+      // Fallback untuk browser yang tidak mendukung Clipboard API
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    const label = copyBtn.querySelector(".copy-label");
+    const icon = copyBtn.querySelector("i");
+    label.textContent = ok ? "Tersalin!" : "Gagal, salin manual";
+    if (ok) icon.className = "ph-fill ph-check-circle";
+    setTimeout(() => {
+      label.textContent = "Salin Link";
+      icon.className = "ph ph-copy";
+    }, 2000);
+  });
+}
+
+// Tombol Salin Kode (umum)
+document.querySelectorAll(".copy-code").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const text = btn.dataset.copy;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; }
+    catch (err) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    const label = btn.querySelector(".copy-label");
+    const icon = btn.querySelector("i");
+    label.textContent = ok ? "Tersalin!" : "Gagal, salin manual";
+    if (ok) icon.className = "ph-fill ph-check-circle";
+    setTimeout(() => { label.textContent = "Salin Kode"; icon.className = "ph ph-copy"; }, 2000);
+  });
+});
+
+// Initial Setup
+renderTools("");
+
+// Check Session on Load
+let savedEmail = null;
+try { savedEmail = sessionStorage.getItem("jad_email"); } catch (e) {}
+
+if (savedEmail) {
+  // Setup quick transition if already logged in
+  loginScreen.classList.add("hidden");
+  appScreen.classList.remove("hidden", "opacity-0");
+  enterApp(savedEmail, location.hash.slice(1));
+}
+</script>
+</body>
+</html>
