@@ -151,6 +151,17 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
 .price h4{margin:10px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 @media(max-width:860px){.mem{grid-template-columns:minmax(0,1fr)}.mock .body{grid-template-columns:110px minmax(0,1fr)}.mock .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#grid .item h4{font-size:13.5px}#grid .item p{font-size:12px}#grid .pill{font-size:10px}}
+
+.kick{font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px}
+.pains{gap:18px;margin-top:26px}
+.pain{border:1px solid var(--line);border-top:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 24px rgba(12,26,140,.06)}
+.pain .pi{width:40px;height:40px;border-radius:12px;background:var(--blue);color:var(--yel);display:grid;place-items:center;font-size:18px;margin-bottom:6px}
+.pain h3{margin:0}
+.pain p{margin:0;font-size:15px}
+.pain .fix{margin-top:auto;padding:12px 14px;border-radius:14px;background:var(--bg);border:1.5px dashed color-mix(in srgb,var(--blue) 45%,transparent);font-weight:700;font-size:14.5px;line-height:1.4;display:flex;gap:10px;align-items:flex-start}
+.pain .fix span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--yel);color:#0d1024;display:grid;place-items:center;font-size:13px}
+@media(max-width:760px){.pains{gap:14px}.pain{padding:18px;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:4px}.pain .pi{grid-row:span 2;margin:0}.pain .fix{grid-column:1/-1;margin-top:10px}}
+.c16{-webkit-tap-highlight-color:transparent}
 </style></head><body>
 <nav><a class="logo" href="#top"><i>M</i>maximalabs.id</a><div class="row"><a class="nav-l mut" href="#preview" style="color:inherit">Preview</a><a class="nav-l mut" href="#harga" style="color:inherit">Harga</a><a class="btn sm" href="#harga">Ambil paket</a></div></nav>
 <main id="top">
@@ -165,11 +176,12 @@ dialog::backdrop{background:rgba(5,8,30,.7)}
 </div></section>
 
 <section class="band after-wall"><div class="wrap">
+ <p class="kick">KENAPA BANYAK YANG GAGAL MULAI</p>
  <h2>Jualan produk digital itu susah kalau produknya belum ada.</h2>
  <div class="pains">
-  <div class="pain"><h3>Bikin aplikasi sendiri lama</h3><p>Belajar coding atau sewa developer makan waktu dan biaya, padahal belum tentu laku.</p></div>
-  <div class="pain"><h3>Konten harus jalan tiap hari</h3><p>Hook, skrip, carousel dan caption butuh ide baru terus. Aplikasinya ada di bundel ini.</p></div>
-  <div class="pain"><h3>Bingung mulai jualan dari mana</h3><p>Di member area ada panduan ganti nama, template landing page dan cara pasang iklan.</p></div>
+  <div class="pain"><b class="pi">1</b><h3>Bikin aplikasi sendiri lama</h3><p>Belajar coding atau sewa developer makan waktu dan biaya, padahal belum tentu laku.</p><div class="fix"><span>&#10003;</span>40 aplikasi sudah jadi. Tinggal ganti nama, langsung jual.</div></div>
+  <div class="pain"><b class="pi">2</b><h3>Konten harus jalan tiap hari</h3><p>Hook, skrip, carousel dan caption butuh ide baru terus.</p><div class="fix"><span>&#10003;</span>Aplikasi pembuat hook, skrip dan carousel ada di bundel ini.</div></div>
+  <div class="pain"><b class="pi">3</b><h3>Bingung mulai jualan dari mana</h3><p>Belum punya halaman jualan, belum paham iklan.</p><div class="fix"><span>&#10003;</span>Panduan ganti nama, template landing page dan cara pasang iklan di member area.</div></div>
  </div>
 </div></section>
 
@@ -329,8 +341,8 @@ const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const phone=(a,tag)=>{const p=PAL[a.id%PAL.length];return `<button class="ph" data-id="${a.id}" aria-label="Preview ${esc(a.name)}" style="--c1:${p[0]};--c2:${p[1]}"><span class="scr"><span class="nm">${esc(a.name)}</span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="box"><span class="play"></span></span></span>${tag?`<span class="tag">${tag}</span>`:""}</button>`};
 const isVid=u=>/\.mp4$/.test(u||"");
-const media=(a,ctl)=>isVid(a.img)?(ctl?`<video src="${a.img}" controls autoplay muted playsinline webkit-playsinline preload="auto"></video>`:`<video data-src="${a.img}" loop muted playsinline preload="none"></video>`):`<img src="${a.img}" alt="Tampilan ${esc(a.name)}" loading="lazy">`;
-const card16=(a)=>{const p=PAL[a.id%PAL.length];return `<button class="c16" data-id="${a.id}" aria-label="Preview ${esc(a.name)}" style="--c1:${p[0]};--c2:${p[1]}">${a.img?media(a,false):`<span class="c16e"><b>${esc(a.name)}</b><small>Preview segera</small></span>`}${a.img?`<span class="tag">${isVid(a.img)?"&#9654; Video":"Lihat"}</span>`:""}</button>`};
+const media=(a,ctl)=>isVid(a.img)?(ctl?`<video src="${a.img}" controls autoplay muted playsinline webkit-playsinline preload="auto"></video>`:`<video data-src="${a.img}" loop muted playsinline webkit-playsinline disablepictureinpicture preload="none"></video>`):`<img src="${a.img}" alt="Tampilan ${esc(a.name)}" loading="lazy">`;
+const card16=(a)=>{const p=PAL[a.id%PAL.length];return `<div class="c16" role="button" tabindex="0" data-id="${a.id}" aria-label="Preview ${esc(a.name)}" style="--c1:${p[0]};--c2:${p[1]}">${a.img?media(a,false):`<span class="c16e"><b>${esc(a.name)}</b><small>Preview segera</small></span>`}${a.img?`<span class="tag">${isVid(a.img)?"&#9654; Video":"Lihat"}</span>`:""}</div>`};
 const wallIds=[0,5,7,2,3,4,8,10,11];
 document.getElementById("wall").innerHTML=wallIds.map(i=>phone(APPS[i],APPS[i].img?"Lihat":"")).join("");
 const F=[["all","Semua 40"],["S","Starter (20)"],["P","+10 di Pro"],["A","Add-on (10)"],["b","Bisnis & konten"],["i","Ramadhan"],["k","Anak & edukasi"],["h","Hidup sehari-hari"]];
@@ -342,7 +354,7 @@ const drawG=()=>{let all=APPS.filter(a=>cur=="all"||a.tier==cur||a.cat==cur);if(
  const mb=document.getElementById("more");mb.style.display=(showAll||all.length<=LIM)?"none":"";mb.textContent="Lihat semua "+all.length+" aplikasi";
  document.getElementById("grid").innerHTML=list.map(a=>`<div class="item">${card16(a)}<h4>${esc(a.name)}</h4><p>${esc(a.desc)}</p><span class="pill ${a.tier}">${a.tier=="S"?"Starter & Pro":a.tier=="P"?"Pro":"Add-on"}</span></div>`).join("")};
 const prep=v=>{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","")};
-const vio="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){prep(v);if(!v.src){v.preload="auto";v.src=v.dataset.src+"#t=0.1"}const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()}),{rootMargin:"200px"}):null;
+const vio="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){prep(v);if(!v.src){v.preload="auto";v.autoplay=true;v.src=v.dataset.src}const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()}),{rootMargin:"200px"}):null;
 const kick=()=>document.querySelectorAll("#grid video[src]").forEach(v=>{prep(v);const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)v.play().catch(()=>{})});
 addEventListener("touchstart",kick,{once:true,passive:true});addEventListener("scroll",kick,{once:true,passive:true});
 const lazyV=()=>document.querySelectorAll("video[data-src]:not([data-o])").forEach(v=>{v.dataset.o=1;if(vio)vio.observe(v);else{v.src=v.dataset.src;v.autoplay=true}});
@@ -354,6 +366,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".ph[data-id],.c1
  document.getElementById("dbody").innerHTML=(a.img?`<div class="dm">${media(a,true)}</div>`:phone(a,"preview segera"))+`<h3>${esc(a.name)}</h3><p class="mut">${esc(a.desc)}</p>`;
  if(dlg.showModal)dlg.showModal()});
 document.getElementById("dx").onclick=()=>dlg.close();
+document.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".c16[data-id]");if(c&&(e.key=="Enter"||e.key==" ")){e.preventDefault();c.click()}});
 dlg.addEventListener("close",()=>{document.getElementById("dbody").innerHTML=""});
 dlg.addEventListener("click",e=>{if(e.target==dlg)dlg.close()});
 }
